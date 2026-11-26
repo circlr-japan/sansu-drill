@@ -1,9 +1,8 @@
-const CACHE_NAME = 'nijumaru-v10';
+const CACHE_NAME = 'nijumaru-v11';
 const ASSETS = [
   '/',
   '/index.html',
   '/drill.html',
-  '/premium.html',
   '/daily.html',
   '/manifest.json',
   '/icon-192.png',

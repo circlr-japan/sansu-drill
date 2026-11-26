@@ -366,7 +366,7 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text
         <button class="diff-btn" id="dn" onclick="setDiff('normal')">⭐ 中級<small>標準</small></button>
         <button class="diff-btn" id="dh" onclick="setDiff('hard')">🔥 上級<small>むずかしい</small></button>
       </div>
-      <!-- サブスクのみ：回数設定 -->
+      <!-- 回数設定（現在は非表示） -->
       <div id="freqRow" style="display:none;">
         <div class="row-label">1日の回数</div>
         <div class="freq-grid">
@@ -411,7 +411,7 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text
       </button>
     </div>
 
-    <!-- 学習履歴（サブスクのみ） -->
+    <!-- 学習履歴（現在は非表示） -->
     <div class="history-section" id="histSec" style="display:none;padding-top:14px;">
       <h3>📈 最近の学習履歴</h3>
       <div id="histList"></div>
@@ -586,15 +586,8 @@ let questions=[], startTime=0, timerInt=null;
 let calYear = new Date().getFullYear();
 let calMonth = new Date().getMonth();
 
-// プラン判定
-function getPlan(){
-  const p=sessionStorage.getItem('nijumaru_active_plan');
-  if(p==='sub'||p==='trial') return 'sub';
-  const t=localStorage.getItem('nijumaru_trial_start');
-  if(t&&Date.now()-parseInt(t,10)<86400000) return 'sub';
-  if(sessionStorage.getItem('nijumaru_premium_auth')==='1') return 'sub';
-  return 'free';
-}
+// プラン判定（全機能無料のため常に無料版）
+function getPlan(){ return 'free'; }
 function getLimit(){ return getPlan()==='sub'?freq:1; }
 function getDone(d){ return parseInt(localStorage.getItem(KEY_DONE(d))||'0',10); }
 function addDone(){ localStorage.setItem(KEY_DONE(TODAY),String(getDone(TODAY)+1)); }
@@ -632,7 +625,7 @@ function renderPlanUI(){
   // チップ
   const chip=document.getElementById('planChip');
   chip.className='plan-chip '+(plan==='sub'?'chip-sub':'chip-free');
-  chip.textContent=plan==='sub'?'👑 サブスクプラン':'無料版';
+  chip.textContent='無料';
   // 完了バナー
   const banner=document.getElementById('doneBanner');
   const btn=document.getElementById('btnStart');
@@ -640,7 +633,7 @@ function renderPlanUI(){
     banner.style.display='block';
     document.getElementById('doneTitle').textContent='今日のドリル完了！';
     document.getElementById('doneMsg').textContent=
-      plan==='sub'?`本日の設定回数（${limit}回）をすべて完了しました！`:'明日また挑戦しよう！';
+      '明日また挑戦しよう！';
     btn.disabled=true;
     btn.innerHTML='本日は完了しました';
   } else {
@@ -890,7 +883,7 @@ function showResult(score,ok,ng,elapsed,results){
   // 全ユーザー：結果をローカル保存（カレンダー履歴閲覧用）
   saveResultLocally(score, ok, ng, elapsed, results);
 
-  // 履歴保存・表示（サブスクのみ）
+  // 履歴保存・表示（現在は使用しない）
   if(getPlan()==='sub'){
     saveHistory({date:TODAY,score,ok,ng,elapsed,grade,diff,rank:g.rank});
     document.getElementById('resultHistSec').style.display='block';
@@ -1186,7 +1179,7 @@ function reportLine(){
 }
 
 // ============================================================
-// Firebase 学習履歴（サブスクのみ）
+// Firebase 学習履歴（現在は使用しない）
 // ============================================================
 function getUID(){
   let id=localStorage.getItem('nijumaru_uid');
@@ -1248,14 +1241,13 @@ async function loadHistory(containerId){
 
 <footer style="text-align:center;padding:18px 16px 80px;font-size:11px;color:#94A3B8;border-top:1px solid #E2E8F0;">
   © 2025 にじゅうまる。算数ドリル. All rights reserved.<br>
-  <span style="display:block;margin-top:6px;">公開日: 2026年4月19日｜最終更新: 2026年9月27日</span>
+  <span style="display:block;margin-top:6px;">公開日: 2026年4月19日｜最終更新: 2026年11月27日</span>
   <nav aria-label="フッターメニュー" style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:8px;font-size:13px;line-height:1.6;">
     <a href="/" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">トップ</a>
     <a href="/about.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">サイトについて・運営者情報</a>
     <a href="/privacy.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">プライバシーポリシー</a>
     <a href="/contact.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">お問い合わせ</a>
     <a href="/terms.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">利用規約・免責事項</a>
-    <a href="/tokusho.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">特定商取引法に基づく表記</a>
   </nav>
 </footer>
 

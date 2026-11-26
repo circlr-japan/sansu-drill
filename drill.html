@@ -72,24 +72,6 @@ if('serviceWorker' in navigator){
       "name": "無料版",
       "price": "0",
       "priceCurrency": "JPY"
-    },
-    {
-      "@type": "Offer",
-      "name": "100問チャレンジ",
-      "price": "100",
-      "priceCurrency": "JPY"
-    },
-    {
-      "@type": "Offer",
-      "name": "サブスクプラン",
-      "price": "300",
-      "priceCurrency": "JPY",
-      "priceSpecification": {
-        "@type": "UnitPriceSpecification",
-        "price": "300",
-        "priceCurrency": "JPY",
-        "unitCode": "MON"
-      }
     }
   ],
   "audience": {
@@ -560,14 +542,6 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
 .btn-ta-other{display:flex;align-items:center;justify-content:center;gap:7px;padding:14px;background:var(--surface);color:var(--text-muted);border:1.5px solid var(--border);border-radius:var(--radius);font-size:14px;font-weight:500;font-family:'Noto Sans JP',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 .btn-ta-top{padding:12px;background:var(--surface);color:var(--text-muted);border:1.5px solid var(--border);border-radius:var(--radius);font-size:13px;font-weight:500;font-family:'Noto Sans JP',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 
-/* ===== フラグ式：プレミアム非表示 ===== */
-.premium-hidden .premium-box{
-  display:none !important;
-}
-
-/* ===== AdSense審査中：広告・有料部を一時非表示 ===== */
-/* 審査通過後は以下3行を削除して広告スクリプトのコメントを外す */
-.premium-hidden #premiumNudge{ display:none !important; }
 
 </style>
 </head>
@@ -689,7 +663,7 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
   <div class="pdf-section" id="pdf">
     <div class="pdf-section-title">📄 にじゅうまる。算数ドリル PDF ダウンロード</div>
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-      <div class="pdf-section-sub" style="margin-bottom:0;">学年・難易度・問題数を選んで「PDF保存」を押すと、<strong>問題ページのみ</strong>がダウンロードされます。<br><span style="color:#7C3AED;font-size:11px;">💡 <a href="/premium.html" style="color:#7C3AED;font-weight:700;">解答付き・名前欄・日付入り（100問）</a>は100問チャレンジで。</span></div>
+      <div class="pdf-section-sub" style="margin-bottom:0;">学年・難易度・問題数を選んで「PDF保存」を押すと、<strong>問題ページのみ</strong>がダウンロードされます。<br><span style="color:#64748B;font-size:11px;">無料・1日3回まで保存できます。</span></div>
       <div id="pdfCountBadge" style="font-size:11px;font-weight:700;color:#64748B;background:#FBF3E4;border-radius:99px;padding:3px 10px;white-space:nowrap;flex-shrink:0;">本日 残り 3/3 回</div>
     </div>
     <!-- PDF回数制限バナー：中身はJS側で生成する（初期HTMLに状態表示を出さないため） -->
@@ -727,7 +701,7 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
       学年を選んでください
     </button>
     <div class="pdf-note">※ 印刷はA4・縦・余白なし推奨　※ 問題はランダム生成で毎回異なります</div>
-    <div id="premiumNudge" style="display:none;margin-top:14px;background:linear-gradient(135deg,#F5F3FF,#EEF2FF);border:1.5px solid #DDD6FE;border-radius:14px;padding:14px 16px;"></div>
+    <div id="pdfDoneMsg" style="display:none;margin-top:14px;background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:14px;padding:14px 16px;"></div>
   </div>
 
   <!-- 全国ランキング -->
@@ -815,7 +789,7 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
 
     <h3 style="font-size:15px;font-weight:700;color:#122A64;margin:22px 0 8px;padding-left:10px;border-left:4px solid #FFD873;">PDFダウンロード（全学年）</h3>
     <p style="font-size:14px;color:#334155;line-height:1.9;margin-bottom:10px;">学年・難易度・問題数（20問・30問・40問）を選ぶと、問題ページだけのPDFを保存できます。無料で、1日3回までです。A4・縦で印刷する想定で作っています。画面より紙のほうが集中できるお子さんや、筆算を書いて解かせたいときに向いています。</p>
-    <p style="font-size:14px;color:#334155;line-height:1.9;margin-bottom:10px;"><strong>注意点。</strong>無料のPDFには解答ページがつきません。丸つけは保護者の方が計算するか、同じ学年・難易度のWebドリルで形の近い問題を解いて確かめてください。問題は保存するたびに変わるので、同じプリントをもう一度作ることはできません。くり返し使う分は、先に必要な枚数を印刷しておいてください。解答つき・名前欄つきの100問PDFは<a href="/premium.html" style="color:#2563EB;">有料の機能</a>です。印刷して配るときの条件は<a href="/terms.html" style="color:#2563EB;">利用規約</a>に書いています。</p>
+    <p style="font-size:14px;color:#334155;line-height:1.9;margin-bottom:10px;"><strong>注意点。</strong>無料のPDFには解答ページがつきません。丸つけは保護者の方が計算するか、同じ学年・難易度のWebドリルで形の近い問題を解いて確かめてください。問題は保存するたびに変わるので、同じプリントをもう一度作ることはできません。くり返し使う分は、先に必要な枚数を印刷しておいてください。印刷して配るときの条件は<a href="/terms.html" style="color:#2563EB;">利用規約</a>に書いています。</p>
 
     <h3 style="font-size:15px;font-weight:700;color:#122A64;margin:22px 0 8px;padding-left:10px;border-left:4px solid #FFD873;">全国ランキング（全学年・登録は任意）</h3>
     <p style="font-size:14px;color:#334155;line-height:1.9;margin-bottom:10px;">ドリルを解き終わったあと、ニックネームを入れるとタイムを登録できます。このページには、算数ドリル・九九1分間・九九無制限のそれぞれ上位10件が表示されます。登録しなくても、ドリルと採点はそのまま使えます。</p>
@@ -838,14 +812,13 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
 
   <footer>
   © 2025 にじゅうまる。算数ドリル. All rights reserved.<br>
-  <span style="display:block;margin-top:6px;">公開日: 2026年7月3日｜最終更新: 2026年11月16日</span>
+  <span style="display:block;margin-top:6px;">公開日: 2026年7月3日｜最終更新: 2026年11月27日</span>
   <nav aria-label="フッターメニュー" style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:8px;font-size:13px;line-height:1.6;">
     <a href="/" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">トップ</a>
     <a href="/about.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">サイトについて・運営者情報</a>
     <a href="/privacy.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">プライバシーポリシー</a>
     <a href="/contact.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">お問い合わせ</a>
     <a href="/terms.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">利用規約・免責事項</a>
-    <a href="/tokusho.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">特定商取引法に基づく表記</a>
   </nav>
 </footer>
 </div>
@@ -982,7 +955,6 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
     <a href="/privacy.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">プライバシーポリシー</a>
     <a href="/contact.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">お問い合わせ</a>
     <a href="/terms.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">利用規約・免責事項</a>
-    <a href="/tokusho.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">特定商取引法に基づく表記</a>
   </nav>
 </footer>
 </div>
@@ -1175,7 +1147,6 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
     <a href="/privacy.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">プライバシーポリシー</a>
     <a href="/contact.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">お問い合わせ</a>
     <a href="/terms.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">利用規約・免責事項</a>
-    <a href="/tokusho.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">特定商取引法に基づく表記</a>
   </nav>
 </footer>
 </div>
@@ -2431,9 +2402,7 @@ function _updatePdfBtn() {
     if (limitEl) {
       limitEl.innerHTML =
         `<div style="font-size:13px;font-weight:700;color:#92400E;margin-bottom:4px;">⚠️ 本日の無料PDF生成（${PDF_DAILY_LIMIT}回）を使い切りました</div>`
-        + `<div style="font-size:12px;color:#A16207;line-height:1.7;">明日0時にリセットされます。<br>`
-        + `<a href="/premium.html" style="color:#D97706;font-weight:700;">100問チャレンジ（¥100）</a>なら回数制限なしで何度でも生成できます。</div>`
-        + `<a href="/premium.html" style="display:block;margin-top:8px;padding:10px;background:linear-gradient(135deg,#F59E0B,#FBBF24);color:#fff;border-radius:10px;text-align:center;font-size:13px;font-weight:700;text-decoration:none;">100問チャレンジを見る →</a>`;
+        + `<div style="font-size:12px;color:#A16207;line-height:1.7;">明日0時にリセットされます。PDFは無料で、1日3回まで保存できます。</div>`;
       limitEl.style.display = 'block';
     }
     return;
@@ -2503,15 +2472,15 @@ async function _buildPdfCanvas(grade, diff, cnt) {
   const PW = Math.round(210 * PX);
   const PH = Math.round(297 * PX);
 
-  // 無料版：問題ページのみ（解答ページはプレミアム）
+  // 問題ページのみ
   const img1 = await _renderPage(qs, gradeLabel, diffLabel, diffColor, diffBg, pts, cnt, false, PW, PH);
 
   const doc = new jsPDF({ orientation:'portrait', unit:'mm', format:'a4', compress:true });
   doc.addImage(img1,'PNG',0,0,210,297);
   doc.save(`sansu-drill-g${grade}-${diffKey}-${cnt}q-${dateStr}.pdf`);
 
-  // プレミアム誘導バナーを表示
-  _showPremiumNudge();
+  // 保存完了メッセージを表示
+  _showPdfDoneMessage();
 }
 
 function _renderPage(qs, gradeLabel, diffLabel, diffColor, diffBg, pts, cnt, isAnswer, PW, PH) {
@@ -2617,16 +2586,12 @@ function _renderPage(qs, gradeLabel, diffLabel, diffColor, diffBg, pts, cnt, isA
   });
 }
 
-function _showPremiumNudge() {
-  const el = document.getElementById('premiumNudge');
+function _showPdfDoneMessage() {
+  const el = document.getElementById('pdfDoneMsg');
   if (!el) return;
   // PDF生成の完了メッセージは、初期HTMLに置かず操作後にここで組み立てる
-  el.innerHTML = `<div style="font-size:13px;font-weight:700;color:#5B21B6;margin-bottom:6px;">📄 ダウンロードできました！</div>
-      <div style="font-size:12px;color:#6D28D9;line-height:1.7;">
-        <b>解答付き・名前欄・日付入り・最大100問</b>のPDFは<br>
-        <a href="/premium.html" style="color:#7C3AED;font-weight:700;">100問チャレンジ（¥100）</a>をご利用ください。
-      </div>
-      <a href="/premium.html" style="display:block;margin-top:10px;padding:11px;background:#122A64;color:#fff;border-radius:12px;text-align:center;font-size:13px;font-weight:700;text-decoration:none;">100問チャレンジを見る →</a>`;
+  el.innerHTML = `<div style="font-size:13px;font-weight:700;color:#122A64;margin-bottom:6px;">📄 ダウンロードできました！</div>
+      <div style="font-size:12px;color:#475569;line-height:1.7;">PDFは無料で、1日3回まで保存できます。印刷はA4・縦がおすすめです。</div>`;
   el.style.display = 'block';
   el.scrollIntoView({behavior:'smooth', block:'nearest'});
 }

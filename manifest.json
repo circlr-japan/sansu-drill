@@ -40,11 +40,6 @@
       "name": "九九チャレンジ",
       "url": "/drill.html?mode=kuku",
       "description": "九九タイムアタック"
-    },
-    {
-      "name": "プレミアム機能",
-      "url": "/premium.html",
-      "description": "まとめドリル・苦手特化を確認"
     }
   ]
 }

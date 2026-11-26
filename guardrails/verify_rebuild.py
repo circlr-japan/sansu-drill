@@ -226,7 +226,7 @@ for p in KEY15:
 
 # ── R13. ドリルの出題が平成29年告示の学習指導要領の学年配当に合う（速さは第5学年） ──
 SPEED = re.compile(r"分速は|道のりは|何時間")
-for p in ["drill.html", "daily.html", "premium-pdf.html"]:
+for p in ["drill.html", "daily.html"]:
     src = read(p)
     s5, s6 = src.index("5:{label:'小学5年生'"), src.index("6:{label:'小学6年生'")
     e6 = src.index("}}", src.index("hard:[", s6))

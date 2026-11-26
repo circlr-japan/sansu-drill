@@ -93,14 +93,14 @@ for p in PAGES:
 
 
 # ── S5/S27. 検索対象外にすべきページの noindex ──
-for p in ["premium-pdf.html", "thanks.html", "404.html", "no-mistakes.html"]:
+for p in ["404.html", "no-mistakes.html"]:
     src = read(p)
     check("S5 noindex", re.search(r'<meta name="robots" content="noindex', src) is not None,
           f"{p} に noindex が無い")
 
 
 # ── S7/S29/S30. 広告を置かないページ ──
-NO_AD = ["premium.html", "premium-pdf.html", "thanks.html", "drill.html",
+NO_AD = ["drill.html",
          "daily.html", "404.html", "no-mistakes.html"]
 for p in NO_AD:
     check("S7 広告なし", "adsbygoogle" not in read(p), f"{p} に AdSense がある")
@@ -108,7 +108,7 @@ for p in NO_AD:
 
 # ── S6. privacy に必須の記載がある ──
 priv = read("privacy.html")
-for key in ["Stripe", "カード番号", "パーソナライズ", "取得する場合があります", "Cookie"]:
+for key in ["パーソナライズ", "取得する場合があります", "Cookie"]:
     check("S6 privacy記載", key in priv, f"privacy.html に「{key}」が無い")
 check("S6 privacy断定回避",
       "当サイトは氏名・住所・電話番号などの個人を特定できる情報を収集しません。" not in priv,
@@ -178,6 +178,19 @@ for p in PAGES:
         hit = re.findall(rx, txt)
         check("S11 数値断定", not hit, f"{p} に {hit}")
 
+
+# ── 完全無料化（2026-11-27）：有料・決済まわりのページと文言が残っていない ──
+for gone in ["premium.html", "premium-pdf.html", "thanks.html", "tokusho.html"]:
+    check("F1 有料ページ削除", not os.path.exists(os.path.join(ROOT, gone)), f"{gone} が残っている")
+PAID = ["有料", "Stripe", "stripe", "決済", "アクセスコード", "無料トライアル", "サブスク", "プレミアム", "特定商取引法"]
+PAID_OK = {"tablet-sansu-kyozai-hikaku.html"}  # 他社の有料教材の紹介（アフィリエイト）は対象外
+for p in PAGES:
+    if p in PAID_OK:
+        continue
+    src = read(p)
+    for w in PAID:
+        check("F2 有料の文言", w not in src, f"{p} に「{w}」")
+    check("F3 有料ページへのリンク", not re.search(r'/(premium|premium-pdf|thanks|tokusho)\.html', src), f"{p} が有料ページを参照")
 
 # ── 想定外の文字種が混入していない（日本語サイトなので） ──
 STRAY = re.compile(r"[Ѐ-ӿԀ-ԯ가-힯฀-๿]")
