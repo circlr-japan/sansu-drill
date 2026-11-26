@@ -1,0 +1,38 @@
+diff --git a/kuku-tips.html b/kuku-tips.html
+index ff7937c..7207ec2 100644
+--- a/kuku-tips.html
++++ b/kuku-tips.html
+@@ -500,6 +500,14 @@ footer a{color:#94A3B8;text-decoration:underline;}
+   <li>仕上げはランダム出題とタイムアタック。にじゅうまる。では全81問2分以内を一つの目標にしている</li>
+ </ul>
+ 
++<!-- affiliate-experiment E02: internal navigation only -->
++<aside aria-label="保護者向けの教材選び" style="margin:24px 0;padding:18px;border:1px solid #CBD5E1;border-radius:12px;background:#F8FAFC;">
++  <h2 style="font-size:18px;margin-top:0;">九九の練習方法を変えたい保護者の方へ</h2>
++  <p>まずは手作りのカードや、このサイトの無料ドリルで練習できます。それでも紙・画面・音声など別の学び方を検討したい場合は、教材の違いと選ぶ条件をまとめた比較記事をご覧ください。</p>
++  <p><a href="/tablet-sansu-kyozai-hikaku.html">家庭に合う算数教材の選び方を見る →</a></p>
++  <p style="font-size:13px;color:#475569;">リンク先の比較記事には広告が含まれます。</p>
++</aside>
++
+ <div style="margin:32px 0;padding:20px 16px;background:#FFFFFF;border-radius:14px;border:1px solid #E2E8F0;">
+   <div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:14px;">📖 関連記事</div>
+   <div style="display:grid;gap:8px;">
+diff --git a/study-habits.html b/study-habits.html
+index 2fe6884..6507f27 100644
+--- a/study-habits.html
++++ b/study-habits.html
+@@ -319,6 +319,14 @@ footer a{color:#94A3B8;text-decoration:underline;}
+ </ul>
+ <p>まずは今日、「おやつの後に1問」から始めてみませんか。1日1問でも、1年続ければ365問の積み重ねです。</p>
+ 
++<!-- affiliate-experiment E02: internal navigation only -->
++<aside aria-label="保護者向けの教材選び" style="margin:24px 0;padding:18px;border:1px solid #CBD5E1;border-radius:12px;background:#F8FAFC;">
++  <h2 style="font-size:18px;margin-top:0;">家庭学習の教材も見直したいとき</h2>
++  <p>教材を買い替える前に、取り組む量や時間帯を調整してみてください。そのうえで別の教材を検討する場合に向けて、紙の教材・無料ドリル・タブレット教材などの選択肢を整理しています。</p>
++  <p><a href="/tablet-sansu-kyozai-hikaku.html">家庭に合う算数教材の選び方を見る →</a></p>
++  <p style="font-size:13px;color:#475569;">リンク先の比較記事には広告が含まれます。</p>
++</aside>
++
+ <div style="margin:32px 0;padding:20px 16px;background:#FFFFFF;border-radius:14px;border:1px solid #E2E8F0;">
+   <div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:14px;">📖 関連記事</div>
+   <div style="display:grid;gap:8px;">

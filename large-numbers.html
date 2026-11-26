@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y55CVCFC9P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-Y55CVCFC9P");
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大きな数の読み方・書き方【小学4年生】万・億・兆を4けたずつ区切るコツ | にじゅうまる。</title>
+<meta name="description" content="大きな数は右から4けたずつ区切ると読める。1万は0が4こ、1億は8こ、1兆は12こ。漢数字を数字で書く手順、10倍・100倍・1/10の位の動き、3けたのカンマとの違いを例題と誤答例つきで解説｜にじゅうまる。算数ドリル">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.nijumaru-drill.com/large-numbers.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans JP',sans-serif;background:#FFFFFF;color:#1E293B;line-height:1.8;}
+@media(min-width:640px){body{max-width:680px;margin:0 auto;}}
+.header{background:linear-gradient(160deg,#FFFDF5,#FFF1CE);border-bottom:3px solid #FFD873;position:relative;overflow:hidden;padding:20px;}
+.header a{color:#6B5A2E;font-size:13px;text-decoration:none;display:block;}
+.header h1{color:#122A64;font-size:18px;font-weight:700;margin-top:4px;}
+.content{padding:24px 20px 48px;}
+.byline{font-size:12px;color:#94A3B8;margin-bottom:16px;}
+.eyecatch{background:linear-gradient(135deg,#FFF7E6,#FBEAC2);border-radius:12px;padding:20px;margin-bottom:28px;border-left:4px solid #2563EB;}
+.eyecatch p{font-size:14px;color:#1E3A8A;margin:0;}
+h2{font-size:17px;font-weight:700;color:#1E293B;margin:32px 0 12px;padding-left:10px;border-left:4px solid #2563EB;}
+h3{font-size:15px;font-weight:700;color:#1E293B;margin:22px 0 8px;}
+p{font-size:14px;color:#374151;margin-bottom:14px;}
+ul,ol{font-size:14px;color:#374151;padding-left:22px;margin-bottom:14px;}
+ul li,ol li{margin-bottom:8px;}
+.tip-box{background:#F0FDF4;border-radius:10px;padding:16px 18px;margin:16px 0;border-left:4px solid #22C55E;}
+.tip-box p{margin:0;font-size:14px;color:#14532D;}
+.answer-box{background:#FEF2F2;border:2px solid #FCA5A5;border-radius:12px;padding:16px 18px;margin:16px 0;}
+.answer-box p{margin-bottom:6px;}
+.ex-box{background:#FFF7ED;border-left:4px solid #F59E0B;border-radius:10px;padding:14px 16px;margin:14px 0;}
+.ex-box p{margin-bottom:6px;}
+.formula{background:#EEF2FF;border:2px solid #C7D2FE;border-radius:12px;padding:14px 18px;margin:14px 0;text-align:center;font-size:15px;font-weight:700;color:#3730A3;}
+.cv-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;}
+.cv-table th,.cv-table td{border:1px solid #E2E8F0;padding:8px 10px;text-align:center;background:#fff;}
+.cv-table th{background:#FFF7E6;color:#1E3A8A;}
+.cta{background:#122A64;border-radius:14px;padding:22px 20px;margin:32px 0;text-align:center;}
+.cta p{color:rgba(255,255,255,0.9);font-size:13px;margin-bottom:12px;}
+.cta a{display:inline-block;background:#fff;color:#1E40AF;font-weight:700;font-size:15px;padding:12px 28px;border-radius:50px;text-decoration:none;}
+footer{text-align:center;padding:16px;font-size:11px;color:#94A3B8;border-top:1px solid #E2E8F0;}
+footer a{color:#94A3B8;text-decoration:underline;}
+.ref-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:16px 18px;margin:24px 0;}
+.ref-box .ref-title{font-size:13px;font-weight:700;color:#475569;margin-bottom:8px;}
+.ref-box ul{font-size:12px;color:#64748B;margin-bottom:0;padding-left:18px;}
+.ref-box li{margin-bottom:5px;}
+.ref-box a{color:#2563EB;}
+.err-case{background:#fff;border:1px solid #FECACA;border-radius:10px;padding:12px 14px;margin:12px 0;}
+.err-case .err-head{font-size:15px;font-weight:700;color:#991B1B;margin-bottom:6px;}
+.err-case .err-tag{display:inline-block;background:#EF4444;color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:1px 7px;margin-right:6px;vertical-align:2px;}
+.err-case p{font-size:13px;margin-bottom:6px;}
+.err-case p:last-child{margin-bottom:0;}
+.try-box{background:#EFF6FF;border-left:4px solid #2563EB;border-radius:10px;padding:16px 18px;margin:18px 0;}
+.try-box .try-title{font-size:13px;font-weight:700;color:#1E3A8A;margin-bottom:6px;}
+.try-box p{font-size:13px;color:#1E3A8A;margin-bottom:10px;}
+.try-box a{display:inline-block;background:#2563EB;color:#fff;font-weight:700;font-size:13px;padding:9px 18px;border-radius:50px;text-decoration:none;}
+.cv-table td.l,.cv-table th.l{text-align:left;}
+</style>
+<script>if(location.hostname==="nijumaru-drill.com"){location.replace("https://www.nijumaru-drill.com"+location.pathname+location.search+location.hash);}</script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="大きな数の読み方・書き方【小学4年生】万・億・兆を4けたずつ区切るコツ">
+<meta property="og:description" content="大きな数は右から4けたずつ区切ると読める。1万は0が4こ、1億は8こ、1兆は12こ。漢数字を数字で書く手順、10倍・100倍・1/10の位の動き、3けたのカンマとの違いを例題と誤答例つきで解説｜にじゅうまる。算数ドリル">
+<meta property="og:url" content="https://www.nijumaru-drill.com/large-numbers.html">
+<meta property="og:site_name" content="にじゅうまる。算数ドリル">
+<meta property="og:image" content="https://www.nijumaru-drill.com/ogp-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="大きな数の読み方・書き方【小学4年生】万・億・兆を4けたずつ区切るコツ">
+<meta name="twitter:description" content="大きな数は右から4けたずつ区切ると読める。1万は0が4こ、1億は8こ、1兆は12こ。漢数字を数字で書く手順、10倍・100倍・1/10の位の動き、3けたのカンマとの違いを例題と誤答例つきで解説｜にじゅうまる。算数ドリル">
+<meta name="twitter:image" content="https://www.nijumaru-drill.com/ogp-default.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "大きな数の読み方・書き方｜万・億・兆",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-11-27",
+  "author": {
+    "@type": "Person",
+    "name": "丹羽拓馬",
+    "url": "https://www.nijumaru-drill.com/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "にじゅうまる。算数ドリル",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.nijumaru-drill.com/logo.png"
+    }
+  },
+  "mainEntityOfPage": "https://www.nijumaru-drill.com/large-numbers.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "大きな数の読み方のコツは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "右から4けたずつ区切り、区切りの左から順に「兆」「億」「万」をつけて読みます。まとまりの中は千・百・十・一のくり返しです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1億には0がいくつありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "8こです。1万は4こ、1兆は12こで、万・億・兆と進むごとに0が4こずつ増えます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1兆は1億の何倍ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1万倍です。0の数が8こから12こへ4こ増えるためです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "大きな数は何年生で習いますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "万の位までは3年生、億と兆は4年生で学びます。"
+      }
+    }
+  ]
+}
+</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3034271297570921" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="header">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 12px;"><a href="/" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;"><img src="/logo.png" alt="にじゅうまるドリル" width="28" height="28" style="display:block;"><span style="color:#122A64;font-size:13px;font-weight:800;">にじゅうまるドリル</span></a><nav aria-label="サイトメニュー" style="display:flex;gap:14px;"><a href="/about.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">サイトについて</a><a href="/contact.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">お問い合わせ</a></nav></div>
+  <h1>大きな数の読み方・書き方｜万・億・兆</h1>
+</div>
+<div class="content">
+<p class="byline">公開日: 2026年11月27日｜最終更新: 2026年11月27日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
+<div class="eyecatch">
+  <p>🔢 万は3年生、億と兆は4年生で学びます。けたが多くなっても、一・十・百・千のくり返しに気づけば読み書きは難しくありません。右から4けたずつ区切る方法を、例題つきで紹介します。</p>
+</div>
+<h2>【直答】大きな数は右から4けたずつ区切る</h2>
+<div class="answer-box">
+  <p>例：<strong>520300000</strong> → 右から4けたずつ区切ると <strong>5｜2030｜0000</strong></p>
+  <p>→ 区切りの左から「億」「万」をつけて <strong>5億2030万</strong>（五億二千三十万）</p>
+</div>
+<p>日本の数の読み方は、一・十・百・千の4つを1つのまとまりにして、そのまとまりに「万」「億」「兆」と名前をつけていく仕組みです。</p>
+
+<h2>位取りの表で仕組みを見る</h2>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+<table class="cv-table" style="font-size:12px;white-space:nowrap;">
+  <tr><th>兆の位</th><th colspan="4">億のまとまり</th><th colspan="4">万のまとまり</th><th colspan="4">一のまとまり</th></tr>
+  <tr><td>一兆</td><td>千億</td><td>百億</td><td>十億</td><td>一億</td><td>千万</td><td>百万</td><td>十万</td><td>一万</td><td>千</td><td>百</td><td>十</td><td>一</td></tr>
+</table>
+</div>
+<p>どのまとまりの中も「千・百・十・一」のくり返しです。だから4けたの数（たとえば2030＝二千三十）が読めれば、どんなに大きな数でも、まとまりごとに読んで「億」「万」をつけるだけで読めます。</p>
+<table class="cv-table">
+  <tr><th>数</th><th>0の数</th><th>数字</th></tr>
+  <tr><td>1万</td><td>4こ</td><td>10000</td></tr>
+  <tr><td>1億</td><td>8こ</td><td>100000000</td></tr>
+  <tr><td>1兆</td><td>12こ</td><td>1000000000000</td></tr>
+</table>
+<p>万から億、億から兆へは、0が4こずつ増えます。1億は1万の1万倍、1兆は1億の1万倍です。</p>
+
+<h2>漢数字を数字で書く手順</h2>
+<p>「三十億七千万」を数字で書くときは、まず<strong>まとまりの箱</strong>を用意します。</p>
+<ol>
+  <li>億のまとまり：三十 → <strong>0030</strong>（左の0は書かない）</li>
+  <li>万のまとまり：七千 → <strong>7000</strong></li>
+  <li>一のまとまり：なし → <strong>0000</strong></li>
+</ol>
+<p>つなげて <strong>3070000000</strong>。まとまりの中で何もない位には必ず0を書くこと、一のまとまりがなくても0000を書くことがポイントです。最後に右から4けたずつ区切り直して、読み方が戻るかを確かめましょう。</p>
+
+<h2>3けたごとのカンマとのちがい</h2>
+<p>新聞やお店では「3,070,000,000」のように<strong>3けたごと</strong>にカンマを打ちます。これは英語の数の読み方（thousand・million）に合わせた区切りで、日本語の「万・億」の区切り（4けた）とはずれています。カンマの位置で万や億を読もうとすると間違えるので、日本語で読むときは<strong>自分で4けたごとに線を引き直す</strong>のが確実です。</p>
+
+<h2>10倍・100倍・1/10にした数</h2>
+<p>数を10倍すると、どの数字も位が1つ上がり、右に0が1つつきます。100倍なら位が2つ上がり、0が2つつきます。1/10にすると位が1つ下がります（一の位が0の数なら、0が1つ減ります）。</p>
+<ul>
+  <li>4500万の10倍 → 4億5000万（45000000 → 450000000）</li>
+  <li>4500万の100倍 → 45億</li>
+  <li>4500万の1/10 → 450万</li>
+</ul>
+
+<h2>例題で確かめる</h2>
+<div class="ex-box"><p><strong>例題1：</strong>80604000を漢字で読みなさい。</p><p><strong>解き方：</strong>8060｜4000 → <strong>八千六十万四千</strong></p></div>
+<div class="ex-box"><p><strong>例題2：</strong>三十億七千万を数字で書きなさい。</p><p><strong>解き方：</strong>30｜7000｜0000 → <strong>3070000000</strong></p></div>
+<div class="ex-box"><p><strong>例題3：</strong>1億は1000万の何倍ですか。</p><p><strong>解き方：</strong>1000万の10倍が1億なので <strong>10倍</strong></p></div>
+<div class="ex-box"><p><strong>例題4：</strong>1兆は1億の何倍ですか。</p><p><strong>解き方：</strong>0が8こから12こへ4こ増えるので <strong>1万倍</strong></p></div>
+<div class="ex-box"><p><strong>例題5：</strong>9800万と1億、大きいのはどちら？</p><p><strong>解き方：</strong>9800万は8けた、1億は9けた。けた数が多い <strong>1億</strong> の方が大きい</p></div>
+
+<h2>よくある誤答例と、家庭での直し方</h2>
+<div class="err-case">
+  <p class="err-head"><span class="err-tag">誤答</span>三十億七千万 → 307000000（0が1つ足りない）</p>
+  <p>まとまりの中の0を書き落としています。頭の中だけで0を数えると起きやすいミスです。</p>
+  <p><strong>直し方：</strong>ノートに4マスの箱を3つ書き、まとまりごとに数字を入れさせます。空いたマスに0を書く作業を目で確かめられます。</p>
+</div>
+<div class="err-case">
+  <p class="err-head"><span class="err-tag">誤答</span>3,070,000,000 を「三百七万」と読む</p>
+  <p>3けたのカンマを、万の区切りと思って読んでいます。</p>
+  <p><strong>直し方：</strong>カンマを消して、右から4けたずつ鉛筆で線を引き直させます。「カンマは英語の区切り」と一言伝えるだけでも混乱が減ります。</p>
+</div>
+<div class="err-case">
+  <p class="err-head"><span class="err-tag">誤答</span>8060万4000 を「八十六万四千」と読む</p>
+  <p>まとまりの中の0の位（百の位）を飛ばして読んでいます。</p>
+  <p><strong>直し方：</strong>「8060」だけを取り出して「八千六十」と読む練習をします。4けたの数を正しく読めることが、大きな数の土台です。</p>
+</div>
+
+<h2>家庭での声かけ</h2>
+<p>大きな数は、身のまわりのニュースや資料に出てきます。日本の人口（約1億2千万人）、市の予算、山の高さ、宇宙の距離など、新聞やテレビの数字を見つけたら「何て読む？」と聞いてみてください。読めたら「それを数字で書くと0はいくつ？」と逆向きにも聞くと、読み書きの両方の練習になります。</p>
+
+<div class="try-box">
+  <div class="try-title">✏️ ドリルで確かめる</div>
+  <p>大きな数の位取りは、4年生のドリルの計算問題の土台になります。けたの多い計算で、答えの見当をつける練習もしてみてください。</p>
+  <a href="/drill.html?grade=4">4年生のドリルをやってみる →</a>
+</div>
+
+<div class="ref-box">
+  <div class="ref-title">📚 参考資料</div>
+  <ul>
+    <li><a href="https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_01.pdf" target="_blank" rel="noopener">文部科学省「小学校学習指導要領（平成29年告示）」</a></li>
+    <li><a href="https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2019/03/18/1387017_004.pdf" target="_blank" rel="noopener">文部科学省「小学校学習指導要領（平成29年告示）解説 算数編」</a></li>
+  </ul>
+  <p style="font-size:11px;color:#94A3B8;margin:8px 0 0;">確認日: 2026年11月27日。万（第3学年）、億・兆（第4学年）の学年配当は上記資料で確認しています。例題の答えはすべて検算しています。</p>
+</div>
+
+<h2>よくある質問</h2>
+<h3>Q1. 大きな数の読み方のコツは？</h3>
+<p>右から4けたずつ区切り、区切りの左から順に「兆」「億」「万」をつけて読みます。まとまりの中は千・百・十・一のくり返しです。</p>
+<h3>Q2. 1億には0がいくつありますか？</h3>
+<p>8こです。1万は4こ、1兆は12こで、万・億・兆と進むごとに0が4こずつ増えます。</p>
+<h3>Q3. 1兆は1億の何倍ですか？</h3>
+<p>1万倍です。0の数が8こから12こへ4こ増えるためです。</p>
+<h3>Q4. 大きな数は何年生で習いますか？</h3>
+<p>万の位までは3年生、億と兆は4年生で学びます。</p>
+
+<h2>まとめ</h2>
+<ul>
+  <li>大きな数は右から4けたずつ区切って読む</li>
+  <li>まとまりの中は千・百・十・一のくり返し</li>
+  <li>1万は0が4こ、1億は8こ、1兆は12こ</li>
+  <li>3けたのカンマは日本語の万・億の区切りとちがう</li>
+</ul>
+
+<div style="margin:32px 0;padding:20px 16px;background:#FFFFFF;border-radius:14px;border:1px solid #E2E8F0;">
+  <div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:14px;">📖 関連記事</div>
+  <div style="display:grid;gap:8px;">
+    <a href="/gaisuu-shishagoonyuu-guide.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">🎯</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">がい数と四捨五入（4年生）</span>
+    </a>
+    <a href="/grade-4-tips.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">4️⃣</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">小学4年生の算数 家庭ガイド</span>
+    </a>
+    <a href="/grade-3-tips.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">3️⃣</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">小学3年生の算数 家庭ガイド</span>
+    </a>
+    <a href="/calculation-power.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">💪</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">小学生の計算力を上げる方法</span>
+    </a>
+  </div>
+</div>
+<div class="cta">
+  <p>無料・アプリ不要で今すぐ練習できます！</p>
+  <a href="/drill.html">にじゅうまる。算数ドリルをやってみる →</a>
+</div>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:16px;margin:28px 0 8px;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+    <img src="/logo.png" width="40" height="40" alt="にじゅうまるドリル" style="border-radius:9px;">
+    <div><div style="font-size:13px;font-weight:700;color:#1E293B;">執筆・運営：丹羽拓馬</div><div style="font-size:11px;color:#64748B;">にじゅうまる。算数ドリル 運営者</div></div>
+  </div>
+  <p style="font-size:12px;color:#475569;line-height:1.8;margin:0;">子どもの算数のつまずきを家庭で解消したいという思いから、無料の算数ドリルと解説記事を個人で制作・運営しています。記事は文部科学省の学習指導要領を確認し、例題を検算したうえで公開しています。誤りや改善のご指摘は<a href="/contact.html" style="color:#2563EB;">お問い合わせ</a>より歓迎します。<a href="/about.html" style="color:#2563EB;">運営者について詳しく →</a></p>
+</div>
+<footer>
+  © 2025 にじゅうまる。算数ドリル. All rights reserved.<br>
+  <nav aria-label="フッターメニュー" style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:8px;font-size:13px;line-height:1.6;">
+    <a href="/" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">トップ</a>
+    <a href="/about.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">サイトについて・運営者情報</a>
+    <a href="/privacy.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">プライバシーポリシー</a>
+    <a href="/contact.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">お問い合わせ</a>
+    <a href="/terms.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">利用規約・免責事項</a>
+    <a href="/tokusho.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">特定商取引法に基づく表記</a>
+  </nav>
+</footer>
+</body>
+</html>

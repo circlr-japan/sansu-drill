@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y55CVCFC9P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-Y55CVCFC9P");
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>比例と反比例の見分け方【小学6年生】式・表・グラフの特徴を例題で解説 | にじゅうまる。</title>
+<meta name="description" content="比例はy＝決まった数×x、反比例はx×y＝決まった数。表で2倍・3倍を確かめる見分け方、決まった数の求め方、グラフの形の違い、「増えるから比例」という誤解まで例題つきで解説｜にじゅうまる。算数ドリル">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.nijumaru-drill.com/hirei-hanpirei.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans JP',sans-serif;background:#FFFFFF;color:#1E293B;line-height:1.8;}
+@media(min-width:640px){body{max-width:680px;margin:0 auto;}}
+.header{background:linear-gradient(160deg,#FFFDF5,#FFF1CE);border-bottom:3px solid #FFD873;position:relative;overflow:hidden;padding:20px;}
+.header a{color:#6B5A2E;font-size:13px;text-decoration:none;display:block;}
+.header h1{color:#122A64;font-size:18px;font-weight:700;margin-top:4px;}
+.content{padding:24px 20px 48px;}
+.byline{font-size:12px;color:#94A3B8;margin-bottom:16px;}
+.eyecatch{background:linear-gradient(135deg,#FFF7E6,#FBEAC2);border-radius:12px;padding:20px;margin-bottom:28px;border-left:4px solid #2563EB;}
+.eyecatch p{font-size:14px;color:#1E3A8A;margin:0;}
+h2{font-size:17px;font-weight:700;color:#1E293B;margin:32px 0 12px;padding-left:10px;border-left:4px solid #2563EB;}
+h3{font-size:15px;font-weight:700;color:#1E293B;margin:22px 0 8px;}
+p{font-size:14px;color:#374151;margin-bottom:14px;}
+ul,ol{font-size:14px;color:#374151;padding-left:22px;margin-bottom:14px;}
+ul li,ol li{margin-bottom:8px;}
+.tip-box{background:#F0FDF4;border-radius:10px;padding:16px 18px;margin:16px 0;border-left:4px solid #22C55E;}
+.tip-box p{margin:0;font-size:14px;color:#14532D;}
+.answer-box{background:#FEF2F2;border:2px solid #FCA5A5;border-radius:12px;padding:16px 18px;margin:16px 0;}
+.answer-box p{margin-bottom:6px;}
+.ex-box{background:#FFF7ED;border-left:4px solid #F59E0B;border-radius:10px;padding:14px 16px;margin:14px 0;}
+.ex-box p{margin-bottom:6px;}
+.formula{background:#EEF2FF;border:2px solid #C7D2FE;border-radius:12px;padding:14px 18px;margin:14px 0;text-align:center;font-size:15px;font-weight:700;color:#3730A3;}
+.cv-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;}
+.cv-table th,.cv-table td{border:1px solid #E2E8F0;padding:8px 10px;text-align:center;background:#fff;}
+.cv-table th{background:#FFF7E6;color:#1E3A8A;}
+.cta{background:#122A64;border-radius:14px;padding:22px 20px;margin:32px 0;text-align:center;}
+.cta p{color:rgba(255,255,255,0.9);font-size:13px;margin-bottom:12px;}
+.cta a{display:inline-block;background:#fff;color:#1E40AF;font-weight:700;font-size:15px;padding:12px 28px;border-radius:50px;text-decoration:none;}
+footer{text-align:center;padding:16px;font-size:11px;color:#94A3B8;border-top:1px solid #E2E8F0;}
+footer a{color:#94A3B8;text-decoration:underline;}
+.ref-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:16px 18px;margin:24px 0;}
+.ref-box .ref-title{font-size:13px;font-weight:700;color:#475569;margin-bottom:8px;}
+.ref-box ul{font-size:12px;color:#64748B;margin-bottom:0;padding-left:18px;}
+.ref-box li{margin-bottom:5px;}
+.ref-box a{color:#2563EB;}
+.err-case{background:#fff;border:1px solid #FECACA;border-radius:10px;padding:12px 14px;margin:12px 0;}
+.err-case .err-head{font-size:15px;font-weight:700;color:#991B1B;margin-bottom:6px;}
+.err-case .err-tag{display:inline-block;background:#EF4444;color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:1px 7px;margin-right:6px;vertical-align:2px;}
+.err-case p{font-size:13px;margin-bottom:6px;}
+.err-case p:last-child{margin-bottom:0;}
+.try-box{background:#EFF6FF;border-left:4px solid #2563EB;border-radius:10px;padding:16px 18px;margin:18px 0;}
+.try-box .try-title{font-size:13px;font-weight:700;color:#1E3A8A;margin-bottom:6px;}
+.try-box p{font-size:13px;color:#1E3A8A;margin-bottom:10px;}
+.try-box a{display:inline-block;background:#2563EB;color:#fff;font-weight:700;font-size:13px;padding:9px 18px;border-radius:50px;text-decoration:none;}
+.cv-table td.l,.cv-table th.l{text-align:left;}
+</style>
+<script>if(location.hostname==="nijumaru-drill.com"){location.replace("https://www.nijumaru-drill.com"+location.pathname+location.search+location.hash);}</script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="比例と反比例の見分け方【小学6年生】式・表・グラフの特徴を例題で解説">
+<meta property="og:description" content="比例はy＝決まった数×x、反比例はx×y＝決まった数。表で2倍・3倍を確かめる見分け方、決まった数の求め方、グラフの形の違い、「増えるから比例」という誤解まで例題つきで解説｜にじゅうまる。算数ドリル">
+<meta property="og:url" content="https://www.nijumaru-drill.com/hirei-hanpirei.html">
+<meta property="og:site_name" content="にじゅうまる。算数ドリル">
+<meta property="og:image" content="https://www.nijumaru-drill.com/ogp-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="比例と反比例の見分け方【小学6年生】式・表・グラフの特徴を例題で解説">
+<meta name="twitter:description" content="比例はy＝決まった数×x、反比例はx×y＝決まった数。表で2倍・3倍を確かめる見分け方、決まった数の求め方、グラフの形の違い、「増えるから比例」という誤解まで例題つきで解説｜にじゅうまる。算数ドリル">
+<meta name="twitter:image" content="https://www.nijumaru-drill.com/ogp-default.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "比例と反比例｜小学6年生 見分け方と式・グラフ",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-11-27",
+  "author": {
+    "@type": "Person",
+    "name": "丹羽拓馬",
+    "url": "https://www.nijumaru-drill.com/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "にじゅうまる。算数ドリル",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.nijumaru-drill.com/logo.png"
+    }
+  },
+  "mainEntityOfPage": "https://www.nijumaru-drill.com/hirei-hanpirei.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "比例と反比例の見分け方は？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "xを2倍・3倍にしたとき、yも2倍・3倍になれば比例、yが1/2・1/3になれば反比例です。表を横に見て確かめます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "比例の決まった数はどう求めますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "y÷xで求めます。x＝2のときy＝10なら、決まった数は5で、式はy＝5×xです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "「xが増えるとyも増える」なら比例ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "そうとは限りません。y＝x＋3のように、増えても2倍・3倍の関係にならない場合は比例ではありません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "反比例のグラフはどんな形ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "なめらかな曲線になり、0の点を通りません。比例のグラフは0の点を通る直線です。"
+      }
+    }
+  ]
+}
+</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3034271297570921" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="header">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 12px;"><a href="/" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;"><img src="/logo.png" alt="にじゅうまるドリル" width="28" height="28" style="display:block;"><span style="color:#122A64;font-size:13px;font-weight:800;">にじゅうまるドリル</span></a><nav aria-label="サイトメニュー" style="display:flex;gap:14px;"><a href="/about.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">サイトについて</a><a href="/contact.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">お問い合わせ</a></nav></div>
+  <h1>比例と反比例｜小学6年生 見分け方と式・グラフ</h1>
+</div>
+<div class="content">
+<p class="byline">公開日: 2026年11月27日｜最終更新: 2026年11月27日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
+<div class="eyecatch">
+  <p>📈 比例・反比例は6年生で学び、中学1年の関数の土台になる単元です。「xが増えるとyも増える＝比例」と覚えてしまうと、中学でつまずく原因になります。表・式・グラフの3つで見分ける方法をまとめます。</p>
+</div>
+<h2>【直答】比例と反比例の違い</h2>
+<table class="cv-table">
+  <tr><th></th><th>比例</th><th>反比例</th></tr>
+  <tr><td>表の特徴</td><td>xが2倍・3倍になると、yも2倍・3倍</td><td>xが2倍・3倍になると、yは1/2・1/3</td></tr>
+  <tr><td>式</td><td>y＝決まった数×x</td><td>x×y＝決まった数（y＝決まった数÷x）</td></tr>
+  <tr><td>決まった数の求め方</td><td>y÷x</td><td>x×y</td></tr>
+  <tr><td>グラフ</td><td>0の点を通る直線</td><td>なめらかな曲線（0の点を通らない）</td></tr>
+</table>
+
+<h2>比例：表を横に見て「何倍」を確かめる</h2>
+<p>1mの重さが40gの針金を考えます。長さをxm、重さをygとすると、表は次のようになります。</p>
+<table class="cv-table">
+  <tr><th>長さ x（m）</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+  <tr><th>重さ y（g）</th><td>40</td><td>80</td><td>120</td><td>160</td><td>200</td></tr>
+</table>
+<p>xが1から2へ2倍になると、yも40から80へ2倍。xが1から3へ3倍になると、yも3倍。これが比例です。表を<strong>縦に</strong>見ると、どの列もy÷x＝40になっています。この40が「決まった数」で、式は<strong>y＝40×x</strong>と書けます。</p>
+<div class="tip-box"><p>💡 決まった数は「xが1のときのyの値」です。針金なら1mあたりの重さ。5年生で学んだ「単位量あたりの大きさ」とつながっています。</p></div>
+
+<h2>反比例：かけ算の答えがいつも同じ</h2>
+<p>面積が24cm²の長方形で、縦をxcm、横をycmとします。</p>
+<table class="cv-table">
+  <tr><th>縦 x（cm）</th><td>1</td><td>2</td><td>3</td><td>4</td><td>6</td></tr>
+  <tr><th>横 y（cm）</th><td>24</td><td>12</td><td>8</td><td>6</td><td>4</td></tr>
+</table>
+<p>xが1から2へ2倍になると、yは24から12へ1/2。xが3倍になると、yは1/3。どの列も<strong>x×y＝24</strong>です。式は x×y＝24、または y＝24÷x と書けます。</p>
+
+<h2>「どちらでもない」関係もある</h2>
+<p>ともなって変わる2つの量が、いつも比例か反比例のどちらかになるとは限りません。</p>
+<ul>
+  <li><strong>y＝x＋3</strong>（今の年齢xと3年後の年齢y）：xが増えるとyも増えるが、xが2倍になってもyは2倍にならない → 比例ではない</li>
+  <li><strong>x＋y＝24</strong>（1日の昼の長さと夜の長さ）：xが増えるとyは減るが、x×yは一定でない → 反比例ではない</li>
+  <li><strong>正方形の1辺と面積</strong>：1辺が2倍になると面積は4倍 → どちらでもない</li>
+</ul>
+<p>「増える・減る」だけで判断せず、<strong>2倍・3倍にしたときにどうなるか</strong>を表で確かめるのが確実な方法です。</p>
+
+<h2>グラフの形</h2>
+<p>比例のグラフは、横じくと縦じくが交わる0の点を通る<strong>まっすぐな線</strong>になります。決まった数が大きいほど、線は急な傾きになります。反比例のグラフは、点をなめらかにつないだ<strong>曲線</strong>になり、0の点は通りません（xが0のときのyが決まらないため）。反比例の点を定規で結んで直線にしてしまう間違いに気をつけましょう。</p>
+
+<h2>例題で確かめる</h2>
+<div class="ex-box"><p><strong>例題1：</strong>y＝6×xで、xが7のときのyは？</p><p><strong>解き方：</strong>6×7＝<strong>42</strong></p></div>
+<div class="ex-box"><p><strong>例題2：</strong>yはxに比例し、x＝2のときy＝10です。x＝9のときのyは？</p><p><strong>解き方：</strong>決まった数は10÷2＝5。y＝5×9＝<strong>45</strong></p></div>
+<div class="ex-box"><p><strong>例題3：</strong>yはxに反比例し、x＝3のときy＝8です。x＝6のときのyは？</p><p><strong>解き方：</strong>決まった数は3×8＝24。y＝24÷6＝<strong>4</strong></p></div>
+<div class="ex-box"><p><strong>例題4：</strong>120kmの道のりを進むとき、時速xkmとかかる時間y時間の関係は？ 時速40kmなら何時間？</p><p><strong>解き方：</strong>x×y＝120なので<strong>反比例</strong>。y＝120÷40＝<strong>3時間</strong></p></div>
+<div class="ex-box"><p><strong>例題5：</strong>正方形の1辺xcmと、まわりの長さycmの関係は？</p><p><strong>解き方：</strong>y＝4×x なので<strong>比例</strong>（決まった数は4）。一方、1辺と面積の関係は比例でも反比例でもありません。</p></div>
+
+<h2>よくある誤答例と、家庭での直し方</h2>
+<div class="err-case">
+  <p class="err-head"><span class="err-tag">誤答</span>「年齢xと3年後の年齢y」を比例と答える</p>
+  <p>「xが増えるとyも増える」だけで比例と判断しています。</p>
+  <p><strong>直し方：</strong>表をかいて、x＝2のときy＝5、x＝4のときy＝7と書き出させ、「xが2倍のとき、yも2倍？」と確かめます。</p>
+</div>
+<div class="err-case">
+  <p class="err-head"><span class="err-tag">誤答</span>反比例の決まった数を y÷x で求める</p>
+  <p>比例の求め方をそのまま使っています。x＝3、y＝8なら8÷3になってしまい、整数になりません。</p>
+  <p><strong>直し方：</strong>「比例は割って同じ、反比例はかけて同じ」と、表の縦の列で計算して確かめさせます。</p>
+</div>
+<div class="err-case">
+  <p class="err-head"><span class="err-tag">誤答</span>反比例のグラフを定規で直線につなぐ</p>
+  <p>点の数が少ないと、直線に見えてしまいます。</p>
+  <p><strong>直し方：</strong>x＝1、2、3、4、6、8、12、24の点をすべて打たせると、曲がっていく様子が目で見えます。</p>
+</div>
+
+<h2>家庭での声かけ</h2>
+<p>比例は買い物の場面でよく出てきます。「1個120円のパンを5個買うと？ 10個なら？」と聞くと、個数が2倍になると代金も2倍になることに気づけます。反比例は「12個のクッキーを何人で分けるか」で、人数が2倍になると1人分が半分になる関係です。生活の中で「2倍にしたらどうなる？」と聞く習慣が、見分ける力につながります。</p>
+
+<div class="try-box">
+  <div class="try-title">✏️ ドリルで確かめる</div>
+  <p>比例・反比例は6年生のドリルで練習できます。答えが出たら「xを2倍にしたらyはどうなる？」と、表で確かめてみてください。</p>
+  <a href="/drill.html?grade=6">6年生のドリルをやってみる →</a>
+</div>
+
+<div class="ref-box">
+  <div class="ref-title">📚 参考資料</div>
+  <ul>
+    <li><a href="https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_01.pdf" target="_blank" rel="noopener">文部科学省「小学校学習指導要領（平成29年告示）」</a></li>
+    <li><a href="https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2019/03/18/1387017_004.pdf" target="_blank" rel="noopener">文部科学省「小学校学習指導要領（平成29年告示）解説 算数編」</a></li>
+  </ul>
+  <p style="font-size:11px;color:#94A3B8;margin:8px 0 0;">確認日: 2026年11月27日。比例・反比例の学年配当（第6学年）は上記資料で確認しています。例題の答えはすべて検算しています。</p>
+</div>
+
+<h2>よくある質問</h2>
+<h3>Q1. 比例と反比例の見分け方は？</h3>
+<p>xを2倍・3倍にしたとき、yも2倍・3倍になれば比例、yが1/2・1/3になれば反比例です。表を横に見て確かめます。</p>
+<h3>Q2. 比例の決まった数はどう求めますか？</h3>
+<p>y÷xで求めます。x＝2のときy＝10なら、決まった数は5で、式はy＝5×xです。</p>
+<h3>Q3. 「xが増えるとyも増える」なら比例ですか？</h3>
+<p>そうとは限りません。y＝x＋3のように、増えても2倍・3倍の関係にならない場合は比例ではありません。</p>
+<h3>Q4. 反比例のグラフはどんな形ですか？</h3>
+<p>なめらかな曲線になり、0の点を通りません。比例のグラフは0の点を通る直線です。</p>
+
+<h2>まとめ</h2>
+<ul>
+  <li>比例：xが2倍→yも2倍。y＝決まった数×x、決まった数はy÷x</li>
+  <li>反比例：xが2倍→yは1/2。x×y＝決まった数</li>
+  <li>「増える・減る」ではなく「何倍になるか」で見分ける</li>
+  <li>比例のグラフは0を通る直線、反比例は曲線</li>
+</ul>
+
+<div style="margin:32px 0;padding:20px 16px;background:#FFFFFF;border-radius:14px;border:1px solid #E2E8F0;">
+  <div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:14px;">📖 関連記事</div>
+  <div style="display:grid;gap:8px;">
+    <a href="/hi-guide.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">🍹</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">比の求め方・比の文章題（6年生）</span>
+    </a>
+    <a href="/sokudo-guide.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">🚗</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">速さの求め方（5年生）</span>
+    </a>
+    <a href="/grade-6-tips.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">6️⃣</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">小学6年生の算数 家庭ガイド</span>
+    </a>
+    <a href="/percentage-guide.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">％</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">割合・％のわかりやすい教え方</span>
+    </a>
+  </div>
+</div>
+<div class="cta">
+  <p>無料・アプリ不要で今すぐ練習できます！</p>
+  <a href="/drill.html">にじゅうまる。算数ドリルをやってみる →</a>
+</div>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:16px;margin:28px 0 8px;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+    <img src="/logo.png" width="40" height="40" alt="にじゅうまるドリル" style="border-radius:9px;">
+    <div><div style="font-size:13px;font-weight:700;color:#1E293B;">執筆・運営：丹羽拓馬</div><div style="font-size:11px;color:#64748B;">にじゅうまる。算数ドリル 運営者</div></div>
+  </div>
+  <p style="font-size:12px;color:#475569;line-height:1.8;margin:0;">子どもの算数のつまずきを家庭で解消したいという思いから、無料の算数ドリルと解説記事を個人で制作・運営しています。記事は文部科学省の学習指導要領を確認し、例題を検算したうえで公開しています。誤りや改善のご指摘は<a href="/contact.html" style="color:#2563EB;">お問い合わせ</a>より歓迎します。<a href="/about.html" style="color:#2563EB;">運営者について詳しく →</a></p>
+</div>
+<footer>
+  © 2025 にじゅうまる。算数ドリル. All rights reserved.<br>
+  <nav aria-label="フッターメニュー" style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:8px;font-size:13px;line-height:1.6;">
+    <a href="/" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">トップ</a>
+    <a href="/about.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">サイトについて・運営者情報</a>
+    <a href="/privacy.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">プライバシーポリシー</a>
+    <a href="/contact.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">お問い合わせ</a>
+    <a href="/terms.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">利用規約・免責事項</a>
+    <a href="/tokusho.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">特定商取引法に基づく表記</a>
+  </nav>
+</footer>
+</body>
+</html>

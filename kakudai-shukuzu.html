@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y55CVCFC9P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-Y55CVCFC9P");
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拡大図と縮図・縮尺の求め方【小学6年生】辺の長さ・角の大きさと地図の計算 | にじゅうまる。</title>
+<meta name="description" content="拡大図・縮図は、対応する辺の長さの比が等しく、対応する角の大きさが等しい図。2倍の拡大図で角は変わらない理由、縮尺1/25000の地図から実際の長さを求める計算、縮図で木の高さを求める方法を例題つきで解説｜にじゅうまる。算数ドリル">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.nijumaru-drill.com/kakudai-shukuzu.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans JP',sans-serif;background:#FFFFFF;color:#1E293B;line-height:1.8;}
+@media(min-width:640px){body{max-width:680px;margin:0 auto;}}
+.header{background:linear-gradient(160deg,#FFFDF5,#FFF1CE);border-bottom:3px solid #FFD873;position:relative;overflow:hidden;padding:20px;}
+.header a{color:#6B5A2E;font-size:13px;text-decoration:none;display:block;}
+.header h1{color:#122A64;font-size:18px;font-weight:700;margin-top:4px;}
+.content{padding:24px 20px 48px;}
+.byline{font-size:12px;color:#94A3B8;margin-bottom:16px;}
+.eyecatch{background:linear-gradient(135deg,#FFF7E6,#FBEAC2);border-radius:12px;padding:20px;margin-bottom:28px;border-left:4px solid #2563EB;}
+.eyecatch p{font-size:14px;color:#1E3A8A;margin:0;}
+h2{font-size:17px;font-weight:700;color:#1E293B;margin:32px 0 12px;padding-left:10px;border-left:4px solid #2563EB;}
+h3{font-size:15px;font-weight:700;color:#1E293B;margin:22px 0 8px;}
+p{font-size:14px;color:#374151;margin-bottom:14px;}
+ul,ol{font-size:14px;color:#374151;padding-left:22px;margin-bottom:14px;}
+ul li,ol li{margin-bottom:8px;}
+.tip-box{background:#F0FDF4;border-radius:10px;padding:16px 18px;margin:16px 0;border-left:4px solid #22C55E;}
+.tip-box p{margin:0;font-size:14px;color:#14532D;}
+.answer-box{background:#FEF2F2;border:2px solid #FCA5A5;border-radius:12px;padding:16px 18px;margin:16px 0;}
+.answer-box p{margin-bottom:6px;}
+.ex-box{background:#FFF7ED;border-left:4px solid #F59E0B;border-radius:10px;padding:14px 16px;margin:14px 0;}
+.ex-box p{margin-bottom:6px;}
+.formula{background:#EEF2FF;border:2px solid #C7D2FE;border-radius:12px;padding:14px 18px;margin:14px 0;text-align:center;font-size:15px;font-weight:700;color:#3730A3;}
+.cv-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;}
+.cv-table th,.cv-table td{border:1px solid #E2E8F0;padding:8px 10px;text-align:center;background:#fff;}
+.cv-table th{background:#FFF7E6;color:#1E3A8A;}
+.cta{background:#122A64;border-radius:14px;padding:22px 20px;margin:32px 0;text-align:center;}
+.cta p{color:rgba(255,255,255,0.9);font-size:13px;margin-bottom:12px;}
+.cta a{display:inline-block;background:#fff;color:#1E40AF;font-weight:700;font-size:15px;padding:12px 28px;border-radius:50px;text-decoration:none;}
+footer{text-align:center;padding:16px;font-size:11px;color:#94A3B8;border-top:1px solid #E2E8F0;}
+footer a{color:#94A3B8;text-decoration:underline;}
+.ref-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:16px 18px;margin:24px 0;}
+.ref-box .ref-title{font-size:13px;font-weight:700;color:#475569;margin-bottom:8px;}
+.ref-box ul{font-size:12px;color:#64748B;margin-bottom:0;padding-left:18px;}
+.ref-box li{margin-bottom:5px;}
+.ref-box a{color:#2563EB;}
+.err-case{background:#fff;border:1px solid #FECACA;border-radius:10px;padding:12px 14px;margin:12px 0;}
+.err-case .err-head{font-size:15px;font-weight:700;color:#991B1B;margin-bottom:6px;}
+.err-case .err-tag{display:inline-block;background:#EF4444;color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:1px 7px;margin-right:6px;vertical-align:2px;}
+.err-case p{font-size:13px;margin-bottom:6px;}
+.err-case p:last-child{margin-bottom:0;}
+.try-box{background:#EFF6FF;border-left:4px solid #2563EB;border-radius:10px;padding:16px 18px;margin:18px 0;}
+.try-box .try-title{font-size:13px;font-weight:700;color:#1E3A8A;margin-bottom:6px;}
+.try-box p{font-size:13px;color:#1E3A8A;margin-bottom:10px;}
+.try-box a{display:inline-block;background:#2563EB;color:#fff;font-weight:700;font-size:13px;padding:9px 18px;border-radius:50px;text-decoration:none;}
+.cv-table td.l,.cv-table th.l{text-align:left;}
+</style>
+<script>if(location.hostname==="nijumaru-drill.com"){location.replace("https://www.nijumaru-drill.com"+location.pathname+location.search+location.hash);}</script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="拡大図と縮図・縮尺の求め方【小学6年生】辺の長さ・角の大きさと地図の計算">
+<meta property="og:description" content="拡大図・縮図は、対応する辺の長さの比が等しく、対応する角の大きさが等しい図。2倍の拡大図で角は変わらない理由、縮尺1/25000の地図から実際の長さを求める計算、縮図で木の高さを求める方法を例題つきで解説｜にじゅうまる。算数ドリル">
+<meta property="og:url" content="https://www.nijumaru-drill.com/kakudai-shukuzu.html">
+<meta property="og:site_name" content="にじゅうまる。算数ドリル">
+<meta property="og:image" content="https://www.nijumaru-drill.com/ogp-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="拡大図と縮図・縮尺の求め方【小学6年生】辺の長さ・角の大きさと地図の計算">
+<meta name="twitter:description" content="拡大図・縮図は、対応する辺の長さの比が等しく、対応する角の大きさが等しい図。2倍の拡大図で角は変わらない理由、縮尺1/25000の地図から実際の長さを求める計算、縮図で木の高さを求める方法を例題つきで解説｜にじゅうまる。算数ドリル">
+<meta name="twitter:image" content="https://www.nijumaru-drill.com/ogp-default.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "拡大図と縮図・縮尺｜小学6年生",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-11-27",
+  "author": {
+    "@type": "Person",
+    "name": "丹羽拓馬",
+    "url": "https://www.nijumaru-drill.com/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "にじゅうまる。算数ドリル",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.nijumaru-drill.com/logo.png"
+    }
+  },
+  "mainEntityOfPage": "https://www.nijumaru-drill.com/kakudai-shukuzu.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "拡大図・縮図の条件は？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "対応する辺の長さの比がすべて等しく、対応する角の大きさがすべて等しいことです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "拡大図では角の大きさはどうなりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "変わりません。2倍の拡大図でも、角の大きさはもとの図と同じです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "縮尺1/25000の地図で4cmは実際何kmですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "4×25000＝100000cmで、1kmです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "縮図は何に使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "直接はかれない木や建物の高さ、川はばなどを、縮図をかいて求めるのに使えます。"
+      }
+    }
+  ]
+}
+</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3034271297570921" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="header">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 12px;"><a href="/" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;"><img src="/logo.png" alt="にじゅうまるドリル" width="28" height="28" style="display:block;"><span style="color:#122A64;font-size:13px;font-weight:800;">にじゅうまるドリル</span></a><nav aria-label="サイトメニュー" style="display:flex;gap:14px;"><a href="/about.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">サイトについて</a><a href="/contact.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">お問い合わせ</a></nav></div>
+  <h1>拡大図と縮図・縮尺｜小学6年生</h1>
+</div>
+<div class="content">
+<p class="byline">公開日: 2026年11月27日｜最終更新: 2026年11月27日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
+<div class="eyecatch">
+  <p>🔍 拡大図と縮図は6年生で学びます。「形を変えずに大きさだけ変える」とはどういうことか、辺と角に分けて考えるのがポイント。縮尺を使った地図の計算や、縮図で高さを求める活用までまとめます。</p>
+</div>
+<h2>【直答】拡大図・縮図の2つの条件</h2>
+<div class="answer-box">
+  <p><strong>① 対応する辺の長さの比が、すべて等しい</strong>（2倍の拡大図なら、どの辺も2倍）</p>
+  <p><strong>② 対応する角の大きさが、すべて等しい</strong>（拡大しても縮小しても、角は変わらない）</p>
+</div>
+<p>例：3cm・4cm・5cmの三角形の2倍の拡大図 → 6cm・8cm・10cm。角の大きさはもとの三角形と同じです。</p>
+
+<h2>「形が同じ」とはどういうことか</h2>
+<p>スマートフォンで写真を指で広げると、写真は大きくなりますが、写っているものの形は変わりません。これが拡大です。もし縦だけを引きのばすと、顔が細長くなって形が変わります。拡大図・縮図は、<strong>すべての辺を同じ倍率で</strong>大きく（小さく）した図です。</p>
+<p>角の大きさは、辺の長さとは関係なく「開き具合」を表すので、拡大しても変わりません。2倍の拡大図で角まで2倍にすると、図の形が変わってしまいます。</p>
+<div class="tip-box"><p>💡 辺の長さの関係は、6年生で学ぶ<a href="/hi-guide.html">比</a>とつながっています。「もとの図：拡大図＝1:2」と比で表すと、どの辺の組でも同じ比になります。</p></div>
+
+<h2>拡大図・縮図のかき方</h2>
+<ul>
+  <li><strong>辺の長さと角の大きさを使う：</strong>もとの図の辺を2倍した長さでかき、角は分度器で同じ大きさにする</li>
+  <li><strong>1つの点を中心にする：</strong>中心の点から各頂点に向かって直線をひき、中心からの長さを2倍にしたところに点を打って結ぶ（1/2の縮図なら半分の位置）</li>
+</ul>
+<p>方眼紙を使うと、マスの数を2倍にするだけで拡大図がかけるので、最初の練習におすすめです。</p>
+
+<h2>縮尺：地図の長さと実際の長さ</h2>
+<p>実際の長さを縮めた割合を<strong>縮尺</strong>といいます。縮尺1/25000（1:25000とも書く）の地図では、地図上の1cmが実際の25000cmにあたります。</p>
+<table class="cv-table">
+  <tr><th>地図上の長さ</th><th>計算</th><th>実際の長さ</th></tr>
+  <tr><td>1cm</td><td>1×25000＝25000cm</td><td>250m</td></tr>
+  <tr><td>4cm</td><td>4×25000＝100000cm</td><td>1km</td></tr>
+  <tr><td>10cm</td><td>10×25000＝250000cm</td><td>2.5km</td></tr>
+</table>
+<p>計算はcmで行い、最後にm・kmに直します。1m＝100cm、1km＝1000m＝100000cm。0の数え間違いが起きやすいので、<a href="/tanni-kanzan-guide.html">単位の換算</a>の位取り表を使うと確実です。</p>
+
+<h2>縮図を使って高さを求める</h2>
+<p>同じ時刻に、長さ1mの棒の影が1.5m、木の影が6mだったとします。棒と影、木と影は同じ形の直角三角形（縮図の関係）になるので、影の長さが4倍（6÷1.5＝4）なら、木の高さも4倍で <strong>4m</strong> です。直接はかれない高さや距離を、縮図を使って求められるのがこの単元の活用です。</p>
+
+<h2>例題で確かめる</h2>
+<div class="ex-box"><p><strong>例題1：</strong>辺が3cm・4cm・5cmの三角形の2倍の拡大図の辺の長さは？</p><p><strong>解き方：</strong>すべて2倍して <strong>6cm・8cm・10cm</strong></p></div>
+<div class="ex-box"><p><strong>例題2：</strong>もとの図の角が40°のとき、3倍の拡大図の対応する角は？</p><p><strong>解き方：</strong>角は変わらないので <strong>40°</strong></p></div>
+<div class="ex-box"><p><strong>例題3：</strong>縮尺1/50000の地図で3cmの長さは、実際には何km？</p><p><strong>解き方：</strong>3×50000＝150000cm＝<strong>1.5km</strong></p></div>
+<div class="ex-box"><p><strong>例題4：</strong>実際の2kmを、縮尺1/25000の地図に表すと何cm？</p><p><strong>解き方：</strong>2km＝200000cm。200000÷25000＝<strong>8cm</strong></p></div>
+<div class="ex-box"><p><strong>例題5：</strong>1mの棒の影が1.5m、木の影が6mのとき、木の高さは？</p><p><strong>解き方：</strong>6÷1.5＝4倍なので、1×4＝<strong>4m</strong></p></div>
+
+<h2>よくある誤答例と、家庭での直し方</h2>
+<div class="err-case">
+  <p class="err-head"><span class="err-tag">誤答</span>3cm・4cm・5cmの拡大図を5cm・6cm・7cm（どれも＋2cm）</p>
+  <p>同じ長さを<strong>たして</strong>大きくしています。これでは形が変わります。</p>
+  <p><strong>直し方：</strong>方眼紙に両方をかかせて比べます。たした図は形がくずれていることが目でわかります。「拡大は、かけ算」と確認します。</p>
+</div>
+<div class="err-case">
+  <p class="err-head"><span class="err-tag">誤答</span>2倍の拡大図の角を80°（もとの角40°×2）</p>
+  <p>辺と同じように、角も2倍にしています。</p>
+  <p><strong>直し方：</strong>写真を拡大しても顔の形が変わらないことを例に、「開き具合は大きさと関係ない」と伝えます。分度器で実際に測ると確かめられます。</p>
+</div>
+<div class="err-case">
+  <p class="err-head"><span class="err-tag">誤答</span>縮尺1/25000で4cm → 100000km</p>
+  <p>cmのまま計算した答えに、kmをつけています。</p>
+  <p><strong>直し方：</strong>計算した数字にまず「cm」を書かせ、それからm、kmへ1段ずつ直させます。「4cmの地図で10万kmは地球2周より長い」と現実と比べるのも効果があります。</p>
+</div>
+
+<h2>家庭での声かけ</h2>
+<p>地図アプリや紙の地図には、縮尺を表す線（スケールバー）がかいてあります。「この線の長さは実際には何m？」「家から駅までは地図で何cm？ 実際は何m？」と一緒に調べてみてください。コピー機の「141％」「71％」も拡大・縮小の倍率です。</p>
+
+<div class="try-box">
+  <div class="try-title">✏️ ドリルで確かめる</div>
+  <p>6年生のドリルで、比や図形の計算を練習できます。縮尺の計算は、単位をcmで計算してから直す順番を意識してください。</p>
+  <a href="/drill.html?grade=6">6年生のドリルをやってみる →</a>
+</div>
+
+<div class="ref-box">
+  <div class="ref-title">📚 参考資料</div>
+  <ul>
+    <li><a href="https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_01.pdf" target="_blank" rel="noopener">文部科学省「小学校学習指導要領（平成29年告示）」</a></li>
+    <li><a href="https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2019/03/18/1387017_004.pdf" target="_blank" rel="noopener">文部科学省「小学校学習指導要領（平成29年告示）解説 算数編」</a></li>
+  </ul>
+  <p style="font-size:11px;color:#94A3B8;margin:8px 0 0;">確認日: 2026年11月27日。拡大図・縮図の学年配当（第6学年）は上記資料で確認しています。例題の答えはすべて検算しています。</p>
+</div>
+
+<h2>よくある質問</h2>
+<h3>Q1. 拡大図・縮図の条件は？</h3>
+<p>対応する辺の長さの比がすべて等しく、対応する角の大きさがすべて等しいことです。</p>
+<h3>Q2. 拡大図では角の大きさはどうなりますか？</h3>
+<p>変わりません。2倍の拡大図でも、角の大きさはもとの図と同じです。</p>
+<h3>Q3. 縮尺1/25000の地図で4cmは実際何kmですか？</h3>
+<p>4×25000＝100000cmで、1kmです。</p>
+<h3>Q4. 縮図は何に使えますか？</h3>
+<p>直接はかれない木や建物の高さ、川はばなどを、縮図をかいて求めるのに使えます。</p>
+
+<h2>まとめ</h2>
+<ul>
+  <li>拡大図・縮図は、辺の長さの比が等しく、角の大きさが等しい</li>
+  <li>辺はかけ算で大きくする。たし算では形が変わる</li>
+  <li>縮尺の計算はcmで行い、最後にm・kmに直す</li>
+  <li>縮図を使うと、直接はかれない高さも求められる</li>
+</ul>
+
+<div style="margin:32px 0;padding:20px 16px;background:#FFFFFF;border-radius:14px;border:1px solid #E2E8F0;">
+  <div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:14px;">📖 関連記事</div>
+  <div style="display:grid;gap:8px;">
+    <a href="/hi-guide.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">🍹</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">比の求め方・比の文章題（6年生）</span>
+    </a>
+    <a href="/geometry-guide.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">📐</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">図形・面積の求め方 完全攻略ガイド</span>
+    </a>
+    <a href="/kakudo-kiso.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">📐</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">角度の求め方・分度器の使い方</span>
+    </a>
+    <a href="/tanni-kanzan-guide.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">📏</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">単位の換算 完全ガイド</span>
+    </a>
+  </div>
+</div>
+<div class="cta">
+  <p>無料・アプリ不要で今すぐ練習できます！</p>
+  <a href="/drill.html">にじゅうまる。算数ドリルをやってみる →</a>
+</div>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:16px;margin:28px 0 8px;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+    <img src="/logo.png" width="40" height="40" alt="にじゅうまるドリル" style="border-radius:9px;">
+    <div><div style="font-size:13px;font-weight:700;color:#1E293B;">執筆・運営：丹羽拓馬</div><div style="font-size:11px;color:#64748B;">にじゅうまる。算数ドリル 運営者</div></div>
+  </div>
+  <p style="font-size:12px;color:#475569;line-height:1.8;margin:0;">子どもの算数のつまずきを家庭で解消したいという思いから、無料の算数ドリルと解説記事を個人で制作・運営しています。記事は文部科学省の学習指導要領を確認し、例題を検算したうえで公開しています。誤りや改善のご指摘は<a href="/contact.html" style="color:#2563EB;">お問い合わせ</a>より歓迎します。<a href="/about.html" style="color:#2563EB;">運営者について詳しく →</a></p>
+</div>
+<footer>
+  © 2025 にじゅうまる。算数ドリル. All rights reserved.<br>
+  <nav aria-label="フッターメニュー" style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:8px;font-size:13px;line-height:1.6;">
+    <a href="/" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">トップ</a>
+    <a href="/about.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">サイトについて・運営者情報</a>
+    <a href="/privacy.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">プライバシーポリシー</a>
+    <a href="/contact.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">お問い合わせ</a>
+    <a href="/terms.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">利用規約・免責事項</a>
+    <a href="/tokusho.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">特定商取引法に基づく表記</a>
+  </nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y55CVCFC9P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-Y55CVCFC9P");
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>速さの求め方【小学5年生】速さ・道のり・時間の公式と単位換算を例題で解説 | にじゅうまる。</title>
+<meta name="description" content="速さ＝道のり÷時間、道のり＝速さ×時間、時間＝道のり÷速さ。時速・分速・秒速の換算表、1時間30分を1.5時間に直す方法、つまずきやすい誤答例まで例題つきで解説｜にじゅうまる。算数ドリル">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.nijumaru-drill.com/sokudo-guide.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans JP',sans-serif;background:#FFFFFF;color:#1E293B;line-height:1.8;}
+@media(min-width:640px){body{max-width:680px;margin:0 auto;}}
+.header{background:linear-gradient(160deg,#FFFDF5,#FFF1CE);border-bottom:3px solid #FFD873;position:relative;overflow:hidden;padding:20px;}
+.header a{color:#6B5A2E;font-size:13px;text-decoration:none;display:block;}
+.header h1{color:#122A64;font-size:18px;font-weight:700;margin-top:4px;}
+.content{padding:24px 20px 48px;}
+.byline{font-size:12px;color:#94A3B8;margin-bottom:16px;}
+.eyecatch{background:linear-gradient(135deg,#FFF7E6,#FBEAC2);border-radius:12px;padding:20px;margin-bottom:28px;border-left:4px solid #2563EB;}
+.eyecatch p{font-size:14px;color:#1E3A8A;margin:0;}
+h2{font-size:17px;font-weight:700;color:#1E293B;margin:32px 0 12px;padding-left:10px;border-left:4px solid #2563EB;}
+h3{font-size:15px;font-weight:700;color:#1E293B;margin:22px 0 8px;}
+p{font-size:14px;color:#374151;margin-bottom:14px;}
+ul,ol{font-size:14px;color:#374151;padding-left:22px;margin-bottom:14px;}
+ul li,ol li{margin-bottom:8px;}
+.tip-box{background:#F0FDF4;border-radius:10px;padding:16px 18px;margin:16px 0;border-left:4px solid #22C55E;}
+.tip-box p{margin:0;font-size:14px;color:#14532D;}
+.answer-box{background:#FEF2F2;border:2px solid #FCA5A5;border-radius:12px;padding:16px 18px;margin:16px 0;}
+.answer-box p{margin-bottom:6px;}
+.ex-box{background:#FFF7ED;border-left:4px solid #F59E0B;border-radius:10px;padding:14px 16px;margin:14px 0;}
+.ex-box p{margin-bottom:6px;}
+.formula{background:#EEF2FF;border:2px solid #C7D2FE;border-radius:12px;padding:14px 18px;margin:14px 0;text-align:center;font-size:15px;font-weight:700;color:#3730A3;}
+.cv-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;}
+.cv-table th,.cv-table td{border:1px solid #E2E8F0;padding:8px 10px;text-align:center;background:#fff;}
+.cv-table th{background:#FFF7E6;color:#1E3A8A;}
+.cta{background:#122A64;border-radius:14px;padding:22px 20px;margin:32px 0;text-align:center;}
+.cta p{color:rgba(255,255,255,0.9);font-size:13px;margin-bottom:12px;}
+.cta a{display:inline-block;background:#fff;color:#1E40AF;font-weight:700;font-size:15px;padding:12px 28px;border-radius:50px;text-decoration:none;}
+footer{text-align:center;padding:16px;font-size:11px;color:#94A3B8;border-top:1px solid #E2E8F0;}
+footer a{color:#94A3B8;text-decoration:underline;}
+.ref-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:16px 18px;margin:24px 0;}
+.ref-box .ref-title{font-size:13px;font-weight:700;color:#475569;margin-bottom:8px;}
+.ref-box ul{font-size:12px;color:#64748B;margin-bottom:0;padding-left:18px;}
+.ref-box li{margin-bottom:5px;}
+.ref-box a{color:#2563EB;}
+.err-case{background:#fff;border:1px solid #FECACA;border-radius:10px;padding:12px 14px;margin:12px 0;}
+.err-case .err-head{font-size:15px;font-weight:700;color:#991B1B;margin-bottom:6px;}
+.err-case .err-tag{display:inline-block;background:#EF4444;color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:1px 7px;margin-right:6px;vertical-align:2px;}
+.err-case p{font-size:13px;margin-bottom:6px;}
+.err-case p:last-child{margin-bottom:0;}
+.try-box{background:#EFF6FF;border-left:4px solid #2563EB;border-radius:10px;padding:16px 18px;margin:18px 0;}
+.try-box .try-title{font-size:13px;font-weight:700;color:#1E3A8A;margin-bottom:6px;}
+.try-box p{font-size:13px;color:#1E3A8A;margin-bottom:10px;}
+.try-box a{display:inline-block;background:#2563EB;color:#fff;font-weight:700;font-size:13px;padding:9px 18px;border-radius:50px;text-decoration:none;}
+.cv-table td.l,.cv-table th.l{text-align:left;}
+</style>
+<script>if(location.hostname==="nijumaru-drill.com"){location.replace("https://www.nijumaru-drill.com"+location.pathname+location.search+location.hash);}</script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="速さの求め方【小学5年生】速さ・道のり・時間の公式と単位換算を例題で解説">
+<meta property="og:description" content="速さ＝道のり÷時間、道のり＝速さ×時間、時間＝道のり÷速さ。時速・分速・秒速の換算表、1時間30分を1.5時間に直す方法、つまずきやすい誤答例まで例題つきで解説｜にじゅうまる。算数ドリル">
+<meta property="og:url" content="https://www.nijumaru-drill.com/sokudo-guide.html">
+<meta property="og:site_name" content="にじゅうまる。算数ドリル">
+<meta property="og:image" content="https://www.nijumaru-drill.com/ogp-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="速さの求め方【小学5年生】速さ・道のり・時間の公式と単位換算を例題で解説">
+<meta name="twitter:description" content="速さ＝道のり÷時間、道のり＝速さ×時間、時間＝道のり÷速さ。時速・分速・秒速の換算表、1時間30分を1.5時間に直す方法、つまずきやすい誤答例まで例題つきで解説｜にじゅうまる。算数ドリル">
+<meta name="twitter:image" content="https://www.nijumaru-drill.com/ogp-default.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "速さの求め方｜小学5年生 公式・単位換算・文章題",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-11-27",
+  "author": {
+    "@type": "Person",
+    "name": "丹羽拓馬",
+    "url": "https://www.nijumaru-drill.com/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "にじゅうまる。算数ドリル",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.nijumaru-drill.com/logo.png"
+    }
+  },
+  "mainEntityOfPage": "https://www.nijumaru-drill.com/sokudo-guide.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "速さは何年生で習いますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "平成29年告示の学習指導要領では5年生です。以前は6年生の内容でしたが、5年生の「単位量あたりの大きさ」と続けて学ぶ形になりました。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1時間30分は何時間ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1.5時間です。30分は60分の半分なので0.5時間。1時間20分は1と1/3時間、1時間45分は1.75時間です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "時速を分速に直すには？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "60でわります。時速36kmなら36000m÷60＝分速600m。分速を秒速に直すときも60でわります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "「はじき」の図は使ってもいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "使ってかまいません。ただし図だけに頼ると式の向きを取り違えやすいので、「1時間でどれだけ進むか」という意味とセットで使うのがおすすめです。"
+      }
+    }
+  ]
+}
+</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3034271297570921" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="header">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 12px;"><a href="/" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;"><img src="/logo.png" alt="にじゅうまるドリル" width="28" height="28" style="display:block;"><span style="color:#122A64;font-size:13px;font-weight:800;">にじゅうまるドリル</span></a><nav aria-label="サイトメニュー" style="display:flex;gap:14px;"><a href="/about.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">サイトについて</a><a href="/contact.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">お問い合わせ</a></nav></div>
+  <h1>速さの求め方｜小学5年生 公式・単位換算・文章題</h1>
+</div>
+<div class="content">
+<p class="byline">公開日: 2026年11月27日｜最終更新: 2026年11月27日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
+<div class="eyecatch">
+  <p>🚗 速さは平成29年告示の学習指導要領で5年生の内容です。「はじき」の図を覚える前に、速さが「1時間（1分・1秒）あたりに進む道のり」だという意味をつかむと、3つの式を自分で組み立てられるようになります。</p>
+</div>
+<h2>【直答】速さ・道のり・時間を求める3つの式</h2>
+<div class="answer-box">
+  <p><strong>速さ ＝ 道のり ÷ 時間</strong>（例：120kmを2時間で進む → 120÷2＝時速60km）</p>
+  <p><strong>道のり ＝ 速さ × 時間</strong>（例：時速60kmで3時間 → 60×3＝180km）</p>
+  <p><strong>時間 ＝ 道のり ÷ 速さ</strong>（例：180kmを時速60kmで → 180÷60＝3時間）</p>
+</div>
+<p>3つとも「1時間あたり何km進むか」という速さの意味から作れる式です。下で意味から順に確認します。</p>
+
+<h2>速さとは「1あたりに進む道のり」</h2>
+<p>5年生では、速さの前に「単位量あたりの大きさ」（1m²あたりの人数、1Lあたりの道のりなど）を学びます。速さはその仲間で、<strong>1時間あたり・1分あたり・1秒あたりに進む道のり</strong>のことです。</p>
+<table class="cv-table">
+  <tr><th>言い方</th><th>意味</th><th>例</th></tr>
+  <tr><td>時速</td><td>1時間あたりに進む道のり</td><td>時速60km</td></tr>
+  <tr><td>分速</td><td>1分あたりに進む道のり</td><td>分速80m</td></tr>
+  <tr><td>秒速</td><td>1秒あたりに進む道のり</td><td>秒速5m</td></tr>
+</table>
+<p>「時速60km」は「1時間に60km進む」という意味なので、2時間なら60×2＝120km、3時間なら60×3＝180km。これが<strong>道のり＝速さ×時間</strong>です。逆に120kmを2時間で進んだなら、1時間分は120÷2＝60km。これが<strong>速さ＝道のり÷時間</strong>です。</p>
+<div class="tip-box">
+  <p>💡 「はじき（みはじ）」の図は便利ですが、図だけで覚えると、問題の形が少し変わったときにどこを隠せばよいか迷います。式に迷ったら「1時間でどれだけ進む？」と言葉に戻すと、かけるのか、わるのかを自分で決められます。</p>
+</div>
+
+<h2>時速・分速・秒速の換算表</h2>
+<p>時速を分速に直すときは÷60、分速を秒速に直すときも÷60です。1時間＝60分、1分＝60秒だからです。kmとmの換算（1km＝1000m）が同時に出てくるので、表で確認しておきましょう。</p>
+<table class="cv-table">
+  <tr><th>時速</th><th>分速</th><th>秒速</th></tr>
+  <tr><td>3.6km</td><td>60m</td><td>1m</td></tr>
+  <tr><td>4.8km（歩く速さの目安）</td><td>80m</td><td>約1.3m</td></tr>
+  <tr><td>36km</td><td>600m</td><td>10m</td></tr>
+  <tr><td>60km</td><td>1km（1000m）</td><td>約16.7m</td></tr>
+  <tr><td>72km</td><td>1200m</td><td>20m</td></tr>
+</table>
+<p>たとえば時速36kmは、36km＝36000mを60分でわって分速600m、さらに60秒でわって秒速10mです。「時速→分速→秒速」は小さくなる方向なので÷60、逆向きは×60と覚えておくと、向きを取り違えにくくなります。</p>
+
+<h2>時間が「何時間何分」のときは分数か小数に直す</h2>
+<p>速さの問題でいちばん間違いが出やすいのが、時間の表し方です。<strong>1時間30分は1.3時間ではなく1.5時間</strong>です。30分は60分の半分だからです。</p>
+<table class="cv-table">
+  <tr><th>時間</th><th>小数</th><th>分数</th></tr>
+  <tr><td>15分</td><td>0.25時間</td><td>1/4時間</td></tr>
+  <tr><td>20分</td><td>（0.333…）</td><td>1/3時間</td></tr>
+  <tr><td>30分</td><td>0.5時間</td><td>1/2時間</td></tr>
+  <tr><td>45分</td><td>0.75時間</td><td>3/4時間</td></tr>
+  <tr><td>1時間40分</td><td>（1.666…）</td><td>1と2/3時間（5/3時間）</td></tr>
+</table>
+<p>20分や40分のように小数で割り切れない場合は、分数を使うか、速さを分速に直して「分」のまま計算すると、答えがきれいに出ます。</p>
+
+<h2>例題で確かめる</h2>
+<div class="ex-box">
+  <p><strong>例題1：</strong>300mを5分で歩きました。分速何mですか。</p>
+  <p><strong>解き方：</strong>速さ＝道のり÷時間 ＝ 300÷5 ＝ <strong>分速60m</strong></p>
+</div>
+<div class="ex-box">
+  <p><strong>例題2：</strong>分速80mで15分歩くと、何km進みますか。</p>
+  <p><strong>解き方：</strong>道のり＝80×15＝1200m。1000m＝1kmなので <strong>1.2km</strong></p>
+</div>
+<div class="ex-box">
+  <p><strong>例題3：</strong>時速45kmの車で180km進むには、何時間かかりますか。</p>
+  <p><strong>解き方：</strong>時間＝道のり÷速さ ＝ 180÷45 ＝ <strong>4時間</strong></p>
+</div>
+<div class="ex-box">
+  <p><strong>例題4：</strong>2.4kmの道のりを分速80mで歩くと、何分かかりますか。</p>
+  <p><strong>解き方：</strong>単位をmにそろえる。2.4km＝2400m。2400÷80＝<strong>30分</strong></p>
+</div>
+<div class="ex-box">
+  <p><strong>例題5：</strong>時速60kmで1時間30分走ると、何km進みますか。</p>
+  <p><strong>解き方：</strong>1時間30分＝1.5時間。60×1.5＝<strong>90km</strong>（時速60km＝分速1kmなので、90分×1km＝90kmと考えてもよい）</p>
+</div>
+<div class="ex-box">
+  <p><strong>例題6：</strong>90kmを1時間40分で走りました。時速何kmですか。</p>
+  <p><strong>解き方：</strong>1時間40分＝100分。分速は90÷100＝0.9km。時速は0.9×60＝<strong>時速54km</strong>（分数なら 90÷5/3＝90×3/5＝54）</p>
+</div>
+
+<h2>よくある誤答例と、家庭での直し方</h2>
+<div class="err-case">
+  <p class="err-head"><span class="err-tag">誤答</span>60×1.3＝78km</p>
+  <p>1時間30分を「1.3時間」と書いてしまうミスです。時間は60で1つ上がるので、10進法の小数とは区切りが違います。</p>
+  <p><strong>直し方：</strong>時計の文字盤を見せ、「30分は1時間の何分の1？」と聞きます。半分＝0.5と言えたら、15分・45分も同じように考えさせます。</p>
+</div>
+<div class="err-case">
+  <p class="err-head"><span class="err-tag">誤答</span>2.4÷80＝0.03分</p>
+  <p>kmとmが混ざったまま計算しています。答えが0.03分（約2秒）と極端に小さいのは、単位がそろっていないサインです。</p>
+  <p><strong>直し方：</strong>式を書く前に、問題文の単位に○をつけて「同じ単位になっている？」と確かめる習慣をつけます。答えを出したら「2.4kmを2秒で歩ける？」と現実と比べさせるのも有効です。</p>
+</div>
+<div class="err-case">
+  <p class="err-head"><span class="err-tag">誤答</span>時間を求めるのに 45÷180＝0.25時間</p>
+  <p>わる数とわられる数が逆になっています。図の「はじき」を形だけで覚えていると起きやすい間違いです。</p>
+  <p><strong>直し方：</strong>「1時間に45km進む。180kmは45kmが何こ分？」と包含の言葉で聞き直します。「何こ分」なら大きい方を小さい方でわる、と気づけます。</p>
+</div>
+
+<h2>家庭での声かけと練習のしかた</h2>
+<p>速さは日常の中で量感（だいたいの大きさの感覚）を育てやすい単元です。車に乗ったときにメーターを見て「いま時速40km。1時間このままなら何km？」、散歩のときに「家から駅まで何分？ 歩く速さが分速80mなら何m？」と聞いてみてください。</p>
+<div class="tip-box">
+  <p><strong>声かけの例：</strong>式を書く前に「何を求める問題？」「わかっているのはどれとどれ？」の2つだけを聞きます。答えが出たら「単位は時速？ 分速？」と最後に確認すると、単位の書き忘れも防げます。</p>
+</div>
+
+<div class="try-box">
+  <div class="try-title">✏️ ドリルで確かめる</div>
+  <p>速さは5年生のドリルで出題しています（平成29年告示の学習指導要領に合わせ、6年生では出題しません）。単位をそろえる手順を、ドリルでも1問ずつ試してください。</p>
+  <a href="/drill.html?grade=5">5年生のドリルをやってみる →</a>
+</div>
+
+<div class="ref-box">
+  <div class="ref-title">📚 参考資料</div>
+  <ul>
+    <li><a href="https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_01.pdf" target="_blank" rel="noopener">文部科学省「小学校学習指導要領（平成29年告示）」</a></li>
+    <li><a href="https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2019/03/18/1387017_004.pdf" target="_blank" rel="noopener">文部科学省「小学校学習指導要領（平成29年告示）解説 算数編」</a></li>
+  </ul>
+  <p style="font-size:11px;color:#94A3B8;margin:8px 0 0;">確認日: 2026年11月27日。速さの学年配当（第5学年）は上記資料で確認しています。例題の答えはすべて検算しています。</p>
+</div>
+
+<h2>よくある質問</h2>
+<h3>Q1. 速さは何年生で習いますか？</h3>
+<p>平成29年告示の学習指導要領では5年生です。以前は6年生の内容でしたが、5年生の「単位量あたりの大きさ」と続けて学ぶ形になりました。</p>
+<h3>Q2. 1時間30分は何時間ですか？</h3>
+<p>1.5時間です。30分は60分の半分なので0.5時間。1時間20分は1と1/3時間、1時間45分は1.75時間です。</p>
+<h3>Q3. 時速を分速に直すには？</h3>
+<p>60でわります。時速36kmなら36000m÷60＝分速600m。分速を秒速に直すときも60でわります。</p>
+<h3>Q4. 「はじき」の図は使ってもいいですか？</h3>
+<p>使ってかまいません。ただし図だけに頼ると式の向きを取り違えやすいので、「1時間でどれだけ進むか」という意味とセットで使うのがおすすめです。</p>
+
+<h2>まとめ</h2>
+<ul>
+  <li>速さ＝道のり÷時間、道のり＝速さ×時間、時間＝道のり÷速さ</li>
+  <li>速さは「1時間（1分・1秒）あたりに進む道のり」。迷ったら意味に戻る</li>
+  <li>時速→分速→秒速は÷60。kmとmの単位を先にそろえる</li>
+  <li>1時間30分＝1.5時間。20分・40分は分数か「分」のまま計算する</li>
+</ul>
+
+<div style="margin:32px 0;padding:20px 16px;background:#FFFFFF;border-radius:14px;border:1px solid #E2E8F0;">
+  <div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:14px;">📖 関連記事</div>
+  <div style="display:grid;gap:8px;">
+    <a href="/percentage-guide.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">％</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">割合・％のわかりやすい教え方（5年生）</span>
+    </a>
+    <a href="/time-calculation.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">⏰</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">時間・分・秒の単位換算 早見表</span>
+    </a>
+    <a href="/tanni-kanzan-guide.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">📏</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">単位の換算 完全ガイド</span>
+    </a>
+    <a href="/grade-5-tips.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">5️⃣</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">小学5年生の算数 家庭ガイド</span>
+    </a>
+  </div>
+</div>
+<div class="cta">
+  <p>無料・アプリ不要で今すぐ練習できます！</p>
+  <a href="/drill.html">にじゅうまる。算数ドリルをやってみる →</a>
+</div>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:16px;margin:28px 0 8px;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+    <img src="/logo.png" width="40" height="40" alt="にじゅうまるドリル" style="border-radius:9px;">
+    <div><div style="font-size:13px;font-weight:700;color:#1E293B;">執筆・運営：丹羽拓馬</div><div style="font-size:11px;color:#64748B;">にじゅうまる。算数ドリル 運営者</div></div>
+  </div>
+  <p style="font-size:12px;color:#475569;line-height:1.8;margin:0;">子どもの算数のつまずきを家庭で解消したいという思いから、無料の算数ドリルと解説記事を個人で制作・運営しています。記事は文部科学省の学習指導要領を確認し、例題を検算したうえで公開しています。誤りや改善のご指摘は<a href="/contact.html" style="color:#2563EB;">お問い合わせ</a>より歓迎します。<a href="/about.html" style="color:#2563EB;">運営者について詳しく →</a></p>
+</div>
+<footer>
+  © 2025 にじゅうまる。算数ドリル. All rights reserved.<br>
+  <nav aria-label="フッターメニュー" style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:8px;font-size:13px;line-height:1.6;">
+    <a href="/" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">トップ</a>
+    <a href="/about.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">サイトについて・運営者情報</a>
+    <a href="/privacy.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">プライバシーポリシー</a>
+    <a href="/contact.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">お問い合わせ</a>
+    <a href="/terms.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">利用規約・免責事項</a>
+    <a href="/tokusho.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">特定商取引法に基づく表記</a>
+  </nav>
+</footer>
+</body>
+</html>

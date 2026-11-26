@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y55CVCFC9P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-Y55CVCFC9P");
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小数のわり算の筆算【小学4・5年生】商の小数点・あまりの小数点・わり進みのやり方 | にじゅうまる。</title>
+<meta name="description" content="小数でわるわり算は、わる数とわられる数の小数点を同じけただけ右へ移してから計算。商の小数点は移したあとの位置、あまりの小数点はもとの位置。わり進み・四捨五入まで例題と誤答例つきで解説｜にじゅうまる。算数ドリル">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.nijumaru-drill.com/syousuu-warizan.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans JP',sans-serif;background:#FFFFFF;color:#1E293B;line-height:1.8;}
+@media(min-width:640px){body{max-width:680px;margin:0 auto;}}
+.header{background:linear-gradient(160deg,#FFFDF5,#FFF1CE);border-bottom:3px solid #FFD873;position:relative;overflow:hidden;padding:20px;}
+.header a{color:#6B5A2E;font-size:13px;text-decoration:none;display:block;}
+.header h1{color:#122A64;font-size:18px;font-weight:700;margin-top:4px;}
+.content{padding:24px 20px 48px;}
+.byline{font-size:12px;color:#94A3B8;margin-bottom:16px;}
+.eyecatch{background:linear-gradient(135deg,#FFF7E6,#FBEAC2);border-radius:12px;padding:20px;margin-bottom:28px;border-left:4px solid #2563EB;}
+.eyecatch p{font-size:14px;color:#1E3A8A;margin:0;}
+h2{font-size:17px;font-weight:700;color:#1E293B;margin:32px 0 12px;padding-left:10px;border-left:4px solid #2563EB;}
+h3{font-size:15px;font-weight:700;color:#1E293B;margin:22px 0 8px;}
+p{font-size:14px;color:#374151;margin-bottom:14px;}
+ul,ol{font-size:14px;color:#374151;padding-left:22px;margin-bottom:14px;}
+ul li,ol li{margin-bottom:8px;}
+.tip-box{background:#F0FDF4;border-radius:10px;padding:16px 18px;margin:16px 0;border-left:4px solid #22C55E;}
+.tip-box p{margin:0;font-size:14px;color:#14532D;}
+.answer-box{background:#FEF2F2;border:2px solid #FCA5A5;border-radius:12px;padding:16px 18px;margin:16px 0;}
+.answer-box p{margin-bottom:6px;}
+.ex-box{background:#FFF7ED;border-left:4px solid #F59E0B;border-radius:10px;padding:14px 16px;margin:14px 0;}
+.ex-box p{margin-bottom:6px;}
+.formula{background:#EEF2FF;border:2px solid #C7D2FE;border-radius:12px;padding:14px 18px;margin:14px 0;text-align:center;font-size:15px;font-weight:700;color:#3730A3;}
+.cv-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;}
+.cv-table th,.cv-table td{border:1px solid #E2E8F0;padding:8px 10px;text-align:center;background:#fff;}
+.cv-table th{background:#FFF7E6;color:#1E3A8A;}
+.cta{background:#122A64;border-radius:14px;padding:22px 20px;margin:32px 0;text-align:center;}
+.cta p{color:rgba(255,255,255,0.9);font-size:13px;margin-bottom:12px;}
+.cta a{display:inline-block;background:#fff;color:#1E40AF;font-weight:700;font-size:15px;padding:12px 28px;border-radius:50px;text-decoration:none;}
+footer{text-align:center;padding:16px;font-size:11px;color:#94A3B8;border-top:1px solid #E2E8F0;}
+footer a{color:#94A3B8;text-decoration:underline;}
+.ref-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:16px 18px;margin:24px 0;}
+.ref-box .ref-title{font-size:13px;font-weight:700;color:#475569;margin-bottom:8px;}
+.ref-box ul{font-size:12px;color:#64748B;margin-bottom:0;padding-left:18px;}
+.ref-box li{margin-bottom:5px;}
+.ref-box a{color:#2563EB;}
+.err-case{background:#fff;border:1px solid #FECACA;border-radius:10px;padding:12px 14px;margin:12px 0;}
+.err-case .err-head{font-size:15px;font-weight:700;color:#991B1B;margin-bottom:6px;}
+.err-case .err-tag{display:inline-block;background:#EF4444;color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:1px 7px;margin-right:6px;vertical-align:2px;}
+.err-case p{font-size:13px;margin-bottom:6px;}
+.err-case p:last-child{margin-bottom:0;}
+.try-box{background:#EFF6FF;border-left:4px solid #2563EB;border-radius:10px;padding:16px 18px;margin:18px 0;}
+.try-box .try-title{font-size:13px;font-weight:700;color:#1E3A8A;margin-bottom:6px;}
+.try-box p{font-size:13px;color:#1E3A8A;margin-bottom:10px;}
+.try-box a{display:inline-block;background:#2563EB;color:#fff;font-weight:700;font-size:13px;padding:9px 18px;border-radius:50px;text-decoration:none;}
+.cv-table td.l,.cv-table th.l{text-align:left;}
+</style>
+<script>if(location.hostname==="nijumaru-drill.com"){location.replace("https://www.nijumaru-drill.com"+location.pathname+location.search+location.hash);}</script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="小数のわり算の筆算【小学4・5年生】商の小数点・あまりの小数点・わり進みのやり方">
+<meta property="og:description" content="小数でわるわり算は、わる数とわられる数の小数点を同じけただけ右へ移してから計算。商の小数点は移したあとの位置、あまりの小数点はもとの位置。わり進み・四捨五入まで例題と誤答例つきで解説｜にじゅうまる。算数ドリル">
+<meta property="og:url" content="https://www.nijumaru-drill.com/syousuu-warizan.html">
+<meta property="og:site_name" content="にじゅうまる。算数ドリル">
+<meta property="og:image" content="https://www.nijumaru-drill.com/ogp-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="小数のわり算の筆算【小学4・5年生】商の小数点・あまりの小数点・わり進みのやり方">
+<meta name="twitter:description" content="小数でわるわり算は、わる数とわられる数の小数点を同じけただけ右へ移してから計算。商の小数点は移したあとの位置、あまりの小数点はもとの位置。わり進み・四捨五入まで例題と誤答例つきで解説｜にじゅうまる。算数ドリル">
+<meta name="twitter:image" content="https://www.nijumaru-drill.com/ogp-default.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "小数のわり算の筆算｜商とあまりの小数点",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-11-27",
+  "author": {
+    "@type": "Person",
+    "name": "丹羽拓馬",
+    "url": "https://www.nijumaru-drill.com/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "にじゅうまる。算数ドリル",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.nijumaru-drill.com/logo.png"
+    }
+  },
+  "mainEntityOfPage": "https://www.nijumaru-drill.com/syousuu-warizan.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "小数のわり算で、商の小数点はどこに打ちますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "わる数を整数にするために小数点を移したあとの、わられる数の小数点の位置にそろえて打ちます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "あまりの小数点はどこに打ちますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "わられる数のもとの小数点の位置にそろえます。7.4÷0.6なら、12あまり0.2です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "わり進むとはどういうことですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "わり切れないときに、わられる数の右に0があると考えて0をおろし、計算を続けることです。3.4÷4＝0.85のように求めます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "小数でわると答えが大きくなるのはなぜですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1より小さい数でわると、その数がわられる数の中に何こも入るためです。2÷0.4は、0.4が2の中に5こ入るので5になります。"
+      }
+    }
+  ]
+}
+</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3034271297570921" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="header">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 12px;"><a href="/" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;"><img src="/logo.png" alt="にじゅうまるドリル" width="28" height="28" style="display:block;"><span style="color:#122A64;font-size:13px;font-weight:800;">にじゅうまるドリル</span></a><nav aria-label="サイトメニュー" style="display:flex;gap:14px;"><a href="/about.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">サイトについて</a><a href="/contact.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">お問い合わせ</a></nav></div>
+  <h1>小数のわり算の筆算｜商とあまりの小数点</h1>
+</div>
+<div class="content">
+<p class="byline">公開日: 2026年11月27日｜最終更新: 2026年11月27日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
+<div class="eyecatch">
+  <p>➗ 小数÷整数は4年生、小数でわるわり算は5年生で学びます。つまずきの多くは「小数点をどこに打つか」。商の小数点とあまりの小数点の位置が違う理由まで、筆算の手順に沿って解説します。</p>
+</div>
+<h2>【直答】小数でわる筆算の3つのルール</h2>
+<div class="answer-box">
+  <p><strong>① わる数を整数にする：</strong>わる数の小数点を右へ移し、<strong>わられる数の小数点も同じけただけ</strong>右へ移す</p>
+  <p><strong>② 商の小数点：</strong>わられる数の<strong>移したあとの</strong>小数点にそろえて打つ</p>
+  <p><strong>③ あまりの小数点：</strong>わられる数の<strong>もとの</strong>小数点にそろえて打つ</p>
+</div>
+<p>例：9.6÷1.2 → 両方の小数点を1けた右へ → 96÷12＝<strong>8</strong></p>
+
+<h2>なぜ小数点を移してもよいのか</h2>
+<p>わり算には「わられる数とわる数に同じ数をかけても、商は変わらない」というきまりがあります。たとえば 6÷2＝3、60÷20＝3、600÷200＝3 です。</p>
+<p>9.6÷1.2 の両方を10倍すると 96÷12。商は同じ8のままです。小数点を右へ1けた移すことは、10倍することと同じなので、<strong>両方を同じけただけ移せば商は変わらない</strong>のです。このきまりは4年生で学ぶので、5年生でつまずいたら、ここに戻ると納得しやすくなります。</p>
+
+<h2>小数÷整数（4年生）の筆算</h2>
+<p>7.2÷3 は、整数のわり算と同じように計算し、<strong>商の小数点をわられる数の小数点の真上に</strong>打ちます。7÷3＝2あまり1、おろして12÷3＝4。答えは<strong>2.4</strong>です。</p>
+<p>3.4÷4 のように一の位に商が立たないときは、一の位に0を書き、小数点を打ってから続けます。3.4は3.40と考えて0をおろすと、34÷4＝8あまり2、20÷4＝5で、答えは<strong>0.85</strong>。このように0をつけて計算を続けることを「わり進む」といいます。</p>
+
+<h2>小数÷小数（5年生）の筆算</h2>
+<ol>
+  <li>わる数の小数点を右へ移して整数にする（1.2→12なら1けた、0.15→15なら2けた）</li>
+  <li>わられる数の小数点も同じけただけ右へ移す。けたが足りなければ0を書きたす（2÷0.4 → 20÷4）</li>
+  <li>整数のわり算と同じように計算する</li>
+  <li>商の小数点は、わられる数の<strong>移したあと</strong>の位置の真上に打つ</li>
+</ol>
+<table class="cv-table">
+  <tr><th>式</th><th>小数点を移す</th><th>答え</th></tr>
+  <tr><td>9.6÷1.2</td><td>96÷12</td><td>8</td></tr>
+  <tr><td>4.5÷0.15</td><td>450÷15</td><td>30</td></tr>
+  <tr><td>2÷0.4</td><td>20÷4</td><td>5</td></tr>
+  <tr><td>1.82÷0.7</td><td>18.2÷7</td><td>2.6</td></tr>
+</table>
+
+<h2>あまりの小数点は「もとの位置」</h2>
+<p>7.4÷0.6 を商が一の位までの整数で求めます。小数点を移すと 74÷6＝12あまり2。このあまりを「2」と書くと間違いです。</p>
+<p>あまりは、<strong>もとのわられる数7.4から、0.6が12こ分をとった残り</strong>です。0.6×12＝7.2なので、7.4−7.2＝<strong>0.2</strong>。筆算では、あまりの小数点をわられる数のもとの小数点にそろえて打ちます。</p>
+<div class="tip-box"><p>💡 あまりの検算は「わる数×商＋あまり＝わられる数」。0.6×12＋0.2＝7.4 になれば正しい答えです。あまりが2だと 7.2＋2＝9.2 になり、もとの数と合いません。</p></div>
+
+<h2>商を四捨五入して求める</h2>
+<p>5÷0.7 は 50÷7＝7.142… と割り切れません。「1/10の位までのがい数で」と言われたら、1つ下の1/100の位まで計算して四捨五入します。1/100の位は4なので切り捨てて <strong>7.1</strong>。四捨五入のしかたは<a href="/gaisuu-shishagoonyuu-guide.html">がい数と四捨五入の記事</a>で確認できます。</p>
+
+<h2>答えの見当をつける</h2>
+<p>1より小さい数でわると、商はわられる数より大きくなります（2÷0.4＝5）。1より大きい数でわると、商はわられる数より小さくなります（9.6÷1.2＝8）。計算の前に「答えは大きくなる？小さくなる？」と見当をつけると、小数点の打ち間違いにすぐ気づけます。</p>
+
+<h2>例題で確かめる</h2>
+<div class="ex-box"><p><strong>例題1：</strong>7.2÷3</p><p><strong>解き方：</strong>商の小数点をわられる数の真上に → <strong>2.4</strong></p></div>
+<div class="ex-box"><p><strong>例題2：</strong>4.5÷0.15</p><p><strong>解き方：</strong>2けた移して 450÷15 → <strong>30</strong></p></div>
+<div class="ex-box"><p><strong>例題3：</strong>3.4÷4（わり切れるまで）</p><p><strong>解き方：</strong>0をおろしてわり進む → <strong>0.85</strong></p></div>
+<div class="ex-box"><p><strong>例題4：</strong>7.4÷0.6（商は整数で、あまりも出す）</p><p><strong>解き方：</strong>74÷6＝12あまり2 → あまりはもとの位置で <strong>12あまり0.2</strong>（検算：0.6×12＋0.2＝7.4）</p></div>
+<div class="ex-box"><p><strong>例題5：</strong>5÷0.7（商を1/10の位までのがい数で）</p><p><strong>解き方：</strong>50÷7＝7.14… → <strong>約7.1</strong></p></div>
+
+<h2>よくある誤答例と、家庭での直し方</h2>
+<div class="err-case">
+  <p class="err-head"><span class="err-tag">誤答</span>7.4÷0.6＝12あまり2</p>
+  <p>あまりの小数点を、移したあとの位置で打っています。</p>
+  <p><strong>直し方：</strong>検算（0.6×12＋2）をさせると9.2になり、合わないことに自分で気づけます。「あまりはもとの数の残り」と言葉で確認します。</p>
+</div>
+<div class="err-case">
+  <p class="err-head"><span class="err-tag">誤答</span>2÷0.4＝0.5</p>
+  <p>わられる数の小数点を移していない（または0を書きたしていない）ため、2÷4の計算になっています。</p>
+  <p><strong>直し方：</strong>「0.4でわると、答えは2より大きくなる？小さくなる？」と見当を聞きます。0.4が2の中に何こ入るかを考えると、5こだとわかります。</p>
+</div>
+<div class="err-case">
+  <p class="err-head"><span class="err-tag">誤答</span>9.6÷1.2＝0.8</p>
+  <p>商の小数点を、わられる数のもとの位置にそろえて打っています。</p>
+  <p><strong>直し方：</strong>筆算のわられる数の小数点に、移したあとの位置を矢印で書き込ませます。商の小数点は矢印の先の真上、と目で確認できます。</p>
+</div>
+
+<div class="try-box">
+  <div class="try-title">✏️ ドリルで確かめる</div>
+  <p>小数のわり算は、4年生と5年生のドリルで練習できます。答えを出したら「わる数×商＋あまり」で検算するところまで、セットで取り組んでください。</p>
+  <a href="/drill.html?grade=5">5年生のドリルをやってみる →</a>
+</div>
+
+<div class="ref-box">
+  <div class="ref-title">📚 参考資料</div>
+  <ul>
+    <li><a href="https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_01.pdf" target="_blank" rel="noopener">文部科学省「小学校学習指導要領（平成29年告示）」</a></li>
+    <li><a href="https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2019/03/18/1387017_004.pdf" target="_blank" rel="noopener">文部科学省「小学校学習指導要領（平成29年告示）解説 算数編」</a></li>
+  </ul>
+  <p style="font-size:11px;color:#94A3B8;margin:8px 0 0;">確認日: 2026年11月27日。小数÷整数（第4学年）と小数でわるわり算（第5学年）の学年配当は上記資料で確認しています。例題の答えはすべて検算しています。</p>
+</div>
+
+<h2>よくある質問</h2>
+<h3>Q1. 小数のわり算で、商の小数点はどこに打ちますか？</h3>
+<p>わる数を整数にするために小数点を移したあとの、わられる数の小数点の位置にそろえて打ちます。</p>
+<h3>Q2. あまりの小数点はどこに打ちますか？</h3>
+<p>わられる数のもとの小数点の位置にそろえます。7.4÷0.6なら、12あまり0.2です。</p>
+<h3>Q3. わり進むとはどういうことですか？</h3>
+<p>わり切れないときに、わられる数の右に0があると考えて0をおろし、計算を続けることです。3.4÷4＝0.85のように求めます。</p>
+<h3>Q4. 小数でわると答えが大きくなるのはなぜですか？</h3>
+<p>1より小さい数でわると、その数がわられる数の中に何こも入るためです。2÷0.4は、0.4が2の中に5こ入るので5になります。</p>
+
+<h2>まとめ</h2>
+<ul>
+  <li>わる数とわられる数の小数点は、同じけただけ右へ移す</li>
+  <li>商の小数点は移したあとの位置、あまりの小数点はもとの位置</li>
+  <li>わり切れないときは0をおろしてわり進む</li>
+  <li>計算の前に、答えが大きくなるか小さくなるかの見当をつける</li>
+</ul>
+
+<div style="margin:32px 0;padding:20px 16px;background:#FFFFFF;border-radius:14px;border:1px solid #E2E8F0;">
+  <div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:14px;">📖 関連記事</div>
+  <div style="display:grid;gap:8px;">
+    <a href="/decimal-fraction-guide.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">🔟</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">小数・分数が苦手な子への教え方</span>
+    </a>
+    <a href="/division-guide.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">➗</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">わり算の教え方（筆算・あまり）</span>
+    </a>
+    <a href="/gaisuu-shishagoonyuu-guide.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">🎯</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">がい数と四捨五入</span>
+    </a>
+    <a href="/grade-5-tips.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;">
+      <span style="font-size:18px;margin-right:8px;">5️⃣</span>
+      <span style="font-size:13px;font-weight:600;color:#1E40AF;">小学5年生の算数 家庭ガイド</span>
+    </a>
+  </div>
+</div>
+<div class="cta">
+  <p>無料・アプリ不要で今すぐ練習できます！</p>
+  <a href="/drill.html">にじゅうまる。算数ドリルをやってみる →</a>
+</div>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:16px;margin:28px 0 8px;">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+    <img src="/logo.png" width="40" height="40" alt="にじゅうまるドリル" style="border-radius:9px;">
+    <div><div style="font-size:13px;font-weight:700;color:#1E293B;">執筆・運営：丹羽拓馬</div><div style="font-size:11px;color:#64748B;">にじゅうまる。算数ドリル 運営者</div></div>
+  </div>
+  <p style="font-size:12px;color:#475569;line-height:1.8;margin:0;">子どもの算数のつまずきを家庭で解消したいという思いから、無料の算数ドリルと解説記事を個人で制作・運営しています。記事は文部科学省の学習指導要領を確認し、例題を検算したうえで公開しています。誤りや改善のご指摘は<a href="/contact.html" style="color:#2563EB;">お問い合わせ</a>より歓迎します。<a href="/about.html" style="color:#2563EB;">運営者について詳しく →</a></p>
+</div>
+<footer>
+  © 2025 にじゅうまる。算数ドリル. All rights reserved.<br>
+  <nav aria-label="フッターメニュー" style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:8px;font-size:13px;line-height:1.6;">
+    <a href="/" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">トップ</a>
+    <a href="/about.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">サイトについて・運営者情報</a>
+    <a href="/privacy.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">プライバシーポリシー</a>
+    <a href="/contact.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">お問い合わせ</a>
+    <a href="/terms.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">利用規約・免責事項</a>
+    <a href="/tokusho.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">特定商取引法に基づく表記</a>
+  </nav>
+</footer>
+</body>
+</html>
