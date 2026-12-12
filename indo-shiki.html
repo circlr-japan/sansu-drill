@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y55CVCFC9P"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-Y55CVCFC9P");
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>インド式計算｜11〜19の掛け算を仕組みで解く | にじゅうまる。算数ドリル</title>
+<meta name="description" content="13×16のような11〜19同士の掛け算を、(13+6)×10+3×6の仕組みで解く方法を面積図つきで解説。練習問題と注意点（10の位が1同士のときだけ）も紹介します。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.nijumaru-drill.com/indo-shiki.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3034271297570921" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans JP',sans-serif;background:#FFFFFF;color:#1E293B;line-height:1.8;}
+@media(min-width:640px){body{max-width:680px;margin:0 auto;}}
+.header{background:linear-gradient(160deg,#FFFDF5,#FFF1CE);border-bottom:3px solid #FFD873;position:relative;overflow:hidden;padding:20px;}
+.header a{color:#6B5A2E;font-size:13px;text-decoration:none;display:block;}
+.header h1{color:#122A64;font-size:18px;font-weight:700;margin-top:4px;}
+.content{padding:24px 20px 48px;}
+.byline{font-size:12px;color:#94A3B8;margin-bottom:16px;}
+.eyecatch{background:linear-gradient(135deg,#FFF7E6,#FBEAC2);border-radius:12px;padding:20px;margin-bottom:28px;border-left:4px solid #2563EB;}
+.eyecatch p{font-size:14px;color:#1E3A8A;margin:0;}
+h2{font-size:17px;font-weight:700;color:#1E293B;margin:32px 0 12px;padding-left:10px;border-left:4px solid #2563EB;}
+h3{font-size:15px;font-weight:700;color:#1E293B;margin:22px 0 8px;}
+p{font-size:14px;color:#374151;margin-bottom:14px;}
+ul,ol{font-size:14px;color:#374151;padding-left:22px;margin-bottom:14px;}
+ul li,ol li{margin-bottom:8px;}
+.tip-box{background:#F0FDF4;border-radius:10px;padding:16px 18px;margin:16px 0;border-left:4px solid #22C55E;}
+.tip-box p{margin:0;font-size:14px;color:#14532D;}
+.ex-box{background:#FFF7ED;border-left:4px solid #F59E0B;border-radius:10px;padding:14px 16px;margin:14px 0;}
+.ex-box p{margin-bottom:6px;}
+.formula{background:#EEF2FF;border:2px solid #C7D2FE;border-radius:12px;padding:14px 18px;margin:14px 0;text-align:center;font-size:15px;font-weight:700;color:#3730A3;}
+.hyo-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+.hyo-table th,.hyo-table td{border:1px solid #CBD5E1;padding:8px 6px;text-align:center;background:#fff;}
+.hyo-table th{background:#FFF7E6;color:#1E3A8A;}
+.cta{background:#122A64;border-radius:14px;padding:22px 20px;margin:32px 0;text-align:center;}
+.cta p{color:rgba(255,255,255,0.9);font-size:13px;margin-bottom:12px;}
+.cta a{display:inline-block;background:#fff;color:#1E40AF;font-weight:700;font-size:15px;padding:12px 28px;border-radius:50px;text-decoration:none;}
+.fig{margin:20px 0;}
+.fig svg{width:100%;height:auto;display:block;}
+.fig figcaption{font-size:12px;color:#64748B;margin-top:8px;text-align:center;line-height:1.7;}
+.memo-box{background:#FFFBEB;border:1px solid #FDE68A;border-left:4px solid #F59E0B;border-radius:10px;padding:16px 18px;margin:18px 0;}
+.memo-box .memo-title{font-size:13px;font-weight:700;color:#92400E;margin-bottom:8px;}
+.memo-box p{font-size:13px;color:#78350F;margin-bottom:8px;}
+.memo-box p:last-child{margin-bottom:0;}
+.q-set{list-style:none;padding:0;margin:14px 0;counter-reset:q;}
+.q-set .q{counter-increment:q;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.q-set .q::before{content:"問" counter(q);display:block;font-size:11px;font-weight:700;color:#2563EB;margin-bottom:2px;}
+.q-set .q-text{font-size:15px;font-weight:700;color:#1E293B;line-height:1.6;}
+.q-set details{margin-top:6px;}
+.q-set summary{font-size:12px;color:#2563EB;cursor:pointer;}
+.q-set details p{font-size:13px;color:#374151;margin:6px 0 0;}
+footer{text-align:center;padding:16px;font-size:11px;color:#94A3B8;border-top:1px solid #E2E8F0;}
+footer a{color:#94A3B8;text-decoration:underline;}
+</style>
+<script>if(location.hostname==="nijumaru-drill.com"){location.replace("https://www.nijumaru-drill.com"+location.pathname+location.search+location.hash);}</script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="インド式計算｜11〜19の掛け算を仕組みで解く">
+<meta property="og:description" content="13×16のような11〜19同士の掛け算を、(13+6)×10+3×6の仕組みで解く方法を面積図つきで解説。練習問題と注意点（10の位が1同士のときだけ）も紹介します。">
+<meta property="og:url" content="https://www.nijumaru-drill.com/indo-shiki.html">
+<meta property="og:site_name" content="にじゅうまる。算数ドリル">
+<meta property="og:image" content="https://www.nijumaru-drill.com/ogp-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="インド式計算｜11〜19の掛け算を仕組みで解く">
+<meta name="twitter:description" content="13×16のような11〜19同士の掛け算を、(13+6)×10+3×6の仕組みで解く方法を面積図つきで解説。練習問題と注意点（10の位が1同士のときだけ）も紹介します。">
+<meta name="twitter:image" content="https://www.nijumaru-drill.com/ogp-default.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "インド式計算はどんな掛け算に使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "このページの方法は11〜19同士の掛け算専用です。23×16のように10の位が1でない数にはそのまま使えません。"}}, {"@type": "Question", "name": "学校の筆算とどちらを優先すべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "基本は学校で習う筆算です。インド式は、面積図で仕組みを理解したうえで暗算の幅を広げる補助として使うのがおすすめです。"}}, {"@type": "Question", "name": "何年生から取り組めますか？", "acceptedAnswer": {"@type": "Answer", "text": "九九が定着し、2桁×1桁の計算に慣れた3年生くらいから理解しやすくなります。面積図を使うため、長方形の面積を習う4年生ではより納得感があります。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "インド式計算｜11〜19の掛け算を仕組みで解く", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@type": "Person", "name": "丹羽拓馬", "url": "https://www.nijumaru-drill.com/about.html"}, "publisher": {"@type": "Organization", "name": "にじゅうまる。算数ドリル", "url": "https://www.nijumaru-drill.com/"}, "mainEntityOfPage": "https://www.nijumaru-drill.com/indo-shiki.html"}</script>
+</head>
+<body>
+<div class="header">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 12px;"><a href="/" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;"><img src="/logo.png" alt="にじゅうまるドリル" width="28" height="28" style="display:block;"><span style="color:#122A64;font-size:13px;font-weight:800;">にじゅうまるドリル</span></a><nav aria-label="サイトメニュー" style="display:flex;gap:14px;"><a href="/about.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">サイトについて</a><a href="/contact.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">お問い合わせ</a></nav></div>
+<h1>インド式計算｜11〜19の掛け算を仕組みで解く</h1>
+</div>
+<div class="content">
+<p class="byline">公開日: 2026年12月12日｜最終更新: 2026年12月12日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
+<div class="eyecatch"><p>🧮 13×16を暗算で出す仕組みを、面積図とあわせて落ち着いて解説します。九九が定着したお子さんの「もう一歩」に。</p></div>
+
+<p>13×16のような11〜19同士の掛け算は、筆算でも解けますが、仕組みを使うと暗算でも出せます。インドで広く教えられている方法として知られる計算で、特別な暗記は必要ありません。九九が定着したお子さんなら、面積図とあわせて理解できる内容です。</p>
+
+<h2>解き方：13×16の場合</h2>
+<ol>
+<li>片方の数に、もう片方の一の位を足す：13＋6＝19</li>
+<li>それを10倍する：19×10＝190</li>
+<li>一の位同士を掛ける：3×6＝18</li>
+<li>足す：190＋18＝<strong>208</strong></li>
+</ol>
+<div class="formula">13×16 ＝ (13＋6)×10 ＋ 3×6 ＝ 190 ＋ 18 ＝ 208</div>
+<p>ほかの例でも確かめてみましょう。</p>
+<div class="ex-box">
+<p><strong>12×14</strong>　(12＋4)×10＋2×4＝160＋8＝<strong>168</strong></p>
+<p><strong>14×17</strong>　(14＋7)×10＋4×7＝210＋28＝<strong>238</strong></p>
+<p><strong>16×18</strong>　(16＋8)×10＋6×8＝240＋48＝<strong>288</strong></p>
+<p><strong>17×19</strong>　(17＋9)×10＋7×9＝260＋63＝<strong>323</strong></p>
+</div>
+<p>一の位同士の積が2桁になっても、そのまま足すだけです（17×19の63がその例です）。</p>
+
+<h2>なぜそうなるのか：面積図で見る</h2>
+<p>13×16は、縦13・横16の長方形の面積です。13を「10と3」、16を「10と6」に分けて描くと、4つの部分に分かれます。</p>
+<figure class="fig">
+<svg viewBox="0 0 560 380" role="img" aria-label="13×16の面積図。横16、縦13の長方形を10と6、10と3に分け、100、60、30、18の4つの部分に分けた図">
+<rect x="70" y="40" width="300" height="220" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<rect x="370" y="40" width="180" height="220" fill="#FEF3C7" stroke="#2563EB" stroke-width="2"/>
+<rect x="70" y="260" width="300" height="66" fill="#DCFCE7" stroke="#2563EB" stroke-width="2"/>
+<rect x="370" y="260" width="180" height="66" fill="#FCE7F3" stroke="#2563EB" stroke-width="2"/>
+<text x="220" y="155" text-anchor="middle" font-size="26" font-weight="700" fill="#1E3A8A">100</text>
+<text x="220" y="182" text-anchor="middle" font-size="14" fill="#475569">10×10</text>
+<text x="460" y="155" text-anchor="middle" font-size="26" font-weight="700" fill="#92400E">60</text>
+<text x="460" y="182" text-anchor="middle" font-size="14" fill="#475569">10×6</text>
+<text x="220" y="300" text-anchor="middle" font-size="22" font-weight="700" fill="#14532D">30</text>
+<text x="220" y="320" text-anchor="middle" font-size="13" fill="#475569">3×10</text>
+<text x="460" y="300" text-anchor="middle" font-size="22" font-weight="700" fill="#9D174D">18</text>
+<text x="460" y="320" text-anchor="middle" font-size="13" fill="#475569">3×6</text>
+<text x="220" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1E293B">10</text>
+<text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1E293B">6</text>
+<text x="52" y="155" text-anchor="middle" font-size="16" font-weight="700" fill="#1E293B">10</text>
+<text x="52" y="300" text-anchor="middle" font-size="16" font-weight="700" fill="#1E293B">3</text>
+</svg>
+<figcaption>13×16の面積図。13を10と3に、16を10と6に分けると、100＋60＋30＋18＝208。インド式の「（13＋6）×10＋3×6」は、100＋60＋30＝190をまとめた形です。</figcaption>
+</figure>
+<p>4つの部分は100、60、30、18で、合計は208です。インド式の手順は、このうち100＋60＋30＝190を「（13＋6）×10」とまとめて計算し、残りの3×6＝18を足している形になっています。つまり魔法ではなく、面積の分け方を短く書いたものだということが分かります。</p>
+<div class="tip-box"><p>💡 お子さんと取り組むときは、先に手順だけを覚えさせるより、面積図を描いて「190は図のどこ？」と聞くほうが、仕組みとして残ります。筆算の「部分積」とも同じ考え方なので、3年生の筆算の理解にもつながります。</p></div>
+
+<h2>注意点：使えるのは10の位が1同士のときだけ</h2>
+<p>この方法がそのまま使えるのは、<strong>11〜19同士の掛け算だけ</strong>です。23×16のように10の位が1でない数には使えません。また、速さを競うためのものではなく、仕組みを理解して暗算の幅を広げるための方法です。学校の筆算が基本であることは変わりません。</p>
+
+<h2>練習問題</h2>
+<p>手順を思い出しながら解いてみましょう。答えは開いて確認できます。</p>
+<ol class="q-set">
+<li class="q"><span class="q-text">12×13</span><details><summary>答えを見る</summary><p>(12＋3)×10＋2×3＝150＋6＝<strong>156</strong></p></details></li>
+<li class="q"><span class="q-text">14×15</span><details><summary>答えを見る</summary><p>(14＋5)×10＋4×5＝190＋20＝<strong>210</strong></p></details></li>
+<li class="q"><span class="q-text">15×16</span><details><summary>答えを見る</summary><p>(15＋6)×10＋5×6＝210＋30＝<strong>240</strong></p></details></li>
+<li class="q"><span class="q-text">16×19</span><details><summary>答えを見る</summary><p>(16＋9)×10＋6×9＝250＋54＝<strong>304</strong></p></details></li>
+<li class="q"><span class="q-text">18×18</span><details><summary>答えを見る</summary><p>(18＋8)×10＋8×8＝260＋64＝<strong>324</strong>（同じ数同士の掛け算は<a href="/kuku-no-saki.html">九九の先へ</a>の平方数でも紹介しています）</p></details></li>
+</ol>
+
+<div class="memo-box"><div class="memo-title">🏠 家庭実践メモ</div>
+<p>わが家では九九を「表のななめ線を挟んで同じ答えになる」という発見から始めました。覚える量は思ったより少ない、という見方が身につくと、11以上の掛け算も「仕組みを探す」対象として面白がれます。</p>
+<p>インド式も、答えの速さより「なぜそうなるか」を面積図で確かめる過程を大切にしています。分からなくなったら図に戻れる、という安心感が、計算への苦手意識を減らしてくれます。</p></div>
+
+<p>11の段の規則や平方数、25・15の掛け算は<a href="/kuku-no-saki.html">九九の先へ｜11以上の掛け算の仕組み</a>にまとめています。九九そのものの練習は<a href="/kuku-hyo.html">九九表</a>と<a href="/kuku-tips.html">九九の覚え方のコツ</a>をご覧ください。</p>
+<div style="background:#F0F7FF;border:1px solid #BFDBFE;border-radius:12px;padding:16px;margin:28px 0 8px;">
+<p style="font-size:14px;font-weight:700;color:#1E293B;margin:0 0 6px;">家庭学習をもう一歩進めたい方へ</p>
+<p style="font-size:13px;color:#475569;line-height:1.8;margin:0;">計算の仕組みに興味が広がってきたら、体系的に学べる教材も選択肢になります。主要なタブレット教材を目的別に比較したページを用意しています。「算数特化」「全教科タブレット完結」「映像授業で費用をおさえる」など、タイプの違いが分かる形にまとめています。<a href="/tablet-sansu-kyozai-hikaku.html" style="color:#2563EB;">タブレット算数教材のおすすめ比較（RISU・スマイルゼミ・Z会・スタディサプリ小学講座）→</a></p>
+</div>
+<div style="margin:32px 0;padding:20px 16px;background:#FFFFFF;border-radius:14px;border:1px solid #E2E8F0;">
+<div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:14px;">📖 関連記事</div>
+<div style="display:grid;gap:8px;"><a href="/kuku-no-saki.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;"><span style="font-size:18px;margin-right:8px;">✖️</span><span style="font-size:13px;font-weight:600;color:#1E40AF;">九九の先へ｜11以上の掛け算の仕組み</span></a><a href="/kuku-hyo.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;"><span style="font-size:18px;margin-right:8px;">✖️</span><span style="font-size:13px;font-weight:600;color:#1E40AF;">九九表（読みがな付き・印刷用）</span></a><a href="/kuku-tips.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;"><span style="font-size:18px;margin-right:8px;">💡</span><span style="font-size:13px;font-weight:600;color:#1E40AF;">九九の覚え方のコツ</span></a><a href="/multiplication-guide.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;"><span style="font-size:18px;margin-right:8px;">🧮</span><span style="font-size:13px;font-weight:600;color:#1E40AF;">かけ算の教え方ガイド</span></a></div>
+</div>
+<div class="cta">
+<p>学年を選んで、その場で採点しながら計算練習ができます</p>
+<a href="/drill.html">ドリルをやってみる →</a>
+</div>
+
+<h2>よくある質問</h2>
+<h3>Q1. インド式計算はどんな掛け算に使えますか？</h3><p>このページの方法は11〜19同士の掛け算専用です。23×16のように10の位が1でない数にはそのまま使えません。</p>
+<h3>Q2. 学校の筆算とどちらを優先すべきですか？</h3><p>基本は学校で習う筆算です。インド式は、面積図で仕組みを理解したうえで暗算の幅を広げる補助として使うのがおすすめです。</p>
+<h3>Q3. 何年生から取り組めますか？</h3><p>九九が定着し、2桁×1桁の計算に慣れた3年生くらいから理解しやすくなります。面積図を使うため、長方形の面積を習う4年生ではより納得感があります。</p>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:16px;margin:28px 0 8px;">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+<img src="/logo.png" width="40" height="40" alt="にじゅうまるドリル" style="border-radius:9px;">
+<div><div style="font-size:13px;font-weight:700;color:#1E293B;">執筆・運営：丹羽拓馬</div><div style="font-size:11px;color:#64748B;">にじゅうまる。算数ドリル 運営者</div></div>
+</div>
+<p style="font-size:12px;color:#475569;line-height:1.8;margin:0;">子どもの算数のつまずきを家庭で解消したいという思いから、無料の算数ドリルと解説記事を個人で制作・運営しています。記事は文部科学省の学習指導要領を確認し、例題を検算したうえで公開しています。誤りや改善のご指摘は<a href="/contact.html" style="color:#2563EB;">お問い合わせ</a>より歓迎します。<a href="/about.html" style="color:#2563EB;">運営者について詳しく →</a></p>
+</div>
+<footer>
+© 2025 にじゅうまる。算数ドリル. All rights reserved.<br>
+<nav aria-label="フッターメニュー" style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:8px;font-size:13px;line-height:1.6;">
+<a href="/" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">トップ</a>
+<a href="/about.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">サイトについて・運営者情報</a>
+<a href="/tablet-sansu-kyozai-hikaku.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">タブレット教材の比較</a>
+<a href="/privacy.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">プライバシーポリシー</a>
+<a href="/contact.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">お問い合わせ</a>
+<a href="/terms.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">利用規約・免責事項</a>
+</nav>
+</footer>
+</body>
+</html>

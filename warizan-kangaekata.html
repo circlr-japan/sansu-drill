@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y55CVCFC9P"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-Y55CVCFC9P");
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>割り算の考え方｜掛け算の逆から見る | にじゅうまる。算数ドリル</title>
+<meta name="description" content="割り算は掛け算の逆。九九表を逆に読む遊び、分けて割る考え方、5や25で割る工夫、0.5で割ると増える理由、あまりの意味を、発見させる問いかけ形式で紹介します。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.nijumaru-drill.com/warizan-kangaekata.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3034271297570921" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans JP',sans-serif;background:#FFFFFF;color:#1E293B;line-height:1.8;}
+@media(min-width:640px){body{max-width:680px;margin:0 auto;}}
+.header{background:linear-gradient(160deg,#FFFDF5,#FFF1CE);border-bottom:3px solid #FFD873;position:relative;overflow:hidden;padding:20px;}
+.header a{color:#6B5A2E;font-size:13px;text-decoration:none;display:block;}
+.header h1{color:#122A64;font-size:18px;font-weight:700;margin-top:4px;}
+.content{padding:24px 20px 48px;}
+.byline{font-size:12px;color:#94A3B8;margin-bottom:16px;}
+.eyecatch{background:linear-gradient(135deg,#FFF7E6,#FBEAC2);border-radius:12px;padding:20px;margin-bottom:28px;border-left:4px solid #2563EB;}
+.eyecatch p{font-size:14px;color:#1E3A8A;margin:0;}
+h2{font-size:17px;font-weight:700;color:#1E293B;margin:32px 0 12px;padding-left:10px;border-left:4px solid #2563EB;}
+h3{font-size:15px;font-weight:700;color:#1E293B;margin:22px 0 8px;}
+p{font-size:14px;color:#374151;margin-bottom:14px;}
+ul,ol{font-size:14px;color:#374151;padding-left:22px;margin-bottom:14px;}
+ul li,ol li{margin-bottom:8px;}
+.tip-box{background:#F0FDF4;border-radius:10px;padding:16px 18px;margin:16px 0;border-left:4px solid #22C55E;}
+.tip-box p{margin:0;font-size:14px;color:#14532D;}
+.ex-box{background:#FFF7ED;border-left:4px solid #F59E0B;border-radius:10px;padding:14px 16px;margin:14px 0;}
+.ex-box p{margin-bottom:6px;}
+.formula{background:#EEF2FF;border:2px solid #C7D2FE;border-radius:12px;padding:14px 18px;margin:14px 0;text-align:center;font-size:15px;font-weight:700;color:#3730A3;}
+.hyo-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+.hyo-table th,.hyo-table td{border:1px solid #CBD5E1;padding:8px 6px;text-align:center;background:#fff;}
+.hyo-table th{background:#FFF7E6;color:#1E3A8A;}
+.cta{background:#122A64;border-radius:14px;padding:22px 20px;margin:32px 0;text-align:center;}
+.cta p{color:rgba(255,255,255,0.9);font-size:13px;margin-bottom:12px;}
+.cta a{display:inline-block;background:#fff;color:#1E40AF;font-weight:700;font-size:15px;padding:12px 28px;border-radius:50px;text-decoration:none;}
+.fig{margin:20px 0;}
+.fig svg{width:100%;height:auto;display:block;}
+.fig figcaption{font-size:12px;color:#64748B;margin-top:8px;text-align:center;line-height:1.7;}
+.memo-box{background:#FFFBEB;border:1px solid #FDE68A;border-left:4px solid #F59E0B;border-radius:10px;padding:16px 18px;margin:18px 0;}
+.memo-box .memo-title{font-size:13px;font-weight:700;color:#92400E;margin-bottom:8px;}
+.memo-box p{font-size:13px;color:#78350F;margin-bottom:8px;}
+.memo-box p:last-child{margin-bottom:0;}
+.q-set{list-style:none;padding:0;margin:14px 0;counter-reset:q;}
+.q-set .q{counter-increment:q;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.q-set .q::before{content:"問" counter(q);display:block;font-size:11px;font-weight:700;color:#2563EB;margin-bottom:2px;}
+.q-set .q-text{font-size:15px;font-weight:700;color:#1E293B;line-height:1.6;}
+.q-set details{margin-top:6px;}
+.q-set summary{font-size:12px;color:#2563EB;cursor:pointer;}
+.q-set details p{font-size:13px;color:#374151;margin:6px 0 0;}
+footer{text-align:center;padding:16px;font-size:11px;color:#94A3B8;border-top:1px solid #E2E8F0;}
+footer a{color:#94A3B8;text-decoration:underline;}
+</style>
+<script>if(location.hostname==="nijumaru-drill.com"){location.replace("https://www.nijumaru-drill.com"+location.pathname+location.search+location.hash);}</script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="割り算の考え方｜掛け算の逆から見る">
+<meta property="og:description" content="割り算は掛け算の逆。九九表を逆に読む遊び、分けて割る考え方、5や25で割る工夫、0.5で割ると増える理由、あまりの意味を、発見させる問いかけ形式で紹介します。">
+<meta property="og:url" content="https://www.nijumaru-drill.com/warizan-kangaekata.html">
+<meta property="og:site_name" content="にじゅうまる。算数ドリル">
+<meta property="og:image" content="https://www.nijumaru-drill.com/ogp-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="割り算の考え方｜掛け算の逆から見る">
+<meta name="twitter:description" content="割り算は掛け算の逆。九九表を逆に読む遊び、分けて割る考え方、5や25で割る工夫、0.5で割ると増える理由、あまりの意味を、発見させる問いかけ形式で紹介します。">
+<meta name="twitter:image" content="https://www.nijumaru-drill.com/ogp-default.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "割り算が苦手な子は、どこから戻ればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "まず九九が「逆向き」にも使えるかを確認してみてください。42÷6なら「6×何が42になるか」と言い換えるだけで、掛け算の問題になります。九九表の答えのマスから何×何だったかを探す遊びが、その練習になります。"}}, {"@type": "Question", "name": "あまりの切り上げ・切り捨ては、どう見分ければいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "「あまりをどうするか」を場面で考えさせてください。全員が乗る・全部入れる場面では切り上げ、1人分・1つ分として数える場面では切り捨てです。計算の前に「あまりが出たらどうする？」と聞く習慣が判断力を育てます。"}}, {"@type": "Question", "name": "0.5で割ると答えが増えるのは、どう説明すればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "「0.5が何個入るか」と言い換えてみてください。6の中に0.5は12個入るので、6÷0.5=12です。割る数が1より小さいと、入る個数は元の数より多くなります。これが分数の割り算でひっくり返して掛ける理由にもつながります。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "割り算の考え方｜掛け算の逆から見る", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@type": "Person", "name": "丹羽拓馬", "url": "https://www.nijumaru-drill.com/about.html"}, "publisher": {"@type": "Organization", "name": "にじゅうまる。算数ドリル", "url": "https://www.nijumaru-drill.com/"}, "mainEntityOfPage": "https://www.nijumaru-drill.com/warizan-kangaekata.html"}</script>
+</head>
+<body>
+<div class="header">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 12px;"><a href="/" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;"><img src="/logo.png" alt="にじゅうまるドリル" width="28" height="28" style="display:block;"><span style="color:#122A64;font-size:13px;font-weight:800;">にじゅうまるドリル</span></a><nav aria-label="サイトメニュー" style="display:flex;gap:14px;"><a href="/about.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">サイトについて</a><a href="/contact.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">お問い合わせ</a></nav></div>
+<h1>割り算の考え方｜掛け算の逆から見る</h1>
+</div>
+<div class="content">
+<p class="byline">公開日: 2026年12月12日｜最終更新: 2026年12月12日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
+<div class="eyecatch"><p>➗ 割り算は、新しく覚える計算ではありません。掛け算を逆向きに読むだけです。「覚える量は少ない」という見方で、割り算の仕組みを5つ紹介します。</p></div>
+
+<p>九九表の「ななめの発見」（<a href="/kuku-hyo.html">九九表</a>）や、11以上の掛け算の仕組み（<a href="/kuku-no-saki.html">九九の先へ</a>）で見てきたように、掛け算は暗記の量より「仕組みに気づくこと」が大切でした。割り算も同じです。割り算は掛け算の逆向きで、新しい暗記はほとんど要りません。ここでは発見させる問いかけの形で、割り算の考え方を5つ紹介します。</p>
+
+<h2>1. 九九表を逆に読む——割り算は掛け算の逆</h2>
+<p>42÷6は、「42を6で割る」と読むと新しい計算に見えます。でも言い換えると「6×何が42になるか」——これは九九の問題です。6×7＝42だから、42÷6＝<strong>7</strong>。56÷7も「7×何が56になるか」で、7×8＝56だから答えは<strong>8</strong>です。</p>
+<div class="ex-box">
+<p><strong>遊び方</strong>　九九表（<a href="/kuku-hyo.html">九九表</a>）の答えのマスを1つ指して、「これは何×何だったかな？」と聞いてみてください。答えのマスから掛け算を逆にたどる練習が、そのまま割り算の練習になります。</p>
+</div>
+<p>割り算でつまずく子の多くは、九九が「順向き」にしか出てきません。逆向きにも使えるようになると、割り算は九九の復習に変わります。</p>
+
+<h2>2. 分けて割る——筆算も実はこれをやっている</h2>
+<p>96÷4は、96を割りやすい数に分けて考えられます。</p>
+<div class="formula">96÷4 ＝ (80＋16)÷4 ＝ 20＋4 ＝ 24</div>
+<p>84÷3も同じで、(60＋24)÷3 ＝ 20＋8 ＝ <strong>28</strong>。「割りやすい数に分ける」ができると、暗算の幅が広がります。</p>
+<p>実は筆算も、これを順番にやっているだけです。96÷4の筆算で最初に「9の中に4が2つ」と立てるのは、80÷4＝20を先に片付けているのと同じこと。残りの16÷4＝4を後から足しています。「筆算の手順は、分けて割る考え方を書くための型なんだ」と分かると、手順の丸暗記から抜け出せます。</p>
+
+<h2>3. 5で割る・25で割る工夫</h2>
+<p>掛け算では25×4＝100という「100を作る組み合わせ」が物差しになりました（<a href="/kuku-no-saki.html">九九の先へ</a>）。割り算では、これを逆向きに使います。</p>
+<div class="ex-box">
+<p><strong>5で割る</strong>　2倍して10で割る。例：240÷5 ＝ 480÷10 ＝ <strong>48</strong>、360÷5 ＝ 720÷10 ＝ <strong>72</strong></p>
+<p><strong>25で割る</strong>　4倍して100で割る。例：700÷25 ＝ 2800÷100 ＝ <strong>28</strong></p>
+</div>
+<p>5×2＝10、25×4＝100だから、逆向きにすれば10や100で割る形に変えられます。「この割り算、10や100で割る形に変えられないかな？」と聞いてみてください。</p>
+
+<h2>4. 0.5で割ると増える——「割ると小さくなる」の例外</h2>
+<p>「割ると小さくなる」と思っている子に、6÷0.5を聞いてみてください。答えは<strong>12</strong>で、元の6より大きくなります。</p>
+<p>言い換えると「6の中に0.5が何個入るか」。0.5が2個で1だから、6の中には12個入ります。10÷0.5も同じで、答えは<strong>20</strong>です。割る数が1より小さいと、入る個数は元の数より多くなる——これが「割ると増える」理由です。</p>
+<p>この見方は、5年生の分数の割り算にもつながります。「÷1/2」が「×2」と同じになるのは、1/2が何個入るかを数えているからです。ひっくり返して掛ける手順の前に、このイメージがあると納得感が違います。</p>
+
+<h2>5. あまりの意味——「もう1つ分作れない分」</h2>
+<p>23÷4＝5あまり3。あまりの3は「もう1つ分（4）を作るには足りない分」です。あまりは計算の失敗ではなく、「あと少しで次の1つ分」という情報なのです。</p>
+<div class="ex-box">
+<p><strong>切り上げる場面</strong>　23人が4人乗りの車に乗るなら、あまり3人のためにもう1台必要で、答えは<strong>6台</strong>。</p>
+<p><strong>切り捨てる場面</strong>　23個のあめを4個ずつ袋に入れるなら、できる袋は<strong>5袋</strong>で、3個は残ります。</p>
+</div>
+<p>同じ23÷4でも、答えの出し方は場面で変わります。計算の前に「あまりが出たらどうする？」と聞く習慣をつけると、文章題の判断で迷わなくなります。</p>
+
+<div class="memo-box"><div class="memo-title">🏠 家庭実践メモ</div>
+<p>わが家では九九を覚えるとき、暗唱の前に表から始めて、「ななめ線を挟んで同じ答えになる」ことを子ども自身に見つけてもらいました。「覚えないといけない数は思ったより少ないよ。だから難しいって思わなくて大丈夫」と伝えたのが出発点です。</p>
+<p>割り算も同じ伝え方ができます。「新しい計算を覚えるんじゃなくて、掛け算を逆に読むだけだよ」。お菓子を分ける場面であまりの話をしたり、九九表の答えマスを指して逆読みクイズをしたり、生活の中で小さく触れるのがおすすめです。</p></div>
+
+<p>わり算の手順そのものの教え方は<a href="/division-guide.html">わり算の教え方ガイド</a>、掛け算の発展は<a href="/kuku-no-saki.html">九九の先へ｜11以上の掛け算の仕組み</a>と<a href="/indo-shiki.html">インド式計算</a>、九九の練習は<a href="/kuku-hyo.html">九九表</a>をご覧ください。</p>
+<div style="background:#F0F7FF;border:1px solid #BFDBFE;border-radius:12px;padding:16px;margin:28px 0 8px;">
+<p style="font-size:14px;font-weight:700;color:#1E293B;margin:0 0 6px;">家庭学習をもう一歩進めたい方へ</p>
+<p style="font-size:13px;color:#475569;line-height:1.8;margin:0;">割り算の仕組みに興味を持ち始めたら、体系的に学べる教材も選択肢になります。主要なタブレット教材を目的別に比較したページを用意しています。「算数特化」「全教科タブレット完結」「映像授業で費用をおさえる」など、タイプの違いが分かる形にまとめています。<a href="/tablet-sansu-kyozai-hikaku.html" style="color:#2563EB;">タブレット算数教材のおすすめ比較（RISU・スマイルゼミ・Z会・スタディサプリ小学講座）→</a></p>
+</div>
+<div style="margin:32px 0;padding:20px 16px;background:#FFFFFF;border-radius:14px;border:1px solid #E2E8F0;">
+<div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:14px;">📖 関連記事</div>
+<div style="display:grid;gap:8px;"><a href="/division-guide.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;"><span style="font-size:18px;margin-right:8px;">➗</span><span style="font-size:13px;font-weight:600;color:#1E40AF;">わり算の教え方ガイド</span></a><a href="/kuku-hyo.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;"><span style="font-size:18px;margin-right:8px;">✖️</span><span style="font-size:13px;font-weight:600;color:#1E40AF;">九九表（読みがな付き・印刷用）</span></a><a href="/kuku-no-saki.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;"><span style="font-size:18px;margin-right:8px;">💡</span><span style="font-size:13px;font-weight:600;color:#1E40AF;">九九の先へ｜11以上の掛け算の仕組み</span></a><a href="/indo-shiki.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;"><span style="font-size:18px;margin-right:8px;">🧮</span><span style="font-size:13px;font-weight:600;color:#1E40AF;">インド式計算｜11〜19の掛け算を仕組みで解く</span></a></div>
+</div>
+<div class="cta">
+<p>学年を選んで、その場で採点しながら計算練習ができます</p>
+<a href="/drill.html">ドリルをやってみる →</a>
+</div>
+
+<h2>よくある質問</h2>
+<h3>Q1. 割り算が苦手な子は、どこから戻ればいいですか？</h3><p>まず九九が「逆向き」にも使えるかを確認してみてください。42÷6なら「6×何が42になるか」と言い換えるだけで、掛け算の問題になります。九九表の答えのマスから何×何だったかを探す遊びが、その練習になります。</p>
+<h3>Q2. あまりの切り上げ・切り捨ては、どう見分ければいいですか？</h3><p>「あまりをどうするか」を場面で考えさせてください。全員が乗る・全部入れる場面では切り上げ、1人分・1つ分として数える場面では切り捨てです。計算の前に「あまりが出たらどうする？」と聞く習慣が判断力を育てます。</p>
+<h3>Q3. 0.5で割ると答えが増えるのは、どう説明すればいいですか？</h3><p>「0.5が何個入るか」と言い換えてみてください。6の中に0.5は12個入るので、6÷0.5=12です。割る数が1より小さいと、入る個数は元の数より多くなります。これが分数の割り算でひっくり返して掛ける理由にもつながります。</p>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:16px;margin:28px 0 8px;">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+<img src="/logo.png" width="40" height="40" alt="にじゅうまるドリル" style="border-radius:9px;">
+<div><div style="font-size:13px;font-weight:700;color:#1E293B;">執筆・運営：丹羽拓馬</div><div style="font-size:11px;color:#64748B;">にじゅうまる。算数ドリル 運営者</div></div>
+</div>
+<p style="font-size:12px;color:#475569;line-height:1.8;margin:0;">子どもの算数のつまずきを家庭で解消したいという思いから、無料の算数ドリルと解説記事を個人で制作・運営しています。記事は文部科学省の学習指導要領を確認し、例題を検算したうえで公開しています。誤りや改善のご指摘は<a href="/contact.html" style="color:#2563EB;">お問い合わせ</a>より歓迎します。<a href="/about.html" style="color:#2563EB;">運営者について詳しく →</a></p>
+</div>
+<footer>
+© 2025 にじゅうまる。算数ドリル. All rights reserved.<br>
+<nav aria-label="フッターメニュー" style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:8px;font-size:13px;line-height:1.6;">
+<a href="/" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">トップ</a>
+<a href="/about.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">サイトについて・運営者情報</a>
+<a href="/tablet-sansu-kyozai-hikaku.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">タブレット教材の比較</a>
+<a href="/privacy.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">プライバシーポリシー</a>
+<a href="/contact.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">お問い合わせ</a>
+<a href="/terms.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">利用規約・免責事項</a>
+</nav>
+</footer>
+</body>
+</html>
