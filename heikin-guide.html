@@ -207,6 +207,26 @@ footer a{color:#94A3B8;text-decoration:underline;}
   <p><strong>直し方：</strong>「5回の合計はいくつになればいい？」と合計を聞きます。合計で考えると、5回目が平均を引き上げる分まで必要だとわかります。</p>
 </div>
 
+<div style="border:2px solid #BFDBFE;border-radius:14px;padding:16px;margin:20px 0;background:#EFF6FF;">
+<h3 style="margin:0 0 8px;">💧 水をならして平均を見る</h3>
+<p style="font-size:13px;color:#475569;">3つのコップの水の量をスライダーで変えて、「ならす」を押してみましょう。</p>
+<div id="avgPlay" style="text-align:center;"></div>
+<label style="font-size:13px;">コップ1 <input type="range" class="avgSlider" min="0" max="10" value="8" style="width:60%;"></label><br>
+<label style="font-size:13px;">コップ2 <input type="range" class="avgSlider" min="0" max="10" value="2" style="width:60%;"></label><br>
+<label style="font-size:13px;">コップ3 <input type="range" class="avgSlider" min="0" max="10" value="5" style="width:60%;"></label><br>
+<button id="avgBtn" style="margin-top:10px;padding:10px 18px;border:none;border-radius:999px;background:#2563EB;color:#fff;font-weight:700;">ならす</button>
+<div id="avgLabel" style="text-align:center;font-size:18px;font-weight:700;color:#1E40AF;margin-top:8px;"></div>
+</div>
+<script>
+(function(){var sliders=document.querySelectorAll('.avgSlider'),leveled=false;
+function draw(){var vals=[...sliders].map(s=>+s.value);var avg=vals.reduce((a,b)=>a+b,0)/3;
+var shown=leveled?[avg,avg,avg]:vals;var cups='';
+shown.forEach(function(v,i){var x=40+i*90,h=v*12;cups+='<rect x="'+x+'" y="30" width="60" height="120" fill="none" stroke="#334155" stroke-width="2"/><rect x="'+(x+2)+'" y="'+(150-h)+'" width="56" height="'+h+'" fill="#38BDF8"/><text x="'+(x+30)+'" y="170" font-size="14" text-anchor="middle" fill="#334155">'+(Math.round(v*10)/10)+'</text>';});
+document.getElementById('avgPlay').innerHTML='<svg viewBox="0 0 320 185" width="320" height="185" role="img" aria-label="水をならす図">'+cups+'</svg>';
+document.getElementById('avgLabel').textContent=leveled?('平均は '+vals.join('＋')+'＝'+vals.reduce((a,b)=>a+b,0)+'、'+vals.reduce((a,b)=>a+b,0)+'÷3＝'+(Math.round(avg*10)/10)):'';}
+sliders.forEach(s=>s.addEventListener('input',function(){leveled=false;draw();}));
+document.getElementById('avgBtn').addEventListener('click',function(){leveled=true;draw();});draw();})();
+</script>
 <div class="try-box">
   <div class="try-title">✏️ ドリルで確かめる</div>
   <p>平均の例題を解いたら「平均×個数＝合計」になるかを確かめてください。計算の練習は小学5年生のドリルへどうぞ。</p>

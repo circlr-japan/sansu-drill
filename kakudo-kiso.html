@@ -221,6 +221,23 @@ footer a{color:#94A3B8;text-decoration:underline;}
 <h2>家庭での声かけ</h2>
 <p>角の大きさは、時計で練習するとわかりやすくなります。「3時のとき、長針と短針の間は何度？（90°）」「6時なら？（180°）」「1時なら？（30°）」と聞いてみてください。時計の数字1つ分が30°だと気づくと、角の大きさの量感が育ちます。</p>
 
+<div style="border:2px solid #BFDBFE;border-radius:14px;padding:16px;margin:20px 0;background:#EFF6FF;">
+<h3 style="margin:0 0 8px;">📐 角度を変えて確かめる</h3>
+<p style="font-size:13px;color:#475569;">スライダーを動かすと、赤い辺が動きます。分度器の目盛りで角度を読んでみましょう。</p>
+<div id="anglePlay" style="text-align:center;"></div>
+<input type="range" id="angleSlider" min="0" max="180" value="60" style="width:100%;" aria-label="角度">
+<div id="angleLabel" style="text-align:center;font-size:22px;font-weight:700;color:#1E40AF;"></div>
+</div>
+<script>
+(function(){var s=document.getElementById('angleSlider');function draw(){var a=+s.value;
+function pt(deg,r){var rad=deg*Math.PI/180;return[160+r*Math.cos(rad),170-r*Math.sin(rad)];}
+var ticks='';for(var d=0;d<=180;d+=10){var p1=pt(d,130),p2=pt(d,d%30===0?115:122);ticks+='<line x1="'+p1[0]+'" y1="'+p1[1]+'" x2="'+p2[0]+'" y2="'+p2[1]+'" stroke="#94A3B8" stroke-width="1"/>';
+if(d%30===0){var pl=pt(d,100);ticks+='<text x="'+pl[0]+'" y="'+(pl[1]+4)+'" font-size="12" text-anchor="middle" fill="#475569">'+d+'</text>';}}
+var rp=pt(a,145);
+document.getElementById('anglePlay').innerHTML='<svg viewBox="0 0 320 190" width="320" height="190" role="img" aria-label="動かせる分度器"><path d="M30 170 A130 130 0 0 1 290 170 Z" fill="#fff" stroke="#334155" stroke-width="2"/>'+ticks+'<line x1="160" y1="170" x2="305" y2="170" stroke="#334155" stroke-width="3"/><line x1="160" y1="170" x2="'+rp[0]+'" y2="'+rp[1]+'" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="170" r="5" fill="#334155"/></svg>';
+document.getElementById('angleLabel').textContent=a+'°'+(a===90?'（直角）':a<90?'（鋭角）':a===180?'（一直線）':'（鈍角）');}
+s.addEventListener('input',draw);draw();})();
+</script>
 <div class="try-box">
   <div class="try-title">✏️ ドリルで確かめる</div>
   <p>分度器の使い方は、家にある分度器で上の図の角を測って確かめてください。計算の練習は小学4年生のドリルへどうぞ。</p>
