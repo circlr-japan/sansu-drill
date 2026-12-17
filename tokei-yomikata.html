@@ -11,7 +11,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>時計の読み方・教え方｜針を動かせる無料学習時計と練習問題 | にじゅうまる。</title>
-<meta name="description" content="時計は「短い針で何時→長い針で何分」の順に読む。短い針が数字と数字の間にあるときは小さい方の数字、長い針は数字×5で何分。2時50分を3時50分と読むミス、何分後・何分前の考え方まで家庭での教え方を解説｜にじゅうまる。算数ドリル">
+<meta name="description" content="時計は「短い針で何時→長い針で何分」の順に読む。短い針が最後に通った数字が何時、長い針が12なら0分、数字×5で何分。2時50分を3時50分と読むミス、何分後・何分前の考え方まで家庭での教え方を解説｜にじゅうまる。算数ドリル">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.nijumaru-drill.com/tokei-yomikata.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -70,14 +70,14 @@ footer a{color:#94A3B8;text-decoration:underline;}
 <script>if(location.hostname==="nijumaru-drill.com"){location.replace("https://www.nijumaru-drill.com"+location.pathname+location.search+location.hash);}</script>
 <meta property="og:type" content="article">
 <meta property="og:title" content="時計の読み方・教え方｜針を動かせる無料学習時計と練習問題 | にじゅうまる。">
-<meta property="og:description" content="時計は「短い針で何時→長い針で何分」の順に読む。短い針が数字と数字の間にあるときは小さい方の数字、長い針は数字×5で何分。2時50分を3時50分と読むミス、何分後・何分前の考え方まで家庭での教え方を解説｜にじゅうまる。算数ドリル">
+<meta property="og:description" content="時計は「短い針で何時→長い針で何分」の順に読む。短い針が最後に通った数字が何時、長い針が12なら0分、数字×5で何分。2時50分を3時50分と読むミス、何分後・何分前の考え方まで家庭での教え方を解説｜にじゅうまる。算数ドリル">
 <meta property="og:url" content="https://www.nijumaru-drill.com/tokei-yomikata.html">
 <meta property="og:site_name" content="にじゅうまる。算数ドリル">
 <meta property="og:image" content="https://www.nijumaru-drill.com/ogp-default.png">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="時計の読み方・教え方｜針を動かせる無料学習時計と練習問題 | にじゅうまる。">
-<meta name="twitter:description" content="時計は「短い針で何時→長い針で何分」の順に読む。短い針が数字と数字の間にあるときは小さい方の数字、長い針は数字×5で何分。2時50分を3時50分と読むミス、何分後・何分前の考え方まで家庭での教え方を解説｜にじゅうまる。算数ドリル">
+<meta name="twitter:description" content="時計は「短い針で何時→長い針で何分」の順に読む。短い針が最後に通った数字が何時、長い針が12なら0分、数字×5で何分。2時50分を3時50分と読むミス、何分後・何分前の考え方まで家庭での教え方を解説｜にじゅうまる。算数ドリル">
 <meta name="twitter:image" content="https://www.nijumaru-drill.com/ogp-default.png">
 <script type="application/ld+json">
 {
@@ -120,7 +120,7 @@ footer a{color:#94A3B8;text-decoration:underline;}
       "name": "短い針が数字と数字の間にあるときは？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "小さい方の数字を読みます。4と5の間なら4時です（12と1の間なら12時）。"
+        "text": "短い針が最後に通った数字を読みます。4と5の間なら4時、12と1の間なら12時です。"
       }
     },
     {
@@ -157,8 +157,8 @@ footer a{color:#94A3B8;text-decoration:underline;}
 </div>
 <h2>【直答】時計は「短い針→長い針」の順に読む</h2>
 <div class="answer-box">
-  <p><strong>① 短い針で「何時」：</strong>短い針が指す数字。数字と数字の間にあるときは<strong>小さい方</strong>の数字（12と1の間なら12時）</p>
-  <p><strong>② 長い針で「何分」：</strong>長い針が指す目もり。数字1つ分が5分なので、<strong>数字×5</strong>で何分かがわかる</p>
+  <p><strong>① 短い針で「何時」：</strong>短い針が<strong>最後に通った数字</strong>（4と5の間なら4時、12と1の間なら12時）</p>
+  <p><strong>② 長い針で「何分」：</strong>長い針が12を指していたら<strong>0分</strong>（ちょうど）。それ以外は長い針が指す目もり。数字1つ分が5分なので、<strong>数字×5</strong>で何分かがわかる</p>
   <p>例：短い針が4と5の間、長い針が7 → <strong>4時35分</strong></p>
 </div>
 
@@ -212,7 +212,7 @@ play.addEventListener('pointermove',function(e){if(dragging)setFromEvent(e);});
 play.addEventListener('pointerup',function(){dragging=false;});
 ['clockHour','clockMin'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){var hh=Math.min(12,Math.max(1,+document.getElementById('clockHour').value||12))%12;var mm=Math.min(59,Math.max(0,+document.getElementById('clockMin').value||0));s.value=hh*60+mm;draw();});});
 draw();})();</script>
-<div class="practice-box" data-practice="clock" style="border:2px solid #15803D;border-radius:14px;padding:18px;margin:24px 0;background:#F0FDF4">
+<div id="practice" class="practice-box" data-practice="clock" style="border:2px solid #15803D;border-radius:14px;padding:18px;margin:24px 0;background:#F0FDF4">
 <h3 style="margin-top:0">時計の問題を10問解く</h3>
 <div class="p-area"><button type="button" class="p-start" style="background:#15803D;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer">練習をはじめる（10問）</button></div>
 </div>
