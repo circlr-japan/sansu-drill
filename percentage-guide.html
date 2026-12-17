@@ -204,6 +204,47 @@ footer a{color:#94A3B8;text-decoration:underline;}
 <figcaption>図：割合の線分図。右端に「もと＝1（100％）」と書いてから、左側にくらべる量を取ると、かけるかわるかで迷いにくくなります。</figcaption>
 </figure>
 
+
+<div class="practice-box" data-practice="wariai" style="border:2px solid #15803D;border-radius:14px;padding:18px;margin:24px 0;background:#F0FDF4">
+<h3 style="margin-top:0">割合だけを10問解く</h3>
+<div class="p-area"><button type="button" class="p-start" style="background:#15803D;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer">練習をはじめる（10問）</button></div>
+</div>
+<script>
+(function(){
+ const box=document.currentScript.previousElementSibling, area=box.querySelector('.p-area'), kind=box.dataset.practice;
+ let qs=[],i=0,ok=0;
+ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+ const sh=a=>a.sort(()=>Math.random()-.5);
+ function make(){
+  if(kind==='clock') return Array.from({length:10},()=>{const h=rnd(1,12),m=rnd(0,11)*5;return{h,m}});
+  if(kind==='wariai') return sh([[200,50],[400,100],[500,150],[800,200],[1000,300],[300,60],[600,240],[900,450],[120,30],[250,50]]).map(([a,b])=>({q:`${a}円の${b}円は、何％ですか？`,a:b/a*100}));
+  if(kind==='dan7') return sh([1,2,3,4,5,6,7,8,9,rnd(2,9)]).map(x=>({q:`7 × ${x} ＝`,a:7*x}));
+  return sh([[624,6],[816,8],[535,5],[927,9],[412,4],[721,7],[618,6],[832,8],[515,5],[936,9]]).map(([a,b])=>({q:`${a} ÷ ${b} ＝`,a:a/b}));
+ }
+ function clockSvg(q){
+  let s='<svg viewBox="0 0 200 200" style="width:190px;max-width:80%;display:block;margin:auto" role="img" aria-label="時計の問題">';
+  s+='<circle cx="100" cy="100" r="92" fill="#fff" stroke="#122A64" stroke-width="3"/>';
+  for(let n=1;n<=12;n++){const a=(n*30-90)*Math.PI/180;s+=`<text x="${100+72*Math.cos(a)}" y="${106+72*Math.sin(a)}" text-anchor="middle" font-size="17" fill="#122A64">${n}</text>`;}
+  const ha=((q.h%12)+q.m/60)*30-90, ma=q.m*6-90;
+  s+=`<line x1="100" y1="100" x2="${100+48*Math.cos(ha*Math.PI/180)}" y2="${100+48*Math.sin(ha*Math.PI/180)}" stroke="#DC2626" stroke-width="7" stroke-linecap="round"/>`;
+  s+=`<line x1="100" y1="100" x2="${100+76*Math.cos(ma*Math.PI/180)}" y2="${100+76*Math.sin(ma*Math.PI/180)}" stroke="#15803D" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="5" fill="#122A64"/></svg>';
+  return s;
+ }
+ function show(){
+  if(i>=qs.length){area.innerHTML=`<p style="font-size:20px;font-weight:700">10問中 ${ok}問正解！</p><button type="button" class="p-start" style="background:#15803D;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:700;cursor:pointer">もう一度</button>`;bind();return;}
+  const q=qs[i];
+  area.innerHTML=`<p style="font-weight:700">${i+1} / 10問</p>`+(kind==='clock'?clockSvg(q)+`<p><input class="p-h" type="number" inputmode="numeric" style="width:70px;font-size:20px;padding:8px"> 時 <input class="p-m" type="number" inputmode="numeric" style="width:70px;font-size:20px;padding:8px"> 分</p>`:`<p style="font-size:20px">${q.q}</p><p><input class="p-a" type="number" inputmode="numeric" style="width:110px;font-size:20px;padding:8px"></p>`)+`<button type="button" class="p-check" style="background:#122A64;color:#fff;border:0;border-radius:10px;padding:11px 20px;font-weight:700;cursor:pointer">答え合わせ</button> <span class="p-msg" style="font-weight:700"></span>`;
+  area.querySelector('.p-check').onclick=()=>{
+   const good=kind==='clock'?(+area.querySelector('.p-h').value===q.h&&+area.querySelector('.p-m').value===q.m):(+area.querySelector('.p-a').value===q.a);
+   if(good)ok++;
+   area.querySelector('.p-msg').textContent=good?'○ 正解！':('× 正解は '+(kind==='clock'?q.h+'時'+q.m+'分':q.a));
+   area.querySelector('.p-check').textContent='次の問題';area.querySelector('.p-check').onclick=()=>{i++;show();};
+  };
+ }
+ function bind(){area.querySelector('.p-start').onclick=()=>{qs=make();i=0;ok=0;show();};}
+ bind();
+})();
+</script>
 <h2>％の量感を育てる——身のまわりを0〜100で言ってみる</h2>
 <p>％の計算でつまずく前に、そもそも<strong>「40％ってどれくらい？」という感覚</strong>がない子がいます。これは計算練習では育ちません。育つのは、身のまわりのものを0〜100の目もりにのせて言葉にしたときです。</p>
 <figure class="fig" data-fig="pct-monosashi">
