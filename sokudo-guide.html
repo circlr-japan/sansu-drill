@@ -148,6 +148,7 @@ footer a{color:#94A3B8;text-decoration:underline;}
 <div class="header">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 12px;"><a href="/" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;"><img src="/logo.png" alt="にじゅうまるドリル" width="28" height="28" style="display:block;"><span style="color:#122A64;font-size:13px;font-weight:800;">にじゅうまるドリル</span></a><nav aria-label="サイトメニュー" style="display:flex;gap:14px;"><a href="/about.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">サイトについて</a><a href="/contact.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">お問い合わせ</a></nav></div>
   <h1>速さの求め方｜小学5年生 公式・単位換算・文章題</h1>
+<p style="margin:8px 0;"><a href="#play" style="font-weight:700;">🎮 車を動かす（操作部分へ）→</a></p>
 </div>
 <div class="content">
 <p class="byline">公開日: 2026年11月27日｜最終更新: 2026年11月27日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
@@ -162,6 +163,17 @@ footer a{color:#94A3B8;text-decoration:underline;}
 </div>
 <p>3つとも「1時間あたり何km進むか」という速さの意味から作れる式です。下で意味から順に確認します。</p>
 
+<div id="play" style="border:2px solid #BFDBFE;border-radius:14px;padding:16px;margin:20px 0;background:#EFF6FF;"><h3 style="margin:0 0 8px;">🚗 車を動かして速さを比べる</h3><p style="font-size:13px;margin:0 0 10px;">道のりと時間を自由に選んで、車を動かしてみましょう。</p>
+<label style="font-size:13px;">道のり <input type="number" id="spD" value="60" min="1" max="500" style="width:64px;">km</label>
+<label style="font-size:13px;"> 時間 <input type="number" id="spT" value="2" min="0.5" max="10" step="0.5" style="width:64px;">時間</label>
+<div style="position:relative;height:44px;background:#E0F2FE;border-radius:10px;margin:14px 0;overflow:hidden;"><div id="spCar" style="position:absolute;left:0;top:6px;font-size:28px;transition:left .3s;">🚗</div></div>
+<label style="font-size:13px;">進んだ時間 <input type="range" id="spNow" min="0" max="100" value="0" style="width:55%;vertical-align:middle;"></label>
+<div id="spLabel" style="font-size:16px;font-weight:700;margin-top:8px;"></div>
+<details style="margin-top:10px;font-size:13px;"><summary style="font-weight:700;cursor:pointer;">❓ 考えてみよう：60kmを2時間と、90kmを3時間、速いのはどっち？</summary><p style="margin:8px 0 0;">どちらも時速30kmで同じ速さです。速さは「1時間あたりの道のり」で比べます。</p></details>
+<script>(function(){function d(){var dist=Math.max(1,+document.getElementById('spD').value||1),time=Math.max(0.5,+document.getElementById('spT').value||1),now=+document.getElementById('spNow').value/100;
+document.getElementById('spCar').style.left='calc('+(now*100)+'% - '+(now*36)+'px)';
+document.getElementById('spLabel').textContent='速さ＝'+dist+'÷'+time+'＝時速'+(Math.round(dist/time*10)/10)+'km　／　'+(Math.round(time*now*10)/10)+'時間で'+(Math.round(dist*now*10)/10)+'km進んだ';}
+['spD','spT','spNow'].forEach(function(id){document.getElementById(id).addEventListener('input',d);});d();})();</script></div>
 <h2>速さとは「1あたりに進む道のり」</h2>
 <p>5年生では、速さの前に「単位量あたりの大きさ」（1m²あたりの人数、1Lあたりの道のりなど）を学びます。速さはその仲間で、<strong>1時間あたり・1分あたり・1秒あたりに進む道のり</strong>のことです。</p>
 <table class="cv-table">
