@@ -11,7 +11,7 @@ gtag("config", "G-Y55CVCFC9P");
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>分数・小数 変換表4〜5年生 | にじゅうまる。算数ドリル</title>
+<title>分数の比べ方｜ピザを分けて理解する無料教材 | にじゅうまる。</title>
 <meta name="description" content="分数・小数・百分率の変換表。1/2＝0.5、3/4＝0.75など、よく使う分数の小数と百分率を一覧で掲載。A4印刷対応。">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.nijumaru-drill.com/bunsu-shosu-hyo.html">
@@ -115,12 +115,49 @@ footer a{color:#94A3B8;text-decoration:underline;}
 <div class="header">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 12px;"><a href="/" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;"><img src="/logo.png" alt="にじゅうまるドリル" width="28" height="28" style="display:block;"><span style="color:#122A64;font-size:13px;font-weight:800;">にじゅうまるドリル</span></a><nav aria-label="サイトメニュー" style="display:flex;gap:14px;"><a href="/about.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">サイトについて</a><a href="/contact.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">お問い合わせ</a></nav></div>
 <h1>分数・小数 変換表</h1>
+<p style="margin:8px 0;"><a href="#play" style="font-weight:700;">🎮 ピザを分けて比べる（操作部分へ）→</a></p>
 </div>
 <div class="content">
 <p class="byline">公開日: 2026年12月12日｜最終更新: 2026年12月12日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
 <div class="eyecatch"><p>🔢 よく使う分数を小数と百分率に直した変換表です。1/2＝0.5、3/4＝0.75など、覚えておくと計算が速くなるものを集めました。</p></div>
 <button class="print-btn" onclick="window.print()">🖨 この表を印刷する（A4）</button>
 <h2>分数・小数・百分率 変換表（4〜5年生）</h2><table class="hyo-table"><tr><th>分数</th><th>小数</th><th>百分率</th></tr><tr><td>1/2</td><td>0.5</td><td>50％</td></tr><tr><td>1/3</td><td>0.3333…</td><td>33.33…％</td></tr><tr><td>2/3</td><td>0.6667…</td><td>66.67…％</td></tr><tr><td>1/4</td><td>0.25</td><td>25％</td></tr><tr><td>3/4</td><td>0.75</td><td>75％</td></tr><tr><td>1/5</td><td>0.2</td><td>20％</td></tr><tr><td>2/5</td><td>0.4</td><td>40％</td></tr><tr><td>3/5</td><td>0.6</td><td>60％</td></tr><tr><td>4/5</td><td>0.8</td><td>80％</td></tr><tr><td>1/6</td><td>0.1667…</td><td>16.67…％</td></tr><tr><td>5/6</td><td>0.8333…</td><td>83.33…％</td></tr><tr><td>1/8</td><td>0.125</td><td>12.5％</td></tr><tr><td>3/8</td><td>0.375</td><td>37.5％</td></tr><tr><td>5/8</td><td>0.625</td><td>62.5％</td></tr><tr><td>7/8</td><td>0.875</td><td>87.5％</td></tr><tr><td>1/10</td><td>0.1</td><td>10％</td></tr><tr><td>3/10</td><td>0.3</td><td>30％</td></tr><tr><td>7/10</td><td>0.7</td><td>70％</td></tr><tr><td>9/10</td><td>0.9</td><td>90％</td></tr></table>
+<div id="play" style="border:2px solid #BFDBFE;border-radius:14px;padding:16px;margin:20px 0;background:#EFF6FF;">
+<h3 style="margin:0 0 8px;">🍕 ピザを分けて分数を比べる</h3>
+<p style="font-size:13px;margin:0 0 10px;">分母（何等分するか）と分子（何切れ分か）を自由に選んでください。ピザの切れを押しても分子が変わります。</p>
+<div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
+<div style="text-align:center;"><div style="font-weight:700;">ピザA</div><div id="pizzaA"></div><label style="font-size:13px;">分子 <input type="number" id="numA" value="1" min="0" max="12" style="width:56px;"> / 分母 <input type="number" id="denA" value="2" min="1" max="12" style="width:56px;"></label></div>
+<div style="text-align:center;"><div style="font-weight:700;">ピザB</div><div id="pizzaB"></div><label style="font-size:13px;">分子 <input type="number" id="numB" value="1" min="0" max="12" style="width:56px;"> / 分母 <input type="number" id="denB" value="3" min="1" max="12" style="width:56px;"></label></div>
+</div>
+<div id="pizzaLabel" style="text-align:center;font-size:18px;font-weight:700;margin-top:10px;"></div>
+<details style="margin-top:10px;font-size:13px;"><summary style="font-weight:700;cursor:pointer;">❓ 考えてみよう：1/2と1/3、大きいのはどっち？</summary>
+<p style="margin:8px 0 0;">1/2です。同じ1切れでも、2等分の1切れの方が3等分の1切れより大きいからです。分母が大きいほど、1切れは小さくなります。</p></details>
+</div>
+<script>
+(function(){
+function pizza(id,num,den,cb){var s='<svg viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="ピザ '+num+'/'+den+'">';
+for(var i=0;i<den;i++){var a1=-Math.PI/2+i*2*Math.PI/den,a2=-Math.PI/2+(i+1)*2*Math.PI/den;
+var x1=80+72*Math.cos(a1),y1=80+72*Math.sin(a1),x2=80+72*Math.cos(a2),y2=80+72*Math.sin(a2);
+var large=(a2-a1)>Math.PI?1:0;
+s+=den===1?'<circle cx="80" cy="80" r="72" fill="'+(num?'#F59E0B':'#FFF7ED')+'" stroke="#92400E" stroke-width="3" data-i="0" style="cursor:pointer;"/>'
+:'<path d="M80 80 L'+x1.toFixed(1)+' '+y1.toFixed(1)+' A72 72 0 '+large+' 1 '+x2.toFixed(1)+' '+y2.toFixed(1)+' Z" fill="'+(i<num?'#F59E0B':'#FFF7ED')+'" stroke="#92400E" stroke-width="2" data-i="'+i+'" style="cursor:pointer;"/>';}
+s+='</svg>';var el=document.getElementById(id);el.innerHTML=s;
+el.querySelectorAll('[data-i]').forEach(function(n){n.addEventListener('click',function(){cb(Number(n.dataset.i)+1);});});}
+function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,Math.round(v)||lo));}
+function draw(){
+var dA=clamp(document.getElementById('denA').value,1,12),dB=clamp(document.getElementById('denB').value,1,12);
+var nA=clamp(document.getElementById('numA').value,0,dA),nB=clamp(document.getElementById('numB').value,0,dB);
+document.getElementById('denA').value=dA;document.getElementById('denB').value=dB;
+document.getElementById('numA').value=nA;document.getElementById('numB').value=nB;
+pizza('pizzaA',nA,dA,function(v){document.getElementById('numA').value=(v===nA?v-1:v);draw();});
+pizza('pizzaB',nB,dB,function(v){document.getElementById('numB').value=(v===nB?v-1:v);draw();});
+var cmp=nA*dB>nB*dA?'＞':nA*dB<nB*dA?'＜':'＝';
+document.getElementById('pizzaLabel').textContent=nA+'/'+dA+' '+cmp+' '+nB+'/'+dB+(cmp==='＝'?'（同じ大きさ）':'');
+}
+['numA','denA','numB','denB'].forEach(function(id){document.getElementById(id).addEventListener('input',draw);});
+draw();
+})();
+</script>
 <h2>変換表の使い方</h2>
 <p>分数を小数に直すには、分子÷分母を計算します。たとえば3/4は3÷4＝0.75です。この表にある分数は、テストや文章題でよく出てくるものばかりなので、変換の答えを覚えておくと計算が速くなります。特に1/2＝0.5、1/4＝0.25、3/4＝0.75、1/5＝0.2は最重要です。</p>
 <p>1/3＝0.333…のように割り切れない分数は、問題文の指示（「小数第2位まで」など）に従って四捨五入します。百分率に直すときは、小数を100倍します。分数の計算そのものを復習したい場合は、<a href="/fractions-guide.html">分数の教え方ガイド</a>や<a href="/decimal-fraction-guide.html">小数と分数のガイド</a>もあわせてご覧ください。</p>
