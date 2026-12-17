@@ -183,6 +183,23 @@ footer a{color:#94A3B8;text-decoration:underline;}
 <p>「7時50分の20分後」は、長い針を20分進めます。50分から10分進むと8時ちょうど、さらに10分で<strong>8時10分</strong>。60分で1時間くり上がるところでつまずくので、時計の針を実際に回して確かめるのが確実です。時間の計算は<a href="/time-calculation.html">時間・分・秒の単位換算</a>の記事でも詳しく扱っています。</p>
 
 
+<div class="practice-box" style="border:2px solid #BFDBFE;border-radius:14px;padding:16px;margin:20px 0;background:#EFF6FF;">
+<h3 style="margin:0 0 8px;">🕰️ 針を動かして確かめる</h3>
+<p style="font-size:13px;color:#475569;">スライダーを動かすと、短い針と長い針が一緒に動きます。</p>
+<div id="clockPlay" style="text-align:center;"></div>
+<input type="range" id="clockSlider" min="0" max="719" value="455" style="width:100%;" aria-label="時刻">
+<div id="clockLabel" style="text-align:center;font-size:22px;font-weight:700;color:#1E40AF;"></div>
+</div>
+<script>
+(function(){var s=document.getElementById('clockSlider');function draw(){var total=+s.value,h=Math.floor(total/60),m=total%60;
+var ha=(h%12)*30+m*0.5,ma=m*6;
+function pt(a,r){var rad=(a-90)*Math.PI/180;return[110+r*Math.cos(rad),110+r*Math.sin(rad)];}
+var nums='';for(var i=1;i<=12;i++){var p=pt(i*30,88);nums+='<text x="'+p[0]+'" y="'+(p[1]+5)+'" font-size="16" text-anchor="middle" fill="#334155">'+i+'</text>';}
+var hp=pt(ha,55),mp=pt(ma,80);
+document.getElementById('clockPlay').innerHTML='<svg viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="動かせる時計"><circle cx="110" cy="110" r="105" fill="#fff" stroke="#334155" stroke-width="3"/>'+nums+'<line x1="110" y1="110" x2="'+hp[0]+'" y2="'+hp[1]+'" stroke="#DC2626" stroke-width="7" stroke-linecap="round"/><line x1="110" y1="110" x2="'+mp[0]+'" y2="'+mp[1]+'" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/><circle cx="110" cy="110" r="6" fill="#334155"/></svg>';
+document.getElementById('clockLabel').textContent=(h===0?12:h)+'時'+(m?m+'分':'ちょうど');}
+s.addEventListener('input',draw);draw();})();
+</script>
 <div class="practice-box" data-practice="clock" style="border:2px solid #15803D;border-radius:14px;padding:18px;margin:24px 0;background:#F0FDF4">
 <h3 style="margin-top:0">時計の問題を10問解く</h3>
 <div class="p-area"><button type="button" class="p-start" style="background:#15803D;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer">練習をはじめる（10問）</button></div>
