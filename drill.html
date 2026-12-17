@@ -1934,19 +1934,19 @@ function renderReviewResult(correct,results,finalTime){
   const map=new Map();
   results.forEach(r=>{
     const k=r.type||'そのほか';
-    if(!map.has(k)) map.set(k,{ok:0,total:0});
-    const v=map.get(k); v.total++; if(r.isCorrect) v.ok++;
+    if(!map.has(k)) map.set(k,{ok:0,total:0,answered:0});
+    const v=map.get(k); v.total++; if(r.user!==''&&r.user!=null)v.answered++; if(r.isCorrect) v.ok++;
   });
   const rows=[...map.entries()]
-    .map(([name,v])=>({name,ok:v.ok,total:v.total,rate:Math.round(v.ok/v.total*100)}))
-    .sort((a,b)=>a.rate-b.rate||b.total-a.total);
+    .map(([name,v])=>({name,ok:v.ok,total:v.total,answered:v.answered,rate:v.answered?Math.round(v.ok/v.answered*100):null}))
+    .sort((a,b)=>(a.rate===null)-(b.rate===null)||(a.rate||0)-(b.rate||0)||b.total-a.total);
 
   document.getElementById('reviewBars').innerHTML=rows.map(r=>{
-    const color=r.rate>=80?'#16A34A':r.rate>=50?'#0891B2':'#DC2626';
+    const color=r.rate===null?'#94A3B8':r.rate>=80?'#16A34A':r.rate>=50?'#0891B2':'#DC2626';
     return `<div class="rv-row" style="cursor:pointer;" title="この単元だけ練習" onclick="startUnitPractice(currentGrade,'${r.name.replace(/'/g,'')}')">
       <span class="rv-name">${_escHtml(r.name)}</span>
-      <span class="rv-bar"><span class="rv-fill" style="width:${r.rate}%;background:${color}"></span></span>
-      <span class="rv-val">${r.ok}/${r.total}（${r.rate}%）</span>
+      <span class="rv-bar"><span class="rv-fill" style="width:${r.rate||0}%;background:${color}"></span></span>
+      <span class="rv-val">${r.rate===null?'未着手':r.ok+'/'+r.answered+'（'+r.rate+'%）'}</span>
     </div>`;
   }).join('');
 
