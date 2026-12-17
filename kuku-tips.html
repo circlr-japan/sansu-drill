@@ -189,6 +189,12 @@ footer a{color:#94A3B8;text-decoration:underline;}
   <p>✖️ 小学2年生の大きなヤマ場「九九」。楽しく・効率よく覚えるための方法を、覚える順番・段別の語呂合わせ・家庭でのゲームまでまとめて解説します。</p>
 </div>
 
+<aside class="try-box" aria-labelledby="dan7-quick-title">
+  <h2 id="dan7-quick-title" style="margin:0 0 6px;padding:0;border:0">7の段で止まったら、言えなかった式から</h2>
+  <p>7×8は「5・6・7・8」と並べて、答えは56。7×7は50より1小さい49です。止まった式を声に出したら、次は順番をばらばらにして答えてみましょう。</p>
+  <a href="#dan7-practice" style="min-height:44px;display:inline-flex;align-items:center">7の段の10問練習へ</a>
+</aside>
+
 <h2>九九の覚え方のコツ3つ【結論】</h2>
 <p>九九の覚え方は、次の3つを押さえるとぐっと楽になります。</p>
 <ol>
@@ -222,14 +228,14 @@ footer a{color:#94A3B8;text-decoration:underline;}
 
 
 
-<div class="practice-box" data-practice="dan7" style="border:2px solid #15803D;border-radius:14px;padding:18px;margin:24px 0;background:#F0FDF4">
-<h3 style="margin-top:0">7の段だけ練習する</h3>
+<div id="dan7-practice" tabindex="-1" role="region" aria-labelledby="dan7-practice-title" class="practice-box" data-practice="dan7" style="border:2px solid #15803D;border-radius:14px;padding:18px;margin:24px 0;background:#F0FDF4">
+<h3 id="dan7-practice-title" style="margin-top:0">7の段だけ練習する</h3>
 <div class="p-area"><button type="button" class="p-start" style="background:#15803D;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer">練習をはじめる（10問）</button></div>
 </div>
 <script>
 (function(){
  const box=document.currentScript.previousElementSibling, area=box.querySelector('.p-area'), kind=box.dataset.practice;
- let qs=[],i=0,ok=0;
+ let qs=[],i=0,ok=0,startReported=false;
  const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
  const sh=a=>a.sort(()=>Math.random()-.5);
  function make(){
@@ -258,7 +264,15 @@ footer a{color:#94A3B8;text-decoration:underline;}
    area.querySelector('.p-check').textContent='次の問題';area.querySelector('.p-check').onclick=()=>{i++;show();};
   };
  }
- function bind(){area.querySelector('.p-start').onclick=()=>{qs=make();i=0;ok=0;show();};}
+ function bind(){
+  area.querySelector('.p-start').onclick=()=>{
+   qs=make();i=0;ok=0;show();
+   if(!startReported && typeof gtag==='function'){
+    startReported=true;
+    gtag('event','article_practice_start',{practice_unit:'dan7'});
+   }
+  };
+ }
  bind();
 })();
 </script>
