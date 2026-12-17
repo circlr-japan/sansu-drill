@@ -148,6 +148,7 @@ footer a{color:#94A3B8;text-decoration:underline;}
 <div class="header">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 12px;"><a href="/" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;"><img src="/logo.png" alt="にじゅうまるドリル" width="28" height="28" style="display:block;"><span style="color:#122A64;font-size:13px;font-weight:800;">にじゅうまるドリル</span></a><nav aria-label="サイトメニュー" style="display:flex;gap:14px;"><a href="/about.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">サイトについて</a><a href="/contact.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">お問い合わせ</a></nav></div>
   <h1>平均の求め方｜小学5年生 公式と逆算</h1>
+<p style="margin:8px 0;"><a href="#play" style="font-weight:700;">🎮 コップをならす（操作部分へ）→</a></p>
 </div>
 <div class="content">
 <p class="byline">公開日: 2026年11月27日｜最終更新: 2026年11月27日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
@@ -207,7 +208,7 @@ footer a{color:#94A3B8;text-decoration:underline;}
   <p><strong>直し方：</strong>「5回の合計はいくつになればいい？」と合計を聞きます。合計で考えると、5回目が平均を引き上げる分まで必要だとわかります。</p>
 </div>
 
-<div style="border:2px solid #BFDBFE;border-radius:14px;padding:16px;margin:20px 0;background:#EFF6FF;">
+<div id="play" style="border:2px solid #BFDBFE;border-radius:14px;padding:16px;margin:20px 0;background:#EFF6FF;">
 <h3 style="margin:0 0 8px;">💧 水をならして平均を見る</h3>
 <p style="font-size:13px;color:#475569;">3つのコップの水の量をスライダーで変えて、「ならす」を押してみましょう。</p>
 <div id="avgPlay" style="text-align:center;"></div>
@@ -225,12 +226,12 @@ box.querySelectorAll('.avgSlider').forEach(function(s,i){s.addEventListener('inp
 document.getElementById('cupCount').textContent=vals.length;}
 function draw(){var n=vals.length,sum=vals.reduce(function(a,b){return a+b;},0),avg=sum/n;
 var whole=Math.floor(avg),rem=sum-whole*n;
-var shown=leveled?vals.map(function(){return whole;}):vals;
-var w=Math.max(320,n*90+(leveled&&rem?110:20)),cups='';
-shown.forEach(function(v,i){var x=20+i*90,h=v*12;cups+='<rect x="'+x+'" y="30" width="60" height="120" fill="none" stroke="#334155" stroke-width="2"/><rect x="'+(x+2)+'" y="'+(150-h)+'" width="56" height="'+h+'" fill="#38BDF8"/><text x="'+(x+30)+'" y="170" font-size="14" text-anchor="middle" fill="#334155">'+v+'</text>';});
-if(leveled&&rem){var x=20+n*90,h=rem*12;cups+='<text x="'+(x+30)+'" y="20" font-size="12" text-anchor="middle" fill="#DC2626" font-weight="700">あまり</text><rect x="'+x+'" y="30" width="60" height="120" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 3"/><rect x="'+(x+2)+'" y="'+(150-h)+'" width="56" height="'+h+'" fill="#FCA5A5"/><text x="'+(x+30)+'" y="170" font-size="14" text-anchor="middle" fill="#DC2626">'+rem+'</text>';}
-document.getElementById('avgPlay').innerHTML='<svg viewBox="0 0 '+w+' 185" width="'+Math.min(w,560)+'" height="185" role="img" aria-label="水をならす図">'+cups+'</svg>';
-document.getElementById('avgLabel').textContent=leveled?('平均は '+vals.join('＋')+'＝'+sum+'、'+sum+'÷'+n+'＝'+(rem?whole+'あまり'+rem+'（約'+(Math.round(avg*10)/10)+'）':whole)) :'';}
+var shown=leveled?vals.map(function(){return avg;}):vals;
+var w=Math.max(320,n*90+20),cups='';
+shown.forEach(function(v,i){var x=20+i*90,h=v*12,wh=(leveled?whole:v)*12;cups+='<rect x="'+x+'" y="30" width="60" height="120" fill="none" stroke="#334155" stroke-width="2"/><rect x="'+(x+2)+'" y="'+(150-wh)+'" width="56" height="'+wh+'" fill="#38BDF8"/>'+(leveled&&rem?'<rect x="'+(x+2)+'" y="'+(150-h)+'" width="56" height="'+(h-wh)+'" fill="#FCA5A5"/>':'')+'<text x="'+(x+30)+'" y="170" font-size="14" text-anchor="middle" fill="#334155">'+(leveled?(Math.round(v*100)/100):v)+'</text>';});
+if(leveled&&rem){cups+='<text x="'+(w/2)+'" y="14" font-size="12" text-anchor="middle" fill="#DC2626" font-weight="700">あまり'+rem+'を'+n+'等分（ピンクの部分）</text>';}
+document.getElementById('avgPlay').innerHTML='<svg viewBox="0 0 '+w+' 185" width="100%" style="max-width:'+w+'px;height:auto;" role="img" aria-label="水をならす図">'+cups+'</svg>';
+document.getElementById('avgLabel').textContent=leveled?('平均は '+vals.join('＋')+'＝'+sum+'、'+sum+'÷'+n+'＝'+(Number.isInteger(avg*100)?(Math.round(avg*100)/100):'約'+(Math.round(avg*10)/10))) :'';}
 document.getElementById('cupPlus').addEventListener('click',function(){if(vals.length<6){vals.push(5);leveled=false;build();draw();}});
 document.getElementById('cupMinus').addEventListener('click',function(){if(vals.length>2){vals.pop();leveled=false;build();draw();}});
 document.getElementById('avgBtn').addEventListener('click',function(){leveled=true;draw();});

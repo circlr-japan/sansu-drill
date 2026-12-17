@@ -1957,7 +1957,6 @@ function renderReviewResult(correct,results,finalTime){
   ).join('');
   buildReviewSheet();
   bd.style.display='';
-  sh.style.display='';
 }
 
 function selectReviewTheme(id){
@@ -1995,8 +1994,8 @@ function themeSheetText(themeId,data){
   let lines;
 
   if(theme.id===0){
-    const weak=rows.filter(r=>r.rate<100).slice(0,3).map(r=>`${r.name}（${r.rate}%）`);
-    const strong=rows.filter(r=>r.rate===100).map(r=>r.name);
+    const weak=rows.filter(r=>r.rate!==null&&r.ok<r.answered).slice(0,3).map(r=>`${r.name}（${r.rate}%）`);
+    const strong=rows.filter(r=>r.rate===100&&r.answered===r.total).map(r=>r.name);
     lines=[
       '【算数の自由研究シート】','',
       `しらべた日：${date}`,
@@ -2006,7 +2005,7 @@ function themeSheetText(themeId,data){
       `正解：${correct}／25問（${Math.round(correct/25*100)}%）`,
       `かかった時間：${formatTime(finalTime)}`,'',
       '■ 単元べつの正解数',
-      ...rows.map(r=>`・${r.name}：${r.ok}／${r.total}問（${r.rate}%）`),'',
+      ...rows.filter(r=>r.rate!==null).map(r=>`・${r.name}：${r.ok}／${r.answered}問（${r.rate}%）`),'',
       '■ わかったこと',
       strong.length?`・全問正解できた単元：${strong.join('、')}`:'・全問正解できた単元：なし',
       weak.length?`・まちがいが多かった単元：${weak.join('、')}`:'・まちがいはなかった','',
