@@ -2005,7 +2005,7 @@ function themeSheetText(themeId,data){
       `正解：${correct}／25問（${Math.round(correct/25*100)}%）`,
       `かかった時間：${formatTime(finalTime)}`,'',
       '■ 単元べつの正解数',
-      ...rows.filter(r=>r.rate!==null).map(r=>`・${r.name}：${r.ok}／${r.answered}問（${r.rate}%）`),'',
+      ...rows.map(r=>r.rate===null?`・${r.name}：未着手`:`・${r.name}：${r.ok}／${r.answered}問（${r.rate}%）`),'',
       '■ わかったこと',
       strong.length?`・全問正解できた単元：${strong.join('、')}`:'・全問正解できた単元：なし',
       weak.length?`・まちがいが多かった単元：${weak.join('、')}`:'・まちがいはなかった','',
