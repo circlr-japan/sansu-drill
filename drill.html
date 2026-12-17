@@ -573,6 +573,12 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
   </div>
 
 
+  <div style="display:flex;gap:8px;padding:12px 16px 0;">
+    <a href="#grade-guides" style="flex:1;text-align:center;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:10px 6px;font-size:13px;font-weight:700;color:#1E40AF;text-decoration:none;">📚 学年別ガイド</a>
+    <a href="/voice.html" style="flex:1;text-align:center;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:10px 6px;font-size:13px;font-weight:700;color:#1E40AF;text-decoration:none;">🏠 わが家の使い方</a>
+    <a href="/tokei-yomikata.html" style="flex:1;text-align:center;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:10px 6px;font-size:13px;font-weight:700;color:#1E40AF;text-decoration:none;">🕰️ 時計の10問練習</a>
+  </div>
+
   <!-- ===== ドリル選択セクション ===== -->
   <div class="drill-select-section">
     <div class="drill-select-title">✏️ 算数ドリルをスタート</div>
@@ -692,7 +698,7 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
     <div class="pdf-row-label">③ 問題数</div>
     <div class="pdf-3col">
       <button class="pdf-opt-btn pdf-cnt-btn" id="pdfCnt20" onclick="selectPdfCount(20)">20問<span class="pdf-pts">5点×20</span></button>
-      <button class="pdf-opt-btn pdf-cnt-btn" id="pdfCnt30" onclick="selectPdfCount(30)">30問<span class="pdf-pts">3点×30</span></button>
+      <button class="pdf-opt-btn pdf-cnt-btn" id="pdfCnt30" onclick="selectPdfCount(30)">30問<span class="pdf-pts">30問中□問正解</span></button>
       <button class="pdf-opt-btn pdf-cnt-btn" id="pdfCnt40" onclick="selectPdfCount(40)">40問<span class="pdf-pts">2.5点×40</span></button>
     </div>
 
@@ -705,7 +711,7 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
   </div>
 
   <!-- 全国ランキング -->
-  <div class="ranking-section">
+  <div class="ranking-section" id="ranking">
     <div class="ranking-header">
       <h3>🏆 全国ランキング TOP10</h3>
     </div>
@@ -738,7 +744,7 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
 
   <!-- 学年別：出る問題・考え方・誤答例（初期HTMLに含める） -->
   <section id="grade-notes" style="padding:8px 16px 4px;">
-    <h2 style="font-size:17px;font-weight:700;color:#122A64;margin-bottom:8px;">学年別：出る問題と、まちがえたときの見方</h2>
+    <h2 id="grade-guides" style="font-size:17px;font-weight:700;color:#122A64;margin-bottom:8px;">学年別：出る問題と、まちがえたときの見方</h2>
     <p style="font-size:14px;color:#334155;line-height:1.9;margin-bottom:10px;">このドリルは問題をその場で作るため、同じ学年・同じ難易度でも毎回ちがう数が出ます。ここでは、学年ごとに「どんな形の問題が出るか」「考え方」「よくある誤答と、その原因」「家庭での確かめ方」をまとめました。まちがえた問題と同じ形の誤答があれば、原因の見当がつきます。誤答の例は、算数でよく知られているまちがい方をもとに運営者がまとめたもので、すべてのお子さんに当てはまるわけではありません。</p>
 
     <h3 id="grade1" style="font-size:15px;font-weight:700;color:#122A64;margin:22px 0 8px;padding-left:10px;border-left:4px solid #FFD873;">1年生：10のまとまりを作る</h3>
@@ -812,7 +818,7 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
 
   <footer>
   © 2025 にじゅうまる。算数ドリル. All rights reserved.<br>
-  <span style="display:block;margin-top:6px;">公開日: 2026年7月3日｜最終更新: 2026年11月27日</span>
+  <span style="display:block;margin-top:6px;">公開日: 2026年7月3日｜最終更新: 2026年12月17日</span>
   <nav aria-label="フッターメニュー" style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:8px;font-size:13px;line-height:1.6;">
     <a href="/" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">トップ</a>
     <a href="/about.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">サイトについて・運営者情報</a>
@@ -2516,7 +2522,7 @@ function _renderPage(qs, gradeLabel, diffLabel, diffColor, diffBg, pts, cnt, isA
     ctx.font=`700 ${s(7.5)}px ${F}`; ctx.textAlign='center'; ctx.fillStyle='#fff';
     ctx.fillText(`${gradeLabel}　にじゅうまる。算数ドリル${isAnswer?'【解答】':''}`, PW/2, s(13));
     ctx.font=`400 ${s(3.8)}px ${F}`; ctx.fillStyle='rgba(255,255,255,0.85)';
-    ctx.fillText(`学習指導要領に沿った学年別問題　｜　1問${pts}点 × ${cnt}問 ＝ 100点満点`, PW/2, s(22));
+    ctx.fillText(cnt===30?`学習指導要領に沿った学年別問題　｜　30問中 □ 問正解`:`学習指導要領に沿った学年別問題　｜　1問${pts}点 × ${cnt}問 ＝ 100点満点`, PW/2, s(22));
 
     // 記入欄
     let cy = s(37);
@@ -2902,6 +2908,7 @@ let taRankingPosted = false;
 let taCurrentRankTab= 'time';
 let taDan           = 0;    // 段別トレーニング中の段（1〜9）
 let taQueue         = [];   // 段別トレーニングの残り問題
+let taWrongList     = [];   // 間違えた式
 
 const DAN_TOTAL = 9;
 
@@ -2989,7 +2996,7 @@ function taGameStart() {
 
   // 段別は ×1〜×9 をシャッフルして各1回ずつ出題
   if (isDan) {
-    taQueue = [1,2,3,4,5,6,7,8,9];
+    taWrongList=[];taQueue = [1,2,3,4,5,6,7,8,9];
     for (let i = taQueue.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [taQueue[i], taQueue[j]] = [taQueue[j], taQueue[i]];
@@ -3087,7 +3094,7 @@ function taCheckInput() {
   } else {
     card.classList.remove('ta-correct');
     card.classList.add('ta-wrong', 'ta-shake');
-    document.getElementById('taHint').textContent = `✕ 正解は ${taCurrentAns}`;
+    taWrongList.push(`${taLastA}×${taLastB}＝${taCurrentAns}`);document.getElementById('taHint').textContent = `✕ 正解は ${taCurrentAns}`;
     taUpdateCounts();
     // 無制限モードは不正解でゲームオーバー
     if (currentTaMode === 'endless') {
@@ -3128,7 +3135,7 @@ function taFinish() {
   document.getElementById('taResultCount').textContent     = taCorrect;
   document.getElementById('taResultUnit').textContent      = isDan  ? `問 / ${DAN_TOTAL}問 正解！`
                                                            : isTime ? '問 正解！' : '問 連続正解！';
-  document.getElementById('taResultSub').textContent       = sub;
+  document.getElementById('taResultSub').textContent       = sub+(taWrongList.length?`　間違えた式：${taWrongList.join('、')}`:'');
   document.getElementById('taResTotal').textContent        = taTotal;
   document.getElementById('taResRate').textContent         = rate + '%';
 
