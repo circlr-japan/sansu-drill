@@ -938,6 +938,7 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
   </div>
 
   <div class="ta-result-actions">
+    <button class="btn-ta-retry" id="btnTaWrongRetry" onclick="taRetryWrong()" style="display:none;background:#DC2626;">✏️ 間違えた式だけ解き直す</button>
     <button class="btn-ta-retry" id="btnTaRetry" onclick="taRetry()">⚡ もう一度チャレンジ！</button>
     <!-- X投稿 -->
     <button class="btn-ta-x" onclick="taPostToX()">
@@ -2909,6 +2910,8 @@ let taCurrentRankTab= 'time';
 let taDan           = 0;    // 段別トレーニング中の段（1〜9）
 let taQueue         = [];   // 段別トレーニングの残り問題
 let taWrongList     = [];   // 間違えた式
+let taWrongBs       = [];   // 間違えた式の×の数
+let taRetryBs       = null; // 解き直し用の出題リスト
 
 const DAN_TOTAL = 9;
 
@@ -2996,7 +2999,7 @@ function taGameStart() {
 
   // 段別は ×1〜×9 をシャッフルして各1回ずつ出題
   if (isDan) {
-    taWrongList=[];taQueue = [1,2,3,4,5,6,7,8,9];
+    taWrongList=[];taWrongBs=[];taQueue = taRetryBs?[...taRetryBs]:[1,2,3,4,5,6,7,8,9];taRetryBs=null;
     for (let i = taQueue.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [taQueue[i], taQueue[j]] = [taQueue[j], taQueue[i]];
@@ -3094,7 +3097,7 @@ function taCheckInput() {
   } else {
     card.classList.remove('ta-correct');
     card.classList.add('ta-wrong', 'ta-shake');
-    taWrongList.push(`${taLastA}×${taLastB}＝${taCurrentAns}`);document.getElementById('taHint').textContent = `✕ 正解は ${taCurrentAns}`;
+    taWrongList.push(`${taLastA}×${taLastB}＝${taCurrentAns}`);if(currentTaMode==='dan')taWrongBs.push(taLastB);document.getElementById('taHint').textContent = `✕ 正解は ${taCurrentAns}`;
     taUpdateCounts();
     // 無制限モードは不正解でゲームオーバー
     if (currentTaMode === 'endless') {
@@ -3136,6 +3139,7 @@ function taFinish() {
   document.getElementById('taResultUnit').textContent      = isDan  ? `問 / ${DAN_TOTAL}問 正解！`
                                                            : isTime ? '問 正解！' : '問 連続正解！';
   document.getElementById('taResultSub').textContent       = sub+(taWrongList.length?`　間違えた式：${taWrongList.join('、')}`:'');
+  document.getElementById('btnTaWrongRetry').style.display=(isDan&&taWrongBs.length)?'':'none';
   document.getElementById('taResTotal').textContent        = taTotal;
   document.getElementById('taResRate').textContent         = rate + '%';
 
@@ -3178,6 +3182,7 @@ function taFinish() {
 
 // リトライ
 function taRetry() { selectTaMode(currentTaMode); }
+function taRetryWrong(){ if(!taWrongBs.length)return; taRetryBs=[...taWrongBs]; selectTaMode('dan'); }
 
 // 結果画面の「次へ」ボタン
 function taOtherMode() {
