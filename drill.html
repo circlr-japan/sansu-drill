@@ -720,6 +720,13 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
     <div id="pdfDoneMsg" style="display:none;margin-top:14px;background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:14px;padding:14px 16px;"></div>
   </div>
 
+  <div style="margin:16px;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:16px;">
+    <div style="font-size:15px;font-weight:700;color:#122A64;">🎯 苦手な単元だけ練習</div>
+    <p style="font-size:12px;color:#64748B;margin:6px 0 10px;">学年を選んで、単元を押すとその単元だけ25問出ます。</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;" id="unitGradeBtns"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;" id="unitBtns"></div>
+  </div>
+
   <!-- 全国ランキング -->
   <div class="ranking-section" id="ranking">
     <div class="ranking-header">
@@ -1072,7 +1079,7 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
   <!-- 夏休みの振り返り：単元別の内訳（振り返りモードのみ） -->
   <div class="rv-section" id="reviewBreakdown" style="display:none;">
     <div class="rv-title">📊 単元べつのできぐあい</div>
-    <div class="rv-sub">25問を単元ごとに集計しました。正答率の低い単元が、夏休みのうちに見直しておきたいところです。</div>
+    <div class="rv-sub">25問を単元ごとに集計しました。正答率の低い単元から復習しましょう。</div>
     <div id="reviewBars"></div>
   </div>
 
@@ -1562,6 +1569,18 @@ function startSummerReview(grade){
   startCountdown();
 }
 
+
+function unitTypes(grade){const s=new Set();const g=GRADES[grade].generators;[...g.easy,...g.normal,...g.hard].forEach(fn=>{for(let i=0;i<30;i++){try{s.add(fn().type)}catch(e){}}});return[...s].filter(Boolean);}
+let unitGrade=2;
+function renderUnitBtns(){const gb=document.getElementById('unitGradeBtns'),ub=document.getElementById('unitBtns');if(!gb)return;
+ gb.innerHTML=[1,2,3,4,5,6].map(g=>`<button onclick="unitGrade=${g};renderUnitBtns()" style="padding:8px 12px;border-radius:999px;border:1px solid #E2E8F0;background:${g===unitGrade?'#2563EB':'#fff'};color:${g===unitGrade?'#fff':'#1E40AF'};font-weight:700;">${g}年</button>`).join('');
+ ub.innerHTML=unitTypes(unitGrade).map(u=>`<button onclick="startUnitPractice(unitGrade,'${u}')" style="padding:8px 12px;border-radius:999px;border:1px solid #FDE68A;background:#FFFBEB;color:#92400E;font-weight:700;">${u}</button>`).join('');}
+function startUnitPractice(grade,type){reviewMode=false;currentGrade=grade;const g=GRADES[grade].generators;const gens=[...g.easy,...g.normal,...g.hard];const qs=[],seen=new Set();let retry=0;
+ while(qs.length<25&&retry<3000){const q=gens[Math.floor(Math.random()*gens.length)]();if(q.type===type&&!seen.has(q.q)){seen.add(q.q);qs.push(q);}retry++;}
+ while(qs.length<25){const q=gens[Math.floor(Math.random()*gens.length)]();if(q.type===type)qs.push(q);}
+ questions=qs;document.getElementById('countdownGrade').textContent=GRADES[grade].label+'・'+type;showPage('countdownPage');startCountdown();}
+document.addEventListener('DOMContentLoaded',renderUnitBtns);
+
 function selectGrade(grade){
   reviewMode=false;
   currentGrade=grade;
@@ -1888,7 +1907,7 @@ function renderReviewResult(correct,results,finalTime){
   const bd=document.getElementById('reviewBreakdown');
   const sh=document.getElementById('reviewSheet');
   if(!bd||!sh) return;
-  if(!reviewMode){ bd.style.display='none'; sh.style.display='none'; return; }
+  sh.style.display=reviewMode?'':'none';
 
   // 単元ごとに正解数を集計
   const map=new Map();
@@ -1903,7 +1922,7 @@ function renderReviewResult(correct,results,finalTime){
 
   document.getElementById('reviewBars').innerHTML=rows.map(r=>{
     const color=r.rate>=80?'#16A34A':r.rate>=50?'#0891B2':'#DC2626';
-    return `<div class="rv-row">
+    return `<div class="rv-row" style="cursor:pointer;" title="この単元だけ練習" onclick="startUnitPractice(currentGrade,'${r.name.replace(/'/g,'')}')">
       <span class="rv-name">${_escHtml(r.name)}</span>
       <span class="rv-bar"><span class="rv-fill" style="width:${r.rate}%;background:${color}"></span></span>
       <span class="rv-val">${r.ok}/${r.total}（${r.rate}%）</span>
