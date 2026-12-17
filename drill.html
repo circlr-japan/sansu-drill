@@ -3044,7 +3044,7 @@ function taGameStart() {
   document.getElementById('taStopBtn').textContent      = isDan ? '■ やめて結果を見る' : '■ STOP して結果を見る';
   document.getElementById('taCountLabel2').textContent  = isDan ? '進み' : '回答数';
   document.getElementById('taCorrectCount').textContent = '0';
-  document.getElementById('taTotalCount').textContent   = isDan ? `0/${DAN_TOTAL}` : '0';
+  document.getElementById('taTotalCount').textContent   = isDan ? `0/${taDanTotal}` : '0';
   document.getElementById('taHint').textContent         = isDan
     ? `${taDan}の段を9問！数字を入力すると自動で次へ進みます`
     : '数字を入力すると自動で次へ進みます';
@@ -3102,7 +3102,7 @@ function taUpdateArc(remaining) {
 function taUpdateCounts() {
   document.getElementById('taCorrectCount').textContent = taCorrect;
   document.getElementById('taTotalCount').textContent   =
-    currentTaMode === 'dan' ? `${taTotal}/${DAN_TOTAL}` : taTotal;
+    currentTaMode === 'dan' ? `${taTotal}/${taDanTotal}` : taTotal;
 }
 
 // 入力チェック（自動判定）
