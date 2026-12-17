@@ -526,6 +526,12 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
   .g-articles{grid-template-columns:1fr 1fr!important;}
   .g-units{grid-template-columns:repeat(3,1fr)!important;}
 }
+
+@media(min-width:1024px){
+  div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:repeat(4,1fr)!important;}
+  .q-set{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .q-set .q{margin-bottom:0;}
+}
 </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3034271297570921" crossorigin="anonymous"></script>
 </head>
