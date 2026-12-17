@@ -235,7 +235,7 @@ var ticks='';for(var d=0;d<=180;d+=10){var p1=pt(d,130),p2=pt(d,d%30===0?115:122
 if(d%30===0){var pl=pt(d,100);ticks+='<text x="'+pl[0]+'" y="'+(pl[1]+4)+'" font-size="12" text-anchor="middle" fill="#475569">'+d+'</text>';}}
 var rp=pt(a,145);
 document.getElementById('anglePlay').innerHTML='<svg viewBox="0 0 320 190" width="320" height="190" role="img" aria-label="動かせる分度器"><path d="M30 170 A130 130 0 0 1 290 170 Z" fill="#fff" stroke="#334155" stroke-width="2"/>'+ticks+'<line x1="160" y1="170" x2="305" y2="170" stroke="#334155" stroke-width="3"/><line x1="160" y1="170" x2="'+rp[0]+'" y2="'+rp[1]+'" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="170" r="5" fill="#334155"/></svg>';
-document.getElementById('angleLabel').textContent=a+'°'+(a===90?'（直角）':a<90?'（鋭角）':a===180?'（一直線）':'（鈍角）');}
+document.getElementById('angleLabel').textContent=a+'°'+(a===0?'':a===90?'（直角）':a<90?'（鋭角）':a===180?'（一直線）':'（鈍角）');}
 s.addEventListener('input',draw);draw();})();
 </script>
 <div class="try-box">

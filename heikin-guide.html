@@ -223,7 +223,7 @@ function draw(){var vals=[...sliders].map(s=>+s.value);var avg=vals.reduce((a,b)
 var shown=leveled?[avg,avg,avg]:vals;var cups='';
 shown.forEach(function(v,i){var x=40+i*90,h=v*12;cups+='<rect x="'+x+'" y="30" width="60" height="120" fill="none" stroke="#334155" stroke-width="2"/><rect x="'+(x+2)+'" y="'+(150-h)+'" width="56" height="'+h+'" fill="#38BDF8"/><text x="'+(x+30)+'" y="170" font-size="14" text-anchor="middle" fill="#334155">'+(Math.round(v*10)/10)+'</text>';});
 document.getElementById('avgPlay').innerHTML='<svg viewBox="0 0 320 185" width="320" height="185" role="img" aria-label="水をならす図">'+cups+'</svg>';
-document.getElementById('avgLabel').textContent=leveled?('平均は '+vals.join('＋')+'＝'+vals.reduce((a,b)=>a+b,0)+'、'+vals.reduce((a,b)=>a+b,0)+'÷3＝'+(Math.round(avg*10)/10)):'';}
+document.getElementById('avgLabel').textContent=leveled?('平均は '+vals.join('＋')+'＝'+vals.reduce((a,b)=>a+b,0)+'、'+vals.reduce((a,b)=>a+b,0)+'÷3＝'+(Number.isInteger(avg)?avg:'約'+(Math.round(avg*10)/10)+'（小数第2位を四捨五入）')):'';}
 sliders.forEach(s=>s.addEventListener('input',function(){leveled=false;draw();}));
 document.getElementById('avgBtn').addEventListener('click',function(){leveled=true;draw();});draw();})();
 </script>
