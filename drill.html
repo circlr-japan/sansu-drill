@@ -1083,7 +1083,7 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
     <div class="ranking-entry-card">
       <h3>🎉 全問正解！ランキング登録</h3>
       <p>お名前を入力してランキングに登録しましょう（匿名OK）</p>
-      <input class="name-input" type="text" id="rankingNameInput" placeholder="名前（例：さくら、匿名可）" maxlength="10">
+      <input class="name-input" type="text" id="rankingNameInput" placeholder="ニックネーム（本名・学校名は入力しない）" maxlength="10">
       <button class="btn-register" onclick="registerRanking()">ランキングに登録する 🏆</button>
       <button class="btn-skip" onclick="skipRanking()">登録しない</button>
     </div>
@@ -1290,21 +1290,21 @@ const GRADES={
   6:{label:'小学6年生',generators:{
     easy:[
       ()=>{const n1=rnd(1,3),d1=rnd(2,4),n2=rnd(1,3),d2=rnd(2,4);return{q:`${n1}/${d1} ÷ ${n2}/${d2} ＝`,a:fracStr(n1*d2,d1*n2),type:'分数の除法'};},
-      ()=>{const a=rnd(1,4),b=rnd(1,4),t=rnd(2,3);return{q:`${a*t}：${b*t} を簡単な比にすると？`,a:`${a}：${b}`,type:'比'};},
+      ()=>{const a=rnd(1,4),b=rnd(1,4),t=rnd(2,3);const g=gcd(a,b);return{q:`${a*t}：${b*t} を簡単な比にすると？`,a:`${a/g}：${b/g}`,type:'比'};},
       ()=>{const a=rnd(2,9),x=rnd(2,9);return{q:`x × ${a} ＝ ${a*x} のとき、x はいくつですか？`,a:x,type:'文字と式'};},
       ()=>{const r=rnd(2,5);return{q:`半径${r}cm の円の面積は何cm²ですか？（π＝3.14）`,a:+(r*r*3.14).toFixed(2),type:'円の面積'};},
       ()=>{const n=rnd(1,3),d=rnd(2,5),m=rnd(2,4);return{q:`${n}/${d} × ${m} ＝`,a:fracStr(n*m,d),type:'分数の乗法'};}
     ],
     normal:[
       ()=>{const n1=rnd(1,4),d1=rnd(2,6),n2=rnd(1,4),d2=rnd(2,6);return{q:`${n1}/${d1} ÷ ${n2}/${d2} ＝`,a:fracStr(n1*d2,d1*n2),type:'分数の除法'};},
-      ()=>{const a=rnd(1,6),b=rnd(1,6),t=rnd(2,5);return{q:`${a*t}：${b*t} を最も簡単な整数の比にすると？`,a:`${a}：${b}`,type:'比'};},
+      ()=>{const a=rnd(1,6),b=rnd(1,6),t=rnd(2,5);const g=gcd(a,b);return{q:`${a*t}：${b*t} を最も簡単な整数の比にすると？`,a:`${a/g}：${b/g}`,type:'比'};},
       ()=>{const k=rnd(2,9),x1=rnd(2,5),x2=rnd(6,10);return{q:`y は x に比例し、x＝${x1} のとき y＝${k*x1} です。x＝${x2} のとき、y はいくつですか？`,a:k*x2,type:'比例'};},
       ()=>{const r=rnd(2,8);return{q:`半径${r}cm の円の面積は何cm²ですか？（π＝3.14）`,a:+(r*r*3.14).toFixed(2),type:'円の面積'};},
       ()=>{const n=rnd(1,4),d=rnd(2,8),m=rnd(2,5);return{q:`${n}/${d} × ${m} ＝`,a:fracStr(n*m,d),type:'分数の乗法'};}
     ],
     hard:[
       ()=>{const n1=rnd(2,6),d1=rnd(3,8),n2=rnd(2,6),d2=rnd(3,8);return{q:`${n1}/${d1} ÷ ${n2}/${d2} ＝`,a:fracStr(n1*d2,d1*n2),type:'分数の除法'};},
-      ()=>{const a=rnd(3,9),b=rnd(3,9),t=rnd(4,8);return{q:`${a*t}：${b*t} を最も簡単な整数の比にすると？`,a:`${a}：${b}`,type:'比'};},
+      ()=>{const a=rnd(3,9),b=rnd(3,9),t=rnd(4,8);const g=gcd(a,b);return{q:`${a*t}：${b*t} を最も簡単な整数の比にすると？`,a:`${a/g}：${b/g}`,type:'比'};},
       ()=>{const ds=[2,3,4,6],i=rnd(0,3);let j=rnd(0,2);if(j>=i)j++;const c=rnd(2,6)*12,x1=ds[i],x2=ds[j];return{q:`y は x に反比例し、x＝${x1} のとき y＝${c/x1} です。x＝${x2} のとき、y はいくつですか？`,a:c/x2,type:'反比例'};},
       ()=>{const r=rnd(6,12);return{q:`半径${r}cm の円の面積は何cm²ですか？（π＝3.14）`,a:+(r*r*3.14).toFixed(2),type:'円の面積'};},
       ()=>{const n1=rnd(2,5),d1=rnd(3,8),n2=rnd(2,5),d2=rnd(3,8);return{q:`${n1}/${d1} × ${n2}/${d2} ＝`,a:fracStr(n1*n2,d1*d2),type:'分数の乗法'};}
@@ -2042,7 +2042,7 @@ function showResult(score,correct,wrong,results,finalTime){
   renderReviewResult(correct,results,finalTime);
   document.getElementById('scoreNum').textContent=score;
   document.getElementById('statCorrect').textContent=correct;
-  document.getElementById('statWrong').textContent=wrong;
+  const _un=results.filter(r=>r.user==='').length;document.getElementById('statWrong').textContent=(wrong-_un)+(_un?`（未回答${_un}）`:'');
   document.getElementById('statScore').textContent=score+'点';
   document.getElementById('resultTime').textContent=formatTime(finalTime);
 
@@ -2101,10 +2101,10 @@ function showResult(score,correct,wrong,results,finalTime){
   document.getElementById('scoreRing').querySelector('.snum').style.color=ringColor;
 
   // 個人記録
-  const oldRec=savePersonalRecord(currentGrade,finalTime);
+  const oldRec=unanswered>0?{last:null,best:null}:savePersonalRecord(currentGrade,finalTime);
   document.getElementById('prThisTime').textContent=formatTime(finalTime);
   document.getElementById('prLastTime').textContent=oldRec.last!==null?formatTime(oldRec.last):'-';
-  document.getElementById('prBestTime').textContent=oldRec.best!==null?formatTime(Math.min(oldRec.best,finalTime)):formatTime(finalTime);
+  document.getElementById('prBestTime').textContent=unanswered>0?'未完了のため記録なし':(oldRec.best!==null?formatTime(Math.min(oldRec.best,finalTime)):formatTime(finalTime));
 
   // ランキング登録欄（100点のみ）
   const entrySection=document.getElementById('rankingEntrySection');
