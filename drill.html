@@ -2047,24 +2047,32 @@ function showResult(score,correct,wrong,results,finalTime){
   document.getElementById('resultTime').textContent=formatTime(finalTime);
 
   // 評価（暫定：スコア＋固定閾値タイムで即時表示）
+  // 未回答があるときはタイム評価を外し、正答率と未回答数で伝える
+  const unanswered=results.filter(r=>r.user==='').length;
   const tRank=getTimeRank(finalTime);
   const sRank=getScoreRank(correct);
-  const oRank=getOverallRank(sRank.rank,tRank.rank);
+  const oRank=unanswered>0?{rank:sRank.rank,cls:sRank.cls,msg:`正答率${Math.round(correct/25*100)}%・未回答${unanswered}問`}:getOverallRank(sRank.rank,tRank.rank);
   const eScore=document.getElementById('evalScore');
   eScore.className='eval-card '+sRank.cls;
   document.getElementById('evalScoreRank').textContent=sRank.rank;
   document.getElementById('evalScoreDesc').textContent=sRank.msg;
   const eTime=document.getElementById('evalTime');
-  eTime.className='eval-card '+tRank.cls;
-  document.getElementById('evalTimeRank').textContent=tRank.rank;
-  document.getElementById('evalTimeDesc').textContent=formatTime(finalTime);
+  if(unanswered>0){
+    eTime.className='eval-card';
+    document.getElementById('evalTimeRank').textContent='—';
+    document.getElementById('evalTimeDesc').textContent=`未回答${unanswered}問のため評価なし`;
+  }else{
+    eTime.className='eval-card '+tRank.cls;
+    document.getElementById('evalTimeRank').textContent=tRank.rank;
+    document.getElementById('evalTimeDesc').textContent=formatTime(finalTime);
+  }
   const eOver=document.getElementById('evalOverallCard');
   eOver.className='eval-card '+oRank.cls;
   document.getElementById('evalOverallRank').textContent=oRank.rank;
   document.getElementById('evalOverallDesc').textContent=oRank.msg;
 
   // 評価の非同期上書き：ランキング分布（1位からの相対位置）で再計算
-  _fetchRankTimes(currentGrade).then(times => {
+  if(unanswered===0) _fetchRankTimes(currentGrade).then(times => {
     if(!times || times.length < 4) return;
     const distT = _distRank(times, finalTime);
     if(!distT) return;
