@@ -126,6 +126,7 @@ footer a{color:#94A3B8;text-decoration:underline;}
 <div id="play" style="border:2px solid #BFDBFE;border-radius:14px;padding:16px;margin:20px 0;background:#EFF6FF;"><h3 style="margin:0 0 8px;">⬛ 図形を変えて面積を計算する</h3><p style="font-size:13px;margin:0 0 10px;">たてと横の長さを自由に選ぶと、1cm²のマスと面積が連動します。</p>
 <label style="font-size:13px;">たて <input type="number" id="arH" value="3" min="1" max="10" style="width:56px;">cm</label>
 <label style="font-size:13px;"> 横 <input type="number" id="arW" value="5" min="1" max="12" style="width:56px;">cm</label>
+<div style="margin:8px 0;"><input type="range" id="arHs" min="1" max="10" value="3" style="width:45%;"> <input type="range" id="arWs" min="1" max="12" value="5" style="width:45%;"></div>
 <div id="arGrid" style="display:grid;gap:2px;max-width:360px;margin:12px 0;"></div>
 <div id="arLabel" style="font-size:16px;font-weight:700;"></div>
 <details style="margin-top:10px;font-size:13px;"><summary style="font-weight:700;cursor:pointer;">❓ 考えてみよう：たて3cm・横5cmと、たて5cm・横3cm、面積は同じ？</summary><p style="margin:8px 0 0;">どちらも15cm²で同じです。向きを変えても、1cm²のマスの数は変わりません。</p></details>
@@ -133,7 +134,7 @@ footer a{color:#94A3B8;text-decoration:underline;}
 var g=document.getElementById('arGrid');g.style.gridTemplateColumns='repeat('+w+',1fr)';g.innerHTML='';
 for(var i=0;i<h*w;i++){var c=document.createElement('div');c.style.cssText='aspect-ratio:1;border:1px solid #93C5FD;border-radius:2px;background:#DBEAFE;';g.appendChild(c);}
 document.getElementById('arLabel').textContent='面積＝'+h+'×'+w+'＝'+(h*w)+'cm²（1cm²のマスが'+(h*w)+'個）';}
-['arH','arW'].forEach(function(id){document.getElementById(id).addEventListener('input',d);});d();})();</script></div>
+['arH','arW','arHs','arWs'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){if(id==='arHs')document.getElementById('arH').value=this.value;if(id==='arWs')document.getElementById('arW').value=this.value;document.getElementById('arHs').value=document.getElementById('arH').value;document.getElementById('arWs').value=document.getElementById('arW').value;d();});});d();})();</script></div>
 <h2>公式表の使い方</h2>
 <p>面積の公式は、すべて「長方形の面積（たて×横）」から作られています。三角形は平行四辺形の半分だから÷2、台形は同じものを2つ合わせると平行四辺形になるから（上底＋下底）×高さ÷2、という具合です。公式を丸暗記するより、「なぜ÷2が付くのか」を図で一度確かめておくと、忘れても作り直せます。</p>
 <p>よくある間違いは、高さの取り違えです。三角形や平行四辺形の高さは「底辺に対して垂直な長さ」で、斜めの辺の長さではありません。表の図で点線になっている部分が高さです。図形の考え方を復習したい場合は、<a href="/geometry-guide.html">図形の教え方ガイド</a>や<a href="/menseki-enza.html">円の面積のガイド</a>もご覧ください。</p>
