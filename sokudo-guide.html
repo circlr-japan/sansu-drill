@@ -170,6 +170,7 @@ footer a{color:#94A3B8;text-decoration:underline;}
 <label style="font-size:13px;">進んだ時間 <input type="range" id="spNow" min="0" max="100" value="0" style="width:55%;vertical-align:middle;"></label>
 <div id="spLabel" style="font-size:16px;font-weight:700;margin-top:8px;"></div>
 <details style="margin-top:10px;font-size:13px;"><summary style="font-weight:700;cursor:pointer;">❓ 考えてみよう：60kmを2時間と、90kmを3時間、速いのはどっち？</summary><p style="margin:8px 0 0;">どちらも時速30kmで同じ速さです。速さは「1時間あたりの道のり」で比べます。</p></details>
+<details style="margin-top:12px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:10px 12px;"><summary style="font-weight:700;cursor:pointer;color:#92400E;">👨‍👩‍👧 保護者の方へ：つまずきと声かけ</summary><ul style="font-size:13px;line-height:1.8;margin:8px 0 0;padding-left:18px;"><li><strong>つまずき：</strong>道のりが長い方・時間が短い方だけ見て速さを決める</li><li><strong>声かけ：</strong>「1時間では何km進む？」と聞き、比べる時間をそろえさせる</li><li><strong>確かめ方：</strong>60kmを2時間と90kmを3時間で、どちらも時速30kmと言えるか見る</li></ul></details>
 <script>(function(){function d(){var dist=Math.max(1,+document.getElementById('spD').value||1),time=Math.max(0.5,+document.getElementById('spT').value||1),now=+document.getElementById('spNow').value/100;
 document.getElementById('spCar').style.left='calc('+(now*100)+'% - '+(now*36)+'px)';
 document.getElementById('spLabel').textContent='速さ＝'+dist+'÷'+time+'＝時速'+(Math.round(dist/time*10)/10)+'km　／　'+(Math.round(time*now*10)/10)+'時間で'+(Math.round(dist*now*10)/10)+'km進んだ';}
