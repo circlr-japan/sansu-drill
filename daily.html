@@ -1200,7 +1200,18 @@ async function loadHistory(containerId){
       return `<div class="history-item">
         <div class="history-date">${(r.date||'').slice(5).replace('-','/')}</div>
         <div class="history-score" style="color:${r.score>=80?'#16A34A':r.score>=60?'#2563EB':'#DC2626'}">${r.score}点</div>
-        <div class="history-bar"><div class="history-bar-fill" style="width:${r.score}%"></div></div>
+        <div class="history-bar"><section style="max-width:760px;margin:24px auto;padding:0 16px;">
+<h2 style="font-size:18px;color:#122A64;">画面の流れと、わが家での使い方</h2>
+<p style="font-size:14px;color:#334155;line-height:1.9;">今日のドリルは、学年を選ぶとその日の問題が出て、答えを入れて採点すると、その場で正解・不正解と間違えた問題が分かります。取り組んだ日はカレンダーにスタンプが残るので、「昨日もやった」「3日続いた」が目で見えます。記録はこの端末のブラウザに保存されるため、同じ端末で開くのがおすすめです。</p>
+<p style="font-size:14px;color:#334155;line-height:1.9;">運営者の家庭では、算数は机に向かう時間だけのものではありません。日常の中で親が数字を出して、色々な計算を遊びながらやっています。今日のドリルは、その「数字で遊ぶ」習慣を毎日5〜10分の形にしたものです。全部解けなくても、途中で止まっても構いません。大切なのは、間違えた問題を1問だけ一緒に見直すことです。「どこで止まった？」と聞いて、前の学年・前の単元に戻る場所が分かれば、それが次の練習になります。</p>
+<ul style="font-size:14px;color:#334155;line-height:2;">
+<li>朝学習や夕食前など、毎日同じタイミングに固定すると続きやすくなります</li>
+<li>全問正解の日は、速さより「昨日より迷わなかったね」と過程をほめます</li>
+<li>間違いが多い日は学年を1つ下げて、スラスラ解ける成功体験に戻ります</li>
+<li>スタンプが途切れた日があっても、責めずに「今日からまた」で再開します</li>
+</ul>
+</section>
+<div class="history-bar-fill" style="width:${r.score}%"></div></div>
         <span class="rank-badge ${g.cls}">${g.rank}</span>
       </div>`;
     }).join('');
@@ -1229,7 +1240,7 @@ async function loadHistory(containerId){
 
 <footer style="text-align:center;padding:18px 16px 80px;font-size:11px;color:#94A3B8;border-top:1px solid #E2E8F0;">
   © 2025 にじゅうまる。算数ドリル. All rights reserved.<br>
-  <span style="display:block;margin-top:6px;">公開日: 2026年4月19日｜最終更新: 2026年12月17日</span>
+  <span style="display:block;margin-top:6px;">公開日: 2026年4月19日｜最終更新: 2026年12月20日</span>
   <nav aria-label="フッターメニュー" style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:8px;font-size:13px;line-height:1.6;">
     <a href="/" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">トップ</a>
     <a href="/about.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">サイトについて・運営者情報</a>
