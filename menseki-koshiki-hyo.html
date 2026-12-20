@@ -108,7 +108,38 @@ footer a{color:#94A3B8;text-decoration:underline;}
 <meta name="twitter:title" content="面積・体積 公式表図形の公式一覧">
 <meta name="twitter:description" content="小学生の面積・体積の公式表。正方形・長方形・三角形・平行四辺形・台形・円の面積と、直方体・立方体・円柱の体積を図と学年表示付きで掲載。A4印刷対応。">
 <meta name="twitter:image" content="https://www.nijumaru-drill.com/ogp-default.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "三角形の面積の公式は？", "acceptedAnswer": {"@type": "Answer", "text": "底辺×高さ÷2です。高さは底辺に対して垂直な長さです。"}}, {"@type": "Question", "name": "円の面積の公式は？", "acceptedAnswer": {"@type": "Answer", "text": "半径×半径×3.14です。小学校では円周率を3.14として計算します。"}}, {"@type": "Question", "name": "台形の面積で÷2が付くのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "同じ台形を2つ合わせると平行四辺形になるからです。（上底＋下底）×高さ÷2で求めます。"}}]}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "台形の面積で÷2が付くのはなぜですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "同じ台形を2つ合わせると平行四辺形になるからです。（上底＋下底）×高さ÷2で求めます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "三角形の高さが図形の外に出るときは、どの長さを使いますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "底辺をのばした直線に対して垂直な長さを使います。斜めの辺の長さではありません。底辺と高さが直角に交わるかどうかを、図で確かめてから公式に入れましょう。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "円周と円の面積の公式を取り違えます。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "円周は直径×3.14で、答えはcmなどの長さです。円の面積は半径×半径×3.14で、答えはcm²です。直径を使うか半径を使うかと、答えの単位の両方で確かめると取り違えに気づけます。"
+      }
+    }
+  ]
+}
+</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "面積・体積 公式表図形の公式一覧", "datePublished": "2026-12-12", "dateModified": "2026-12-20", "author": {"@type": "Person", "name": "丹羽拓馬", "url": "https://www.nijumaru-drill.com/about.html"}, "publisher": {"@type": "Organization", "name": "にじゅうまる。算数ドリル", "url": "https://www.nijumaru-drill.com/"}, "mainEntityOfPage": "https://www.nijumaru-drill.com/menseki-koshiki-hyo.html"}</script>
 </head>
 <body>
@@ -137,12 +168,17 @@ for(var i=0;i<h*w;i++){var c=document.createElement('div');c.style.cssText='aspe
 document.getElementById('arLabel').textContent='面積＝'+h+'×'+w+'＝'+(h*w)+'cm²（1cm²のマスが'+(h*w)+'個）';}
 ['arH','arW','arHs','arWs'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){if(id==='arHs')document.getElementById('arH').value=this.value;if(id==='arWs')document.getElementById('arW').value=this.value;document.getElementById('arHs').value=document.getElementById('arH').value;document.getElementById('arWs').value=document.getElementById('arW').value;d();});});d();})();</script></div>
 <h2>公式表の使い方</h2>
-<p>面積の公式は、すべて「長方形の面積（たて×横）」から作られています。三角形は平行四辺形の半分だから÷2、台形は同じものを2つ合わせると平行四辺形になるから（上底＋下底）×高さ÷2、という具合です。公式を丸暗記するより、「なぜ÷2が付くのか」を図で一度確かめておくと、忘れても作り直せます。</p>
+<p>面積の公式は、すべて「長方形の面積（たて×横）」から作られています。三角形は平行四辺形の半分だから÷2、台形は同じものを2つ合わせると平行四辺形になるから（上底＋下底）×高さ÷2、という具合です。公式を丸暗記するより、「なぜ÷2が付くのか」を図で一度確かめておくと、忘れても作り直せます。面積とまわりの長さの取り違えについては<a href="/grade-4-tips.html">小学4年生の算数 家庭ガイド</a>でも扱っています。</p>
 <p>よくある間違いは、高さの取り違えです。三角形や平行四辺形の高さは「底辺に対して垂直な長さ」で、斜めの辺の長さではありません。表の図で点線になっている部分が高さです。図形の考え方を復習したい場合は、<a href="/geometry-guide.html">図形の教え方ガイド</a>や<a href="/menseki-enza.html">円の面積のガイド</a>もご覧ください。</p>
 <div class="memo-box"><div class="memo-title">🏠 家庭実践メモ</div><p>部屋の床や机の天板の面積を一緒に測って計算すると、公式が「使うもの」になります。メジャーでたてと横を測り、m²で表す練習は単位換算の復習にもなります。</p></div>
 
 <h2>よくある質問</h2>
-<h3>Q1. 三角形の面積の公式は？</h3><p>底辺×高さ÷2です。高さは底辺に対して垂直な長さです。</p><h3>Q2. 円の面積の公式は？</h3><p>半径×半径×3.14です。小学校では円周率を3.14として計算します。</p><h3>Q3. 台形の面積で÷2が付くのはなぜですか？</h3><p>同じ台形を2つ合わせると平行四辺形になるからです。（上底＋下底）×高さ÷2で求めます。</p>
+<h3>Q1. 台形の面積で÷2が付くのはなぜですか？</h3>
+<p>同じ台形を2つ合わせると平行四辺形になるからです。（上底＋下底）×高さ÷2で求めます。</p>
+<h3>Q2. 三角形の高さが図形の外に出るときは、どの長さを使いますか？</h3>
+<p>底辺をのばした直線に対して垂直な長さを使います。斜めの辺の長さではありません。底辺と高さが直角に交わるかどうかを、図で確かめてから公式に入れましょう。</p>
+<h3>Q3. 円周と円の面積の公式を取り違えます。</h3>
+<p>円周は直径×3.14で、答えはcmなどの長さです。円の面積は半径×半径×3.14で、答えはcm²です。直径を使うか半径を使うかと、答えの単位の両方で確かめると取り違えに気づけます。</p>
 <div style="margin:32px 0;padding:20px 16px;background:#FFFFFF;border-radius:14px;border:1px solid #E2E8F0;">
 <div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:14px;">📖 関連記事</div>
 <div style="display:grid;gap:8px;"><a href="/geometry-guide.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;"><span style="font-size:18px;margin-right:8px;">📐</span><span style="font-size:13px;font-weight:600;color:#1E40AF;">図形の教え方ガイド</span></a><a href="/menseki-enza.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;"><span style="font-size:18px;margin-right:8px;">⭕</span><span style="font-size:13px;font-weight:600;color:#1E40AF;">円の面積のガイド</span></a><a href="/grade-5.html" style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;text-decoration:none;"><span style="font-size:18px;margin-right:8px;">5️⃣</span><span style="font-size:13px;font-weight:600;color:#1E40AF;">小学5年生の算数ドリル</span></a></div>

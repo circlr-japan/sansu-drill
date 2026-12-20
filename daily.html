@@ -333,7 +333,7 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text
 
   <div class="setup-content">
     <!-- プランチップ -->
-    <span id="planChip" class="plan-chip chip-free">無料版</span>
+    <span id="planChip" class="plan-chip chip-free">すべて無料</span>
 
     <!-- 今日の完了バナー -->
     <div id="doneBanner" class="done-today" style="display:none;">
@@ -575,7 +575,7 @@ let questions=[], startTime=0, timerInt=null;
 let calYear = new Date().getFullYear();
 let calMonth = new Date().getMonth();
 
-// プラン判定（全機能無料のため常に無料版）
+// 全機能無料（有料プランはありません）
 function getPlan(){ return 'free'; }
 function getLimit(){ return getPlan()==='sub'?freq:1; }
 function getDone(d){ return parseInt(localStorage.getItem(KEY_DONE(d))||'0',10); }

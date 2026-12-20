@@ -72,7 +72,7 @@ if('serviceWorker' in navigator){
   "offers": [
     {
       "@type": "Offer",
-      "name": "無料版",
+      "name": "すべて無料",
       "price": "0",
       "priceCurrency": "JPY"
     }
@@ -703,7 +703,7 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
   <div class="pdf-section" id="pdf">
     <div class="pdf-section-title">📄 にじゅうまる。算数ドリル PDF ダウンロード</div>
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-      <div class="pdf-section-sub" style="margin-bottom:0;">学年・難易度・問題数を選んで「PDF保存」を押すと、<strong>問題ページのみ</strong>がダウンロードされます。<br><span style="color:#64748B;font-size:11px;">無料・1日3回まで保存できます。</span></div>
+      <div class="pdf-section-sub" style="margin-bottom:0;">学年・難易度・問題数を選んで「PDF保存」を押すと、<strong>問題ページのみ</strong>がダウンロードされます。<br><span style="color:#64748B;font-size:11px;">無料で1日3回まで保存できます。有料プランはありません。</span></div>
       <div id="pdfCountBadge" style="font-size:11px;font-weight:700;color:#64748B;background:#FBF3E4;border-radius:99px;padding:3px 10px;white-space:nowrap;flex-shrink:0;">本日 残り 3/3 回</div>
     </div>
     <!-- PDF回数制限バナー：中身はJS側で生成する（初期HTMLに状態表示を出さないため） -->
@@ -835,7 +835,7 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
     <p style="font-size:14px;color:#334155;line-height:1.9;margin-bottom:10px;"><strong>3年生以上にも。</strong>わり算で手が止まるときは、九九に時間がかかっていることがあります。無制限モードで、どの段で止まるかを見てください。止まった段は<a href="/kuku-tips.html" style="color:#2563EB;">九九の覚え方</a>で、覚え直す順番を確認できます。</p>
 
     <h3 style="font-size:15px;font-weight:700;color:#122A64;margin:22px 0 8px;padding-left:10px;border-left:4px solid #FFD873;">PDFダウンロード（全学年）</h3>
-    <p style="font-size:14px;color:#334155;line-height:1.9;margin-bottom:10px;">学年・難易度・問題数（20問・30問・40問）を選ぶと、問題ページだけのPDFを保存できます。無料で、1日3回までです。A4・縦で印刷する想定で作っています。画面より紙のほうが集中できるお子さんや、筆算を書いて解かせたいときに向いています。</p>
+    <p style="font-size:14px;color:#334155;line-height:1.9;margin-bottom:10px;">学年・難易度・問題数（20問・30問・40問）を選ぶと、問題ページだけのPDFを保存できます。無料で、1日3回までです。有料プランはありません。A4・縦で印刷する想定で作っています。画面より紙のほうが集中できるお子さんや、筆算を書いて解かせたいときに向いています。</p>
     <p style="font-size:14px;color:#334155;line-height:1.9;margin-bottom:10px;"><strong>注意点。</strong>無料のPDFには解答ページがつきません。丸つけは保護者の方が計算するか、同じ学年・難易度のWebドリルで形の近い問題を解いて確かめてください。問題は保存するたびに変わるので、同じプリントをもう一度作ることはできません。くり返し使う分は、先に必要な枚数を印刷しておいてください。印刷して配るときの条件は<a href="/terms.html" style="color:#2563EB;">利用規約</a>に書いています。</p>
 
     <h3 style="font-size:15px;font-weight:700;color:#122A64;margin:22px 0 8px;padding-left:10px;border-left:4px solid #FFD873;">全国ランキング（全学年・登録は任意）</h3>
@@ -2431,7 +2431,7 @@ function selectPdfCount(cnt) {
   document.getElementById('pdfCnt' + cnt).classList.add('selected');
   _updatePdfBtn();
 }
-// ── 無料PDF 1日3回制限 ──
+// ── 無料PDF 1日3回まで（有料プランはありません）──
 const PDF_LIMIT_KEY  = 'nijumaru_pdf_date';
 const PDF_COUNT_KEY  = 'nijumaru_pdf_count';
 const PDF_DAILY_LIMIT = 3;
@@ -2469,7 +2469,7 @@ function _updatePdfBtn() {
     if (limitEl) {
       limitEl.innerHTML =
         `<div style="font-size:13px;font-weight:700;color:#92400E;margin-bottom:4px;">⚠️ 本日の無料PDF生成（${PDF_DAILY_LIMIT}回）を使い切りました</div>`
-        + `<div style="font-size:12px;color:#A16207;line-height:1.7;">明日0時にリセットされます。PDFは無料で、1日3回まで保存できます。</div>`;
+        + `<div style="font-size:12px;color:#A16207;line-height:1.7;">明日0時にリセットされます。PDFは無料で1日3回まで保存できます（有料プランはありません）。</div>`;
       limitEl.style.display = 'block';
     }
     return;
@@ -2658,7 +2658,7 @@ function _showPdfDoneMessage() {
   if (!el) return;
   // PDF生成の完了メッセージは、初期HTMLに置かず操作後にここで組み立てる
   el.innerHTML = `<div style="font-size:13px;font-weight:700;color:#122A64;margin-bottom:6px;">📄 ダウンロードできました！</div>
-      <div style="font-size:12px;color:#475569;line-height:1.7;">PDFは無料で、1日3回まで保存できます。印刷はA4・縦がおすすめです。</div>`;
+      <div style="font-size:12px;color:#475569;line-height:1.7;">PDFは無料で1日3回まで保存できます（有料プランはありません）。印刷はA4・縦がおすすめです。</div>`;
   el.style.display = 'block';
   el.scrollIntoView({behavior:'smooth', block:'nearest'});
 }
