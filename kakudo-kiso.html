@@ -240,9 +240,45 @@ play.addEventListener('pointermove',function(e){if(dragging)setFromEvent(e);});
 play.addEventListener('pointerup',function(){dragging=false;});
 draw();})();
 </script>
+<div id="practice" class="practice-box" data-practice="angle" style="border:2px solid #15803D;border-radius:14px;padding:18px;margin:24px 0;background:#F0FDF4">
+<h3 style="margin-top:0">角度の問題を10問解く</h3>
+<p style="font-size:13px;color:#475569;">分度器の図を見て、赤い辺の角度を答えましょう。まず「どちらの辺が0°か」を確かめるのがコツです。</p>
+<div class="p-area"><button type="button" class="p-start" style="background:#15803D;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer">練習をはじめる（10問）</button></div>
+</div>
+<script>
+(function(){
+ const box=document.currentScript.previousElementSibling, area=box.querySelector('.p-area');
+ let qs=[],i=0,ok=0,sent=false;
+ const sh=a=>a.sort(()=>Math.random()-.5);
+ function make(){return sh([30,60,120,45,75,135,20,160,105,55]).map(a=>({a}));}
+ function angleSvg(q){
+  function pt(deg,r){const rad=deg*Math.PI/180;return[160+r*Math.cos(rad),170-r*Math.sin(rad)];}
+  let ticks='';
+  for(let d=0;d<=180;d+=10){const p1=pt(d,130),p2=pt(d,d%30===0?115:122);
+   ticks+='<line x1="'+p1[0]+'" y1="'+p1[1]+'" x2="'+p2[0]+'" y2="'+p2[1]+'" stroke="#94A3B8" stroke-width="1"/>';
+   if(d%30===0){const pl=pt(d,100);ticks+='<text x="'+pl[0]+'" y="'+(pl[1]+4)+'" font-size="12" text-anchor="middle" fill="#475569">'+d+'</text>';}}
+  const rp=pt(q.a,145);
+  return '<svg viewBox="0 0 320 190" style="width:320px;max-width:100%;display:block;margin:auto" role="img" aria-label="角度の問題"><path d="M30 170 A130 130 0 0 1 290 170 Z" fill="#fff" stroke="#334155" stroke-width="2"/>'+ticks+'<line x1="160" y1="170" x2="305" y2="170" stroke="#334155" stroke-width="3"/><line x1="160" y1="170" x2="'+rp[0]+'" y2="'+rp[1]+'" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="170" r="5" fill="#334155"/></svg>';
+ }
+ function show(){
+  if(i>=qs.length){area.innerHTML='<p style="font-size:20px;font-weight:700">10問中 '+ok+'問正解！</p><button type="button" class="p-start" style="background:#15803D;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:700;cursor:pointer">もう一度</button>';bind();return;}
+  if(i===0&&!sent){sent=true;if(typeof gtag==='function')gtag('event','article_practice_start',{practice_unit:'angle'});}
+  const q=qs[i];
+  area.innerHTML='<p style="font-weight:700">'+(i+1)+' / 10問</p>'+angleSvg(q)+'<p><input class="p-a" type="number" inputmode="numeric" style="width:110px;font-size:20px;padding:8px"> °</p><button type="button" class="p-check" style="background:#122A64;color:#fff;border:0;border-radius:10px;padding:11px 20px;font-weight:700;cursor:pointer">答え合わせ</button> <span class="p-msg" style="font-weight:700"></span>';
+  area.querySelector('.p-check').onclick=()=>{
+   const v=area.querySelector('.p-a').value, good=(v!==''&&+v===q.a);
+   if(good)ok++;
+   area.querySelector('.p-msg').textContent=good?'○ 正解！':('× 正解は '+q.a+'°'+(q.a!==90?'（反対側から読むと '+(180-q.a)+'°）':''));
+   const btn=area.querySelector('.p-check');btn.textContent='次の問題';btn.onclick=()=>{i++;show();};
+  };
+ }
+ function bind(){area.querySelector('.p-start').onclick=()=>{qs=make();i=0;ok=0;show();};}
+ bind();
+})();
+</script>
 <div class="try-box">
   <div class="try-title">✏️ ドリルで確かめる</div>
-  <p>分度器の使い方は、家にある分度器で上の図の角を測って確かめてください。計算の練習は小学4年生のドリルへどうぞ。</p>
+  <p>分度器の使い方は、この記事の10問練習で確かめられます。家にある分度器で上の図の角を測るのもおすすめです。計算の練習は小学4年生のドリルへどうぞ。</p>
   <a href="/drill.html?grade=4">小学4年生の計算ドリルへ →</a>
 </div>
 
