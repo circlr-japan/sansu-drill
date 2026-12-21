@@ -226,7 +226,7 @@ draw();})();</script>
 <script>
 (function(){
  const box=document.currentScript.previousElementSibling, area=box.querySelector('.p-area'), kind=box.dataset.practice;
- let qs=[],i=0,ok=0;
+ let qs=[],i=0,ok=0,startReported=false;
  const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
  const sh=a=>a.sort(()=>Math.random()-.5);
  function make(){
@@ -255,7 +255,15 @@ draw();})();</script>
    area.querySelector('.p-check').textContent='次の問題';area.querySelector('.p-check').onclick=()=>{i++;show();};
   };
  }
- function bind(){area.querySelector('.p-start').onclick=()=>{qs=make();i=0;ok=0;show();};}
+ function bind(){
+  area.querySelector('.p-start').onclick=()=>{
+   qs=make();i=0;ok=0;show();
+   if(!startReported && typeof gtag==='function'){
+    startReported=true;
+    gtag('event','article_practice_start',{practice_unit:'clock'});
+   }
+  };
+ }
  bind();
 })();
 </script>
