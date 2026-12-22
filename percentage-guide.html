@@ -297,7 +297,9 @@ footer a{color:#94A3B8;text-decoration:underline;}
 <script>(function(){var g=document.getElementById('pctGrid');for(var i=0;i<100;i++){var c=document.createElement('div');c.style.cssText='aspect-ratio:1;border:1px solid #BFDBFE;border-radius:2px;background:#fff;';g.appendChild(c);}
 function d(){var n=Math.max(0,Math.min(100,Math.round(+document.getElementById('pctN').value||0))),p=Math.max(0,+document.getElementById('pctP').value||0);
 Array.prototype.forEach.call(g.children,function(c,i){c.style.background=i<n?'#F59E0B':'#fff';});
-var off=Math.round(p*n/100);document.getElementById('pctLabel').textContent=p+'円の'+n+'％引き＝'+(p-off)+'円（'+off+'円引き）';}
+var raw=p*n/100,off=Math.round(raw);var txt=p+'円の'+n+'％引き＝'+(p-off)+'円（'+off+'円引き）';
+if(raw%1!==0){var rawTxt=(Math.round(raw*100)/100).toString();txt+='　割引額'+rawTxt+'円を四捨五入して'+off+'円。支払額は'+p+'−'+off+'＝'+(p-off)+'円';}
+document.getElementById('pctLabel').textContent=txt;}
 ['pctN','pctP','pctNs'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){if(id==='pctNs')document.getElementById('pctN').value=this.value;document.getElementById('pctNs').value=document.getElementById('pctN').value;d();});});d();})();</script></div>
 <h2 id="sec-4">百分率（％）・歩合との変換</h2>
 <p>割合は3つの表し方があり、自由に行き来できることが必要です。</p>
@@ -501,7 +503,7 @@ var off=Math.round(p*n/100);document.getElementById('pctLabel').textContent=p+'�
 </div>
 <div class="cta">
   <p>学年を選んで、その場で採点しながら練習できます</p>
-  <a href="/drill.html?grade=5">5年生の割合ドリルをやってみる →</a>
+  <a href="/drill.html?grade=5&unit=%E5%89%B2%E5%90%88">5年生の割合ドリルをやってみる →</a>
 </div>
 </div>
 

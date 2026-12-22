@@ -316,7 +316,7 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text
 }
 </style>
 <script>if(location.hostname==="nijumaru-drill.com"){location.replace("https://www.nijumaru-drill.com"+location.pathname+location.search+location.hash);}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "今日のドリル", "url": "https://www.nijumaru-drill.com/daily.html", "datePublished": "2026-04-19", "dateModified": "2026-12-20", "author": {"@type": "Person", "name": "丹羽拓馬", "url": "https://www.nijumaru-drill.com/about.html"}, "publisher": {"@type": "Organization", "name": "にじゅうまる。算数ドリル", "url": "https://www.nijumaru-drill.com/"}, "inLanguage": "ja"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "今日のドリル", "url": "https://www.nijumaru-drill.com/daily.html", "datePublished": "2026-04-19", "dateModified": "2026-12-23", "author": {"@type": "Person", "name": "丹羽拓馬", "url": "https://www.nijumaru-drill.com/about.html"}, "publisher": {"@type": "Organization", "name": "にじゅうまる。算数ドリル", "url": "https://www.nijumaru-drill.com/"}, "inLanguage": "ja"}</script>
 </head>
 <body>
 
@@ -530,8 +530,8 @@ function fracStr(n,d){const g=gcd(Math.abs(n),Math.abs(d));const sn=n/g,sd=d/g;i
 const GRADES={
   1:{label:'小学1年生',generators:{
     easy:[()=>{const a=rnd(1,4),b=rnd(1,4);return{q:`${a} ＋ ${b} ＝`,a:a+b,type:'たし算'};},()=>{const b=rnd(1,3),a=rnd(b+1,5);return{q:`${a} － ${b} ＝`,a:a-b,type:'ひき算'};},()=>{const b=rnd(1,4);return{q:`${b} ＋ 0 ＝`,a:b,type:'たし算'};},()=>{const a=rnd(2,5);return{q:`${a} － 1 ＝`,a:a-1,type:'ひき算'};},()=>{const a=rnd(1,4),b=rnd(1,4);return{q:`${b} ＋ ${a} ＝`,a:a+b,type:'たし算'};}],
-    normal:[()=>{const a=rnd(1,5),b=rnd(1,9-a);return{q:`${a} ＋ ${b} ＝`,a:a+b,type:'加法'};},()=>{const a=rnd(6,9),b=rnd(10-a,9);return{q:`${a} ＋ ${b} ＝`,a:a+b,type:'繰り上がり'};},()=>{const b=rnd(1,8),a=rnd(b+1,9);return{q:`${a} － ${b} ＝`,a:a-b,type:'減法'};},()=>{const b=rnd(1,9);return{q:`10 ＋ ${b} ＝`,a:10+b,type:'加法'};},()=>{const b=rnd(1,9),a=rnd(11,19);return{q:`${a} － ${b} ＝`,a:a-b,type:'繰り下がり'};}],
-    hard:[()=>{const a=rnd(5,9),b=rnd(5,9);return{q:`${a} ＋ ${b} ＝`,a:a+b,type:'繰り上がり'};},()=>{const b=rnd(3,9),a=rnd(11,18);return{q:`${a} － ${b} ＝`,a:a-b,type:'繰り下がり'};},()=>{const a=rnd(10,15),b=rnd(1,9);return{q:`${a} ＋ ${b} ＝`,a:a+b,type:'加法'};},()=>{const a=rnd(10,19),b=rnd(1,9);return{q:`${a} － ${b} ＝`,a:a-b,type:'減法'};},()=>{const a=rnd(5,9),b=rnd(5,9);return{q:`${a} ＋ ${b} ＋ 1 ＝`,a:a+b+1,type:'3数'};}]
+    normal:[()=>{const a=rnd(1,5),b=rnd(1,9-a);return{q:`${a} ＋ ${b} ＝`,a:a+b,type:'加法'};},()=>{const a=rnd(6,9),b=rnd(10-a,9);return{q:`${a} ＋ ${b} ＝`,a:a+b,type:'繰り上がり'};},()=>{const b=rnd(1,8),a=rnd(b+1,9);return{q:`${a} － ${b} ＝`,a:a-b,type:'減法'};},()=>{const b=rnd(1,9);return{q:`10 ＋ ${b} ＝`,a:10+b,type:'加法'};},()=>{const b=rnd(2,9),a=10+rnd(1,b-1);return{q:`${a} － ${b} ＝`,a:a-b,type:'繰り下がり'};}],
+    hard:[()=>{const a=rnd(5,9),b=rnd(5,9);return{q:`${a} ＋ ${b} ＝`,a:a+b,type:'繰り上がり'};},()=>{const b=rnd(3,9),a=10+rnd(1,b-1);return{q:`${a} － ${b} ＝`,a:a-b,type:'繰り下がり'};},()=>{const a=rnd(10,15),b=rnd(1,9);return{q:`${a} ＋ ${b} ＝`,a:a+b,type:'加法'};},()=>{const a=rnd(10,19),b=rnd(1,9);return{q:`${a} － ${b} ＝`,a:a-b,type:'減法'};},()=>{const a=rnd(5,9),b=rnd(5,9);return{q:`${a} ＋ ${b} ＋ 1 ＝`,a:a+b+1,type:'3数'};}]
   }},
   2:{label:'小学2年生',generators:{
     easy:[()=>{const a=rnd(10,50),b=rnd(1,5);return{q:`${a} ＋ ${b} ＝`,a:a+b,type:'加法'};},()=>{const b=rnd(1,5),a=rnd(b+10,50);return{q:`${a} － ${b} ＝`,a:a-b,type:'減法'};},()=>{const a=rnd(2,5),b=rnd(2,5);return{q:`${a} × ${b} ＝`,a:a*b,type:'九九'};},()=>{const a=rnd(10,30),b=rnd(10,20);return{q:`${a} ＋ ${b} ＝`,a:a+b,type:'加法'};},()=>{const a=rnd(2,4),b=rnd(2,4);return{q:`${a} × ${b} ＝`,a:a*b,type:'九九'};}],
@@ -703,7 +703,7 @@ function renderDrill(){
             oninput="updateProg()" onkeydown="handleEnterFrac(event,${i},'d')">
         </div>
       </div>
-      <div class="frac-hint">※ 分子と分母を別々に入力してください</div>`
+      <div class="frac-hint">※ 分子と分母を別々に入力してください。答えは約分してね</div>`
     :needRatio?`
       <div class="ratio-input-wrap">
         <div class="ratio-box">
@@ -784,6 +784,27 @@ function checkAns(user,correct){
   if(!isNaN(+u)&&!isNaN(+c))return Math.abs(+u- +c)<0.001;
   return u===c;
 }
+function gradeAns(user,correct){
+  if(!user||user.toString().trim()==='')return {ok:false,note:'未回答です。答えを入れてみよう'};
+  const u=user.toString().trim().replace(/\s+/g,'').replace(/：/g,':');
+  const c=String(correct).trim().replace(/\s+/g,'').replace(/：/g,':');
+  const uf=u.match(/^(-?\d+)\/(\d+)$/), cf=c.match(/^(-?\d+)\/(\d+)$/);
+  if(cf){
+    if(!uf)return {ok:false,note:'計算を見直そう'};
+    const un=+uf[1],ud=+uf[2],cn=+cf[1],cd=+cf[2];
+    if(ud===0||un*cd!==cn*ud)return {ok:false,note:'計算を見直そう'};
+    if(un===cn&&ud===cd)return {ok:true,note:'正解'};
+    return {ok:false,note:'値は合っています。約分しよう'};
+  }
+  const ur=u.match(/^(-?\d+):(-?\d+)$/), cr=c.match(/^(-?\d+):(-?\d+)$/);
+  if(cr){
+    if(!ur||+ur[1]*+cr[2]!==+cr[1]*+ur[2])return {ok:false,note:'計算を見直そう'};
+    if(+ur[1]===+cr[1]&&+ur[2]===+cr[2])return {ok:true,note:'正解'};
+    return {ok:false,note:'値は合っています。約分しよう'};
+  }
+  const ok=checkAns(user,correct);
+  return {ok:ok,note:ok?'正解':'計算を見直そう'};
+}
 
 // ============================================================
 // 採点
@@ -796,7 +817,7 @@ function submitDrill(){
   let correct=0; const results=[];
   questions.forEach((q,i)=>{
     const user=getUserAns(i);
-    const ok=checkAns(user,q.a);
+    const gr=gradeAns(user,q.a); const ok=gr.ok;
     if(ok)correct++;
     const card=document.getElementById('qc'+i);
     card.classList.add(ok?'correct':'wrong');
@@ -804,8 +825,8 @@ function submitDrill(){
     card.querySelectorAll('input').forEach(el=>el.readOnly=true);
     // 結果表示
     const rEl=document.getElementById('qr'+i);
-    rEl.textContent=ok?'✓ 正解':`✗ 正解: ${q.a}`;
-    results.push({q:q.q,a:q.a,user,ok,type:q.type||''});
+    rEl.textContent=ok?'✓ 正解':`✗ 正解: ${q.a}（${gr.note}）`;
+    results.push({q:q.q,a:q.a,user,ok,note:gr.note,type:q.type||''});
   });
   const score=Math.round(correct/TOTAL*100);
   addDone();
@@ -864,7 +885,7 @@ function showResult(score,ok,ng,elapsed,results){
       <div class="rc-question">${r.q}</div>
       <div class="rc-ans-row">${r.ok
         ?`<span class="rc-correct-ans">✓ ${r.a}</span>`
-        :`<span class="rc-your">あなた: ${r.user||'（未入力）'}</span><br><span class="rc-correct-ans">正解: ${r.a}</span>`
+        :`<span class="rc-your">あなた: ${r.user||'（未入力）'}</span><br><span class="rc-correct-ans">正解: ${r.a}</span>${r.note?`<br><span class="rc-your">${r.note}</span>`:''}`
       }</div>`;
     rev.appendChild(d);
   });
@@ -974,7 +995,7 @@ function showHistoryResult(data){
       <div class="rc-question">${r.q}</div>
       <div class="rc-ans-row">${r.ok
         ?`<span class="rc-correct-ans">✓ ${r.a}</span>`
-        :`<span class="rc-your">あなた: ${r.user||'（未入力）'}</span><br><span class="rc-correct-ans">正解: ${r.a}</span>`
+        :`<span class="rc-your">あなた: ${r.user||'（未入力）'}</span><br><span class="rc-correct-ans">正解: ${r.a}</span>${r.note?`<br><span class="rc-your">${r.note}</span>`:''}`
       }</div>`;
     rev.appendChild(el);
   });
@@ -1241,7 +1262,7 @@ async function loadHistory(containerId){
 
 <footer style="text-align:center;padding:18px 16px 80px;font-size:11px;color:#94A3B8;border-top:1px solid #E2E8F0;">
   © 2025 にじゅうまる。算数ドリル. All rights reserved.<br>
-  <span style="display:block;margin-top:6px;">公開日: 2026年4月19日｜最終更新: 2026年12月20日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></span>
+  <span style="display:block;margin-top:6px;">公開日: 2026年4月19日｜最終更新: 2026年12月23日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></span>
   <nav aria-label="フッターメニュー" style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:8px;font-size:13px;line-height:1.6;">
     <a href="/" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">トップ</a>
     <a href="/about.html" style="color:#64748B;text-decoration:underline;display:inline-block;padding:6px 2px;">サイトについて・運営者情報</a>
