@@ -1207,6 +1207,8 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
 function rnd(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
 function gcd(a,b){return b===0?a:gcd(b,a%b);}
 function fracStr(n,d){const g=gcd(Math.abs(n),Math.abs(d));const sn=n/g,sd=d/g;if(sd===1)return String(sn);return `${sn}/${sd}`;}
+// 全角数字・全角小数点・全角記号（／：など）を半角に正規化する（採点用。結果表示は入力のまま）
+function normalizeAnswerInput(s){return String(s).replace(/[！-～]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0xFEE0)).replace(/　/g,' ').replace(/。/g,'.');}
 function formatTime(sec){const m=Math.floor(sec/60);const s=sec%60;return m+':'+String(s).padStart(2,'0');}
 function formatDate(ts){const d=new Date(ts);return `${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;}
 
@@ -1811,16 +1813,16 @@ function updateProgress(){
 // ============================================================
 function checkAnswer(user,correct){
   if(!user||user.trim()==='')return false;
-  const u=user.toString().trim().replace(/\s+/g,'').replace(/：/g,':');
-  const c=correct.toString().trim().replace(/\s+/g,'').replace(/：/g,':');
+  const u=normalizeAnswerInput(user).trim().replace(/\s+/g,'').replace(/：/g,':');
+  const c=normalizeAnswerInput(correct).trim().replace(/\s+/g,'').replace(/：/g,':');
   if(!isNaN(+u)&&!isNaN(+c))return Math.abs(+u- +c)<0.001;
   return u===c;
 }
 // 分数・比の採点: 正解 / 値は合っているが約分不足 / 計算ミス を区別する
 function gradeAnswer(user,correct){
   if(!user||user.toString().trim()==='')return {ok:false,note:'未回答です。答えを入れてみよう'};
-  const u=user.toString().trim().replace(/\s+/g,'').replace(/：/g,':');
-  const c=correct.toString().trim().replace(/\s+/g,'').replace(/：/g,':');
+  const u=normalizeAnswerInput(user).trim().replace(/\s+/g,'').replace(/：/g,':');
+  const c=normalizeAnswerInput(correct).trim().replace(/\s+/g,'').replace(/：/g,':');
   const uf=u.match(/^(-?\d+)\/(\d+)$/), cf=c.match(/^(-?\d+)\/(\d+)$/);
   if(cf){
     if(!uf)return {ok:false,note:'計算を見直そう'};
@@ -1859,12 +1861,12 @@ function submitQuiz(){
       userAns=el.value.trim();
     } else if(elN&&elD){
       const n=elN.value.trim(),d=elD.value.trim();
+      // 片方だけの入力は未回答扱い（daily.html と統一）
       if(n!==''&&d!=='')userAns=`${n}/${d}`;
-      else if(n!=='')userAns=n;
     } else if(elL&&elR){
       const l=elL.value.trim(),r=elR.value.trim();
+      // 片方だけの入力は未回答扱い（daily.html と統一）
       if(l!==''&&r!=='')userAns=`${l}：${r}`;
-      else if(l!=='')userAns=l;
     }
     const gr=gradeAnswer(userAns,String(q.a));
     const isOk=gr.ok;
@@ -3156,7 +3158,7 @@ function taUpdateCounts() {
 function taCheckInput() {
   if (!taGameRunning) return;
   const input = document.getElementById('taInput');
-  const val   = input.value.trim();
+  const val   = normalizeAnswerInput(input.value).trim();
   if (val === '') return;
   const num    = parseInt(val, 10);
   const digits = String(taCurrentAns).length;

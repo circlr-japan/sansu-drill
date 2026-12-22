@@ -527,6 +527,9 @@ function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
 function gcd(a,b){return b===0?a:gcd(b,a%b);}
 function fracStr(n,d){const g=gcd(Math.abs(n),Math.abs(d));const sn=n/g,sd=d/g;if(sd===1)return String(sn);return`${sn}/${sd}`;}
 
+// 全角数字・全角小数点・全角記号（／：など）を半角に正規化する（採点用。結果表示は入力のまま）
+function normalizeAnswerInput(s){return String(s).replace(/[！-～]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0xFEE0)).replace(/　/g,' ').replace(/。/g,'.');}
+
 const GRADES={
   1:{label:'小学1年生',generators:{
     easy:[()=>{const a=rnd(1,4),b=rnd(1,4);return{q:`${a} ＋ ${b} ＝`,a:a+b,type:'たし算'};},()=>{const b=rnd(1,3),a=rnd(b+1,5);return{q:`${a} － ${b} ＝`,a:a-b,type:'ひき算'};},()=>{const b=rnd(1,4);return{q:`${b} ＋ 0 ＝`,a:b,type:'たし算'};},()=>{const a=rnd(2,5);return{q:`${a} － 1 ＝`,a:a-1,type:'ひき算'};},()=>{const a=rnd(1,4),b=rnd(1,4);return{q:`${b} ＋ ${a} ＝`,a:a+b,type:'たし算'};}],
@@ -779,15 +782,15 @@ function getUserAns(i){
 
 function checkAns(user,correct){
   if(!user||user.trim()==='')return false;
-  const u=user.trim().replace(/\s/g,'').replace(/：/g,':');
-  const c=String(correct).trim().replace(/\s/g,'').replace(/：/g,':');
+  const u=normalizeAnswerInput(user).trim().replace(/\s/g,'').replace(/：/g,':');
+  const c=normalizeAnswerInput(correct).trim().replace(/\s/g,'').replace(/：/g,':');
   if(!isNaN(+u)&&!isNaN(+c))return Math.abs(+u- +c)<0.001;
   return u===c;
 }
 function gradeAns(user,correct){
   if(!user||user.toString().trim()==='')return {ok:false,note:'未回答です。答えを入れてみよう'};
-  const u=user.toString().trim().replace(/\s+/g,'').replace(/：/g,':');
-  const c=String(correct).trim().replace(/\s+/g,'').replace(/：/g,':');
+  const u=normalizeAnswerInput(user).trim().replace(/\s+/g,'').replace(/：/g,':');
+  const c=normalizeAnswerInput(correct).trim().replace(/\s+/g,'').replace(/：/g,':');
   const uf=u.match(/^(-?\d+)\/(\d+)$/), cf=c.match(/^(-?\d+)\/(\d+)$/);
   if(cf){
     if(!uf)return {ok:false,note:'計算を見直そう'};

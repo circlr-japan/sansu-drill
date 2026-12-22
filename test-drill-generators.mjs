@@ -7,9 +7,9 @@
 // 偽DOMで実行して検証する。
 // 現行仕様として固定しているもの:
 //   - 空白（前後・途中）は除去されて採点される（「4 2」は 42 として正解）
-//   - 全角数字・全角小数点は正規化されず不正解（計算を見直そう）
-//   - 分数・比の片方だけ入力: drill は入力済みの数だけで採点（計算を見直そう）、
-//     daily は未回答扱い（未回答です。答えを入れてみよう）
+//   - 全角数字・全角小数点・全角記号（／：など）は半角に正規化して採点（正解）
+//   - 分数・比の片方だけ入力は両ページとも未回答扱い
+//     （未回答です。答えを入れてみよう）
 import fs from 'node:fs';
 
 const files = process.argv.slice(2).length ? process.argv.slice(2) : ['drill.html', 'daily.html'];
@@ -154,6 +154,10 @@ for (const file of files) {
     ['0：0', '1：2', false, '比に0は使えないよ。1以上の数で書こう'],
     ['0：2', '1：2', false, '比に0は使えないよ。1以上の数で書こう'],
     ['1：0', '1：2', false, '比に0は使えないよ。1以上の数で書こう'],
+    ['４２', '42', true, '正解'],
+    ['０．５', '0.5', true, '正解'],
+    ['２／３', '2/3', true, '正解'],
+    ['１：２', '1：2', true, '正解'],
   ];
   for (const [u, c, ok, note] of cases) {
     const r = ctx.grade(u, c);
@@ -180,7 +184,7 @@ for (const file of files) {
     ['整数 先行ゼロ', 42, norm('042'), true, NOTE_OK, '042'],
     ['整数 前後空白', 42, norm(' 42 '), true, NOTE_OK, '42'],
     ['整数 途中空白', 42, norm('4 2'), true, NOTE_OK, '4 2'],
-    ['整数 全角数字', 42, norm('４２'), false, NOTE_RETRY, '４２'],
+    ['整数 全角数字', 42, norm('４２'), true, NOTE_OK, '４２'],
     ['整数 空欄', 42, norm(''), false, NOTE_EMPTY, ''],
     ['整数 空白のみ', 42, norm('   '), false, NOTE_EMPTY, ''],
     // 小数
@@ -188,8 +192,8 @@ for (const file of files) {
     ['小数 末尾ゼロ', 0.5, norm('0.50'), true, NOTE_OK, '0.50'],
     ['小数 誤答', 0.5, norm('0.6'), false, NOTE_RETRY, '0.6'],
     ['小数 前後空白', 0.5, norm(' 0.5 '), true, NOTE_OK, '0.5'],
-    ['小数 全角数字', 0.5, norm('０.５'), false, NOTE_RETRY, '０.５'],
-    ['小数 全角小数点', 0.5, norm('0．5'), false, NOTE_RETRY, '0．5'],
+    ['小数 全角数字', 0.5, norm('０.５'), true, NOTE_OK, '０.５'],
+    ['小数 全角小数点', 0.5, norm('0．5'), true, NOTE_OK, '0．5'],
     ['小数 空欄', 0.5, norm(''), false, NOTE_EMPTY, ''],
     // 分数（分子・分母を別欄に入力）
     ['分数 2/3正解', '2/3', frac('2', '3'), true, NOTE_OK, '2/3'],
@@ -197,13 +201,12 @@ for (const file of files) {
     ['分数 5/6誤答', '2/3', frac('5', '6'), false, NOTE_RETRY, '5/6'],
     ['分数 先行ゼロ', '2/3', frac('02', '03'), true, NOTE_OK, '02/03'],
     ['分数 前後空白', '2/3', frac(' 2 ', ' 3 '), true, NOTE_OK, '2/3'],
-    ['分数 全角数字', '2/3', frac('２', '３'), false, NOTE_RETRY, '２/３'],
+    ['分数 全角数字', '2/3', frac('２', '３'), true, NOTE_OK, '２/３'],
     ['分数 分母0', '2/3', frac('2', '0'), false, NOTE_RETRY, '2/0'],
     ['分数 両方空欄', '2/3', frac('', ''), false, NOTE_EMPTY, ''],
     ['分数 空白のみ', '2/3', frac(' ', ' '), false, NOTE_EMPTY, ''],
-    // 片方だけ: drill は分子だけで採点、daily は未回答扱い
-    ['分数 分子のみ', '2/3', frac('2', ''), false,
-      { drill: NOTE_RETRY, daily: NOTE_EMPTY }, { drill: '2', daily: '' }],
+    // 片方だけ: 両ページとも未回答扱い
+    ['分数 分子のみ', '2/3', frac('2', ''), false, NOTE_EMPTY, ''],
     ['分数 分母のみ', '2/3', frac('', '3'), false, NOTE_EMPTY, ''],
     // 比（左・右を別欄に入力。正解は生成器と同じ全角コロン表記）
     ['比 1:2正解', '1：2', ratio('1', '2'), true, NOTE_OK,
@@ -220,11 +223,10 @@ for (const file of files) {
       { drill: '1：0', daily: '1:0' }],
     ['比 前後空白', '1：2', ratio(' 1 ', ' 2 '), true, NOTE_OK,
       { drill: '1：2', daily: '1:2' }],
-    ['比 全角数字', '1：2', ratio('１', '２'), false, NOTE_RETRY,
+    ['比 全角数字', '1：2', ratio('１', '２'), true, NOTE_OK,
       { drill: '１：２', daily: '１:２' }],
     ['比 両方空欄', '1：2', ratio('', ''), false, NOTE_EMPTY, ''],
-    ['比 左のみ', '1：2', ratio('1', ''), false,
-      { drill: NOTE_RETRY, daily: NOTE_EMPTY }, { drill: '1', daily: '' }],
+    ['比 左のみ', '1：2', ratio('1', ''), false, NOTE_EMPTY, ''],
     ['比 右のみ', '1：2', ratio('', '2'), false, NOTE_EMPTY, ''],
   ];
   let flowFail = 0;
