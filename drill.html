@@ -1593,10 +1593,11 @@ function startSummerReview(grade){
 
 function unitTypes(grade){const s=new Set();const g=GRADES[grade].generators;[...g.easy,...g.normal,...g.hard].forEach(fn=>{for(let i=0;i<30;i++){try{s.add(fn().type)}catch(e){}}});return[...s].filter(Boolean);}
 let unitGrade=2;
+let selectedUnit=null,selectedUnitGrade=null;
 function renderUnitBtns(){const gb=document.getElementById('unitGradeBtns'),ub=document.getElementById('unitBtns');if(!gb)return;
  gb.innerHTML=[1,2,3,4,5,6].map(g=>`<button onclick="unitGrade=${g};renderUnitBtns()" style="padding:8px 12px;border-radius:999px;border:1px solid #E2E8F0;background:${g===unitGrade?'#2563EB':'#fff'};color:${g===unitGrade?'#fff':'#1E40AF'};font-weight:700;">${g}年</button>`).join('');
- ub.innerHTML=unitTypes(unitGrade).map(u=>`<button onclick="startUnitPractice(unitGrade,'${u}')" style="padding:8px 12px;border-radius:999px;border:1px solid #FDE68A;background:#FFFBEB;color:#92400E;font-weight:700;">${u}</button>`).join('');}
-function startUnitPractice(grade,type){reviewMode=false;currentGrade=grade;const g=GRADES[grade].generators;const gens=[...g.easy,...g.normal,...g.hard];const qs=[],seen=new Set();let retry=0;
+ ub.innerHTML=unitTypes(unitGrade).map(u=>{const sel=(u===selectedUnit&&unitGrade===selectedUnitGrade);return `<button onclick="startUnitPractice(unitGrade,'${u}')" aria-pressed="${sel}" style="padding:8px 12px;border-radius:999px;border:1px solid ${sel?'#2563EB':'#FDE68A'};background:${sel?'#2563EB':'#FFFBEB'};color:${sel?'#fff':'#92400E'};font-weight:700;">${u}</button>`;}).join('');}
+function startUnitPractice(grade,type){selectedUnit=type;selectedUnitGrade=grade;unitGrade=grade;renderUnitBtns();reviewMode=false;currentGrade=grade;const g=GRADES[grade].generators;const gens=[...g.easy,...g.normal,...g.hard];const qs=[],seen=new Set();let retry=0;
  while(qs.length<25&&retry<3000){const q=gens[Math.floor(Math.random()*gens.length)]();if(q.type===type&&!seen.has(q.q)){seen.add(q.q);qs.push(q);}retry++;}
  while(qs.length<25){const q=gens[Math.floor(Math.random()*gens.length)]();if(q.type===type)qs.push(q);}
  questions=qs;document.getElementById('countdownGrade').textContent=GRADES[grade].label+'・'+type;showPage('countdownPage');startCountdown();}
@@ -1831,6 +1832,7 @@ function gradeAnswer(user,correct){
   }
   const ur=u.match(/^(-?\d+):(-?\d+)$/), cr=c.match(/^(-?\d+):(-?\d+)$/);
   if(cr){
+    if(ur&&(+ur[1]===0||+ur[2]===0))return {ok:false,note:'比に0は使えないよ。1以上の数で書こう'};
     if(!ur)return {ok:false,note:'計算を見直そう'};
     if(+ur[1]*+cr[2]!==+cr[1]*+ur[2])return {ok:false,note:'計算を見直そう'};
     if(+ur[1]===+cr[1]&&+ur[2]===+cr[2])return {ok:true,note:'正解'};
@@ -3453,14 +3455,9 @@ renderDanBadges();
   if (g >= 1 && g <= 6 && unit) {
     // 記事の単元ボタンから: その単元を選択した状態で単元別練習を開く
     unitGrade = g;
+    selectedUnit = unit;
+    selectedUnitGrade = g;
     renderUnitBtns();
-    const ub = document.getElementById('unitBtns');
-    if (ub) ub.querySelectorAll('button').forEach(b=>{
-      if (b.textContent.trim() === unit) {
-        b.style.background = '#2563EB'; b.style.color = '#fff'; b.style.borderColor = '#2563EB';
-        b.setAttribute('aria-pressed','true');
-      }
-    });
     target = document.getElementById('unit-practice');
   } else if (g >= 1 && g <= 6) {
     selectDrillGrade(g);

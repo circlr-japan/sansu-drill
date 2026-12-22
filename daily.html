@@ -766,8 +766,8 @@ function getUserAns(i){
     const n=(document.getElementById('ans_'+i+'_n')?.value||'').trim();
     const d=(document.getElementById('ans_'+i+'_d')?.value||'').trim();
     if(!n||!d)return '';
-    const g=gcd(Math.abs(parseInt(n)||1),Math.abs(parseInt(d)||1));
-    return `${parseInt(n)/g}/${parseInt(d)/g}`;
+    // 自動約分しない: 未約分は gradeAns で「約分しよう」と区別する
+    return `${n}/${d}`;
   }
   if(isRatioAnswer(String(a))){
     const l=(document.getElementById('ans_'+i+'_l')?.value||'').trim();
@@ -798,6 +798,7 @@ function gradeAns(user,correct){
   }
   const ur=u.match(/^(-?\d+):(-?\d+)$/), cr=c.match(/^(-?\d+):(-?\d+)$/);
   if(cr){
+    if(ur&&(+ur[1]===0||+ur[2]===0))return {ok:false,note:'比に0は使えないよ。1以上の数で書こう'};
     if(!ur||+ur[1]*+cr[2]!==+cr[1]*+ur[2])return {ok:false,note:'計算を見直そう'};
     if(+ur[1]===+cr[1]&&+ur[2]===+cr[2])return {ok:true,note:'正解'};
     return {ok:false,note:'値は合っています。約分しよう'};

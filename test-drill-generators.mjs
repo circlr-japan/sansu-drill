@@ -78,6 +78,9 @@ for (const file of files) {
     ['0.5', '0.5', true, '正解'],
     ['0.6', '0.5', false, null],
     ['2：4', '1：2', false, '値は合っています。約分しよう'],
+    ['0：0', '1：2', false, '比に0は使えないよ。1以上の数で書こう'],
+    ['0：2', '1：2', false, '比に0は使えないよ。1以上の数で書こう'],
+    ['1：0', '1：2', false, '比に0は使えないよ。1以上の数で書こう'],
   ];
   for (const [u, c, ok, note] of cases) {
     const r = ctx.grade(u, c);
@@ -85,6 +88,12 @@ for (const file of files) {
     console.log(`採点 ${u || '(未回答)'} vs ${c}: ${r.ok ? '正解' : '不正解'}「${r.note}」 ${pass ? 'OK' : 'NG'}`);
     if (!pass) totalFail++;
   }
+}
+// 毎日ドリルの自動約分回帰: getUserAns が分数を約分して返さないこと
+{
+  const daily = fs.readFileSync(files[files.length - 1], 'utf8');
+  if (/getUserAns[\s\S]{0,600}parseInt\(n\)\/g/.test(daily)) { console.log('NG: daily getUserAns が自動約分している'); totalFail++; }
+  else console.log('daily getUserAns 自動約分なし: OK');
 }
 console.log(`\n合計失敗: ${totalFail}件`);
 process.exit(totalFail ? 1 : 0);
