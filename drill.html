@@ -64,7 +64,7 @@ if('serviceWorker' in navigator){
   "alternateName": "算数ドリル無料",
   "url": "https://www.nijumaru-drill.com/drill.html",
   "datePublished": "2026-07-03",
-  "dateModified": "2026-12-20",
+  "dateModified": "2026-12-23",
   "author": {"@type": "Person", "name": "丹羽拓馬", "url": "https://www.nijumaru-drill.com/about.html"},
   "description": "小学1〜6年生対応の無料算数ドリル。学年別・3段階難易度。毎回ランダム生成で繰り返し使える。PDF印刷対応・スマホ対応。文部科学省の学習指導要領で学年の範囲を確認して作成。",
   "applicationCategory": "EducationalApplication",
@@ -744,7 +744,7 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
     <div id="pdfDoneMsg" style="display:none;margin-top:14px;background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:14px;padding:14px 16px;"></div>
   </div>
 
-  <div style="margin:16px;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:16px;">
+  <div id="unit-practice" style="margin:16px;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:16px;scroll-margin-top:16px;">
     <div style="font-size:15px;font-weight:700;color:#122A64;">🎯 苦手な単元だけ練習</div>
     <p style="font-size:12px;color:#64748B;margin:6px 0 10px;">学年を選んで、単元を押すとその単元だけ25問出ます。</p>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;" id="unitGradeBtns"></div>
@@ -963,8 +963,8 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
     <div id="taRankEntry" style="display:none;margin-top:12px;">
       <div class="ranking-entry-card">
         <h3 id="taRankEntryTitle">🎉 ランキング登録</h3>
-        <p id="taRankEntryDesc">お名前を入力してランキングに登録しましょう</p>
-        <input class="name-input" type="text" id="taRankNameInput" placeholder="名前（匿名可）" maxlength="10">
+        <p id="taRankEntryDesc">ランキングにのせるニックネームを入れてね。みんなに見えるよ。本名や学校名は書かないでね。空らんなら「匿名」になるよ。</p>
+        <input class="name-input" type="text" id="taRankNameInput" placeholder="ニックネーム（本名・学校名は入力しない）" maxlength="10">
         <button class="btn-register" onclick="taRegisterRanking()">ランキングに登録する 🏆</button>
         <button class="btn-skip" onclick="document.getElementById('taRankEntry').style.display='none'">登録しない</button>
       </div>
@@ -1128,7 +1128,7 @@ footer{text-align:center;padding:20px 16px 32px;font-size:11px;color:var(--text-
   <div class="ranking-entry-section" id="rankingEntrySection" style="display:none;">
     <div class="ranking-entry-card">
       <h3>🎉 全問正解！ランキング登録</h3>
-      <p>お名前を入力してランキングに登録しましょう（匿名OK）</p>
+      <p>ランキングにのせるニックネームを入れてね。みんなに見えるよ。本名や学校名は書かないでね。空らんなら「匿名」になるよ。</p>
       <input class="name-input" type="text" id="rankingNameInput" placeholder="ニックネーム（本名・学校名は入力しない）" maxlength="10">
       <button class="btn-register" onclick="registerRanking()">ランキングに登録する 🏆</button>
       <button class="btn-skip" onclick="skipRanking()">登録しない</button>
@@ -3284,7 +3284,7 @@ function taShowRankEntry() {
   document.getElementById('taRankEntryTitle').textContent =
     isTime ? `🎉 ${taCorrect}問正解！ランキング登録` : `🎉 ${taCorrect}問連続正解！ランキング登録`;
   document.getElementById('taRankEntryDesc').textContent =
-    'お名前を入力してランキングに登録しましょう（匿名OK）';
+    'ランキングにのせるニックネームを入れてね。みんなに見えるよ。本名や学校名は書かないでね。空らんなら「匿名」になるよ。';
   document.getElementById('taRankNameInput').value = '';
   const registerBtn = entry.querySelector('.btn-register');
   if (registerBtn) { registerBtn.disabled = false; registerBtn.textContent = 'ランキングに登録する 🏆'; }

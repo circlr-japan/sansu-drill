@@ -85,7 +85,7 @@ footer a{color:#94A3B8;text-decoration:underline;}
   "@type": "Article",
   "headline": "角度の求め方・分度器の使い方｜小学4年生",
   "datePublished": "2026-11-27",
-  "dateModified": "2026-12-20",
+  "dateModified": "2026-12-23",
   "author": {
     "@type": "Person",
     "name": "丹羽拓馬",
@@ -217,7 +217,7 @@ footer a{color:#94A3B8;text-decoration:underline;}
 <p style="font-size:13px;color:#475569;">スライダーを動かすと、赤い辺が動きます。分度器の目盛りで角度を読んでみましょう。</p>
 <div id="anglePlay" style="text-align:center;"></div>
 <input type="range" id="angleSlider" min="0" max="180" value="60" style="width:100%;" aria-label="角度">
-<div style="text-align:center;margin:6px 0;font-size:14px;font-weight:700;">角度を直接入力：<input type="number" id="angleNum" min="0" max="180" value="60" style="width:64px;padding:6px;border:1px solid #93C5FD;border-radius:8px;text-align:center;"> °</div>
+<div style="text-align:center;margin:6px 0;font-size:14px;font-weight:700;">角度を直接入力（0〜180）：<input type="number" id="angleNum" min="0" max="180" value="60" style="width:64px;padding:6px;border:1px solid #93C5FD;border-radius:8px;text-align:center;"> °</div>
 <details style="margin-top:12px;background:#fff;border-radius:10px;padding:10px 12px;"><summary style="font-weight:700;cursor:pointer;">❓ 考えてみよう：60°と120°、どちらの目盛りを読む？</summary><p style="font-size:13px;line-height:1.8;">0°の線に重なっている辺から数え始める目盛りを読みます。右向きの辺が0°なら、右から数えて60°。反対側から読むと120°になりますが、それは左向きの辺を0°にしたときの読み方です。まず「どちらの辺が0°か」を確かめましょう。</p></details>
 <details style="margin-top:12px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:10px 12px;"><summary style="font-weight:700;cursor:pointer;color:#92400E;">👨‍👩‍👧 保護者の方へ：つまずきと声かけ</summary><ul style="font-size:13px;line-height:1.8;margin:8px 0 0;padding-left:18px;"><li><strong>つまずき：</strong>分度器の目盛りを反対側から読み、60°を120°と答える</li><li><strong>声かけ：</strong>まず「どちらの辺が0°？」と聞き、0°から指でなぞって数えさせる</li><li><strong>確かめ方：</strong>鋭角か鈍角かを先に予想させ、答えが90°より小さい・大きいと合うか見る</li></ul></details>
 <div id="angleLabel" style="text-align:center;font-size:22px;font-weight:700;color:#1E40AF;"></div>
@@ -232,7 +232,9 @@ document.getElementById('anglePlay').innerHTML='<svg viewBox="0 0 320 190" width
 var an=document.getElementById('angleNum');if(document.activeElement!==an)an.value=a;
 document.getElementById('angleLabel').textContent=a+'°'+(a===0?'':a===90?'（直角）':a<90?'（鋭角）':a===180?'（一直線）':'（鈍角）');}
 s.addEventListener('input',draw);
-document.getElementById('angleNum').addEventListener('input',function(){s.value=Math.min(180,Math.max(0,+this.value||0));draw();});
+var anEl=document.getElementById('angleNum');
+anEl.addEventListener('input',function(){if(this.value==='')return;s.value=Math.min(180,Math.max(0,+this.value||0));draw();});
+anEl.addEventListener('change',function(){var v=this.value===''?+s.value:Math.min(180,Math.max(0,Math.round(+this.value||0)));s.value=v;this.value=v;draw();});
 var play=document.getElementById('anglePlay');play.style.touchAction='none';play.style.cursor='grab';var dragging=false;
 function setFromEvent(e){var r=play.querySelector('svg').getBoundingClientRect();var cx=r.left+r.width*160/320,cy=r.top+r.height*170/190;var ang=Math.atan2(cy-e.clientY,e.clientX-cx)*180/Math.PI;s.value=Math.round(Math.min(180,Math.max(0,ang)));draw();}
 play.addEventListener('pointerdown',function(e){dragging=true;play.setPointerCapture(e.pointerId);setFromEvent(e);});
