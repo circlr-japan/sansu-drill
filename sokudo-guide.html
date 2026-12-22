@@ -135,7 +135,7 @@ footer a{color:#94A3B8;text-decoration:underline;}
 <p style="margin:8px 0;"><a href="#play" style="font-weight:700;">🎮 車を動かす（操作部分へ）→</a></p>
 </div>
 <div class="content">
-<p class="byline">公開日: 2026年11月27日｜最終更新: 2026年12月20日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
+<p class="byline">公開日: 2026年11月27日｜最終更新: 2026年12月23日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
 <div class="eyecatch">
   <p>🚗 速さは平成29年告示の学習指導要領で5年生の内容です。「はじき」の図を覚える前に、速さが「1時間（1分・1秒）あたりに進む道のり」だという意味をつかむと、3つの式を自分で組み立てられるようになります。速さが一定のとき道のりが時間に比例する関係は<a href="/hirei-hanpirei.html">比例と反比例の見分け方</a>でも扱います。</p>
 </div>
@@ -160,7 +160,8 @@ document.getElementById('spCar').style.left='calc('+(now*100)+'% - '+(now*36)+'p
 var spd=dist/time,spdR=Math.round(spd*10)/10,approx=Math.abs(spd-spdR)>1e-9?'約':'';
 var sec=Math.round(time*3600*now),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),ss=sec%60;
 var tstr=(h?h+'時間':'')+(m?m+'分':'')+(ss||!h&&!m?ss+'秒':'');
-document.getElementById('spLabel').textContent='速さ＝'+dist+'÷'+time+'＝時速'+approx+spdR+'km　／　'+tstr+'で'+(Math.round(dist*now*10)/10)+'km進んだ';}
+var gone=dist*now,gstr=gone<1?(Math.round(gone*1000*10)/10)+'m':(Math.round(gone*10)/10)+'km';
+document.getElementById('spLabel').textContent='速さ＝'+dist+'÷'+time+'＝時速'+approx+spdR+'km　／　'+tstr+'で'+gstr+'進んだ';}
 ['spD','spT','spNow'].forEach(function(id){document.getElementById(id).addEventListener('input',d);});d();})();</script></div>
 <h2>速さとは「1あたりに進む道のり」</h2>
 <p>5年生では、速さの前に「単位量あたりの大きさ」（1m²あたりの人数、1Lあたりの道のりなど）を学びます。速さはその仲間で、<strong>1時間あたり・1分あたり・1秒あたりに進む道のり</strong>のことです。</p>

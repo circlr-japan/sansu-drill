@@ -86,12 +86,13 @@ footer a{color:#94A3B8;text-decoration:underline;}
 .hyo-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
 .hyo-table th,.hyo-table td{border:1px solid #CBD5E1;padding:8px 6px;text-align:center;background:#fff;}
 .hyo-table th{background:#FFF7E6;color:#1E3A8A;}
-.kuku-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0;}
-.kuku-dan{border:2px solid;border-radius:10px;padding:10px 8px;background:#fff;}
+.kuku-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:14px 0;}
+.kuku-dan{border:2px solid;border-radius:10px;padding:10px 8px;background:#fff;min-width:0;}
 .kuku-dan h3{margin:0 0 6px;text-align:center;font-size:15px;}
-.kuku-dan table{width:100%;border-collapse:collapse;font-size:13px;}
-.kuku-dan td{padding:2px 4px;text-align:left;white-space:nowrap;}
-.kuku-dan.yomi{color:#64748B;font-size:11px;}
+.kuku-dan table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;}
+.kuku-dan td{padding:2px 4px;text-align:left;}
+.kuku-dan td:first-child{white-space:nowrap;width:44%;}
+.kuku-dan .yomi{color:#64748B;font-size:11px;white-space:normal;word-break:break-all;line-height:1.5;}
 .check-cell{width:28px;height:22px;}
 @media print{body{max-width:none;}.header,footer,.cta,.print-btn,.no-print{display:none!important;}.content{padding:0;}.kuku-grid{grid-template-columns:repeat(3,1fr);}h2{margin-top:14px;}a{color:#000;text-decoration:none;}}
 @page{size:A4;margin:12mm;}
