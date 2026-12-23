@@ -150,7 +150,7 @@ footer a{color:#94A3B8;text-decoration:underline;}
 </div>
 <div class="content">
 <p class="byline">公開日: 2026年12月12日｜最終更新: 2026年12月23日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
-<div class="eyecatch"><p>📐 面積と体積の公式を、図と習う学年つきで一覧にまとめました。テスト前の確認や、印刷して貼っておくのに便利です。</p></div>
+<div class="eyecatch"><p>📐 公式を忘れたときより、三角形と平行四辺形の公式を取り違えたときのほうが点は落ちます。図と習う学年つきで並べたので、形を見て公式を選ぶ確認に使ってください。印刷して貼る用にもできます。</p></div>
 <button class="print-btn" onclick="window.print()">🖨 この表を印刷する（A4）</button>
 <h2>面積・体積の公式表（4〜6年生）</h2><table class="hyo-table"><tr><th>図</th><th>名前</th><th>公式</th><th>習う学年</th></tr><tr><td><svg width="90" height="60" viewBox="0 0 90 60"><rect x="25" y="10" width="40" height="40" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/></svg></td><td>正方形の面積</td><td>1辺×1辺</td><td>4年生</td></tr><tr><td><svg width="90" height="60" viewBox="0 0 90 60"><rect x="10" y="15" width="70" height="32" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/></svg></td><td>長方形の面積</td><td>たて×横</td><td>4年生</td></tr><tr><td><svg width="90" height="60" viewBox="0 0 90 60"><polygon points="45,8 80,50 10,50" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><line x1="45" y1="8" x2="45" y2="50" stroke="#F59E0B" stroke-dasharray="4"/></svg></td><td>三角形の面積</td><td>底辺×高さ÷2</td><td>5年生</td></tr><tr><td><svg width="90" height="60" viewBox="0 0 90 60"><polygon points="25,12 82,12 65,48 8,48" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><line x1="25" y1="12" x2="25" y2="48" stroke="#F59E0B" stroke-dasharray="4"/></svg></td><td>平行四辺形の面積</td><td>底辺×高さ</td><td>5年生</td></tr><tr><td><svg width="90" height="60" viewBox="0 0 90 60"><polygon points="28,12 62,12 80,48 10,48" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><line x1="28" y1="12" x2="28" y2="48" stroke="#F59E0B" stroke-dasharray="4"/></svg></td><td>台形の面積</td><td>（上底＋下底）×高さ÷2</td><td>5年生</td></tr><tr><td><svg width="90" height="60" viewBox="0 0 90 60"><circle cx="45" cy="30" r="22" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><line x1="45" y1="30" x2="67" y2="30" stroke="#F59E0B" stroke-width="2"/></svg></td><td>円の面積</td><td>半径×半径×3.14</td><td>6年生</td></tr><tr><td><svg width="90" height="60" viewBox="0 0 90 60"><polygon points="15,20 60,20 75,10 30,10" fill="#DBEAFE" stroke="#2563EB"/><rect x="15" y="20" width="45" height="30" fill="#EFF6FF" stroke="#2563EB"/><polygon points="60,20 75,10 75,40 60,50" fill="#BFDBFE" stroke="#2563EB"/></svg></td><td>直方体の体積</td><td>たて×横×高さ</td><td>5年生</td></tr><tr><td><svg width="90" height="60" viewBox="0 0 90 60"><polygon points="25,18 58,18 70,8 37,8" fill="#DBEAFE" stroke="#2563EB"/><rect x="25" y="18" width="33" height="33" fill="#EFF6FF" stroke="#2563EB"/><polygon points="58,18 70,8 70,41 58,51" fill="#BFDBFE" stroke="#2563EB"/></svg></td><td>立方体の体積</td><td>1辺×1辺×1辺</td><td>5年生</td></tr><tr><td><svg width="90" height="60" viewBox="0 0 90 60"><ellipse cx="45" cy="12" rx="24" ry="7" fill="#DBEAFE" stroke="#2563EB"/><path d="M21,12 L21,46 A24,7 0 0,0 69,46 L69,12" fill="#EFF6FF" stroke="#2563EB"/></svg></td><td>円柱の体積</td><td>底面積×高さ（半径×半径×3.14×高さ）</td><td>6年生</td></tr></table>
 <p>※円周率を使う公式では、小学校では3.14を使います。円周の長さは「直径×3.14」です。</p>
@@ -167,17 +167,17 @@ var g=document.getElementById('arGrid');g.style.gridTemplateColumns='repeat('+w+
 for(var i=0;i<h*w;i++){var c=document.createElement('div');c.style.cssText='aspect-ratio:1;border:1px solid #93C5FD;border-radius:2px;background:#DBEAFE;';g.appendChild(c);}
 document.getElementById('arLabel').textContent='面積＝'+h+'×'+w+'＝'+(h*w)+'cm²（1cm²のマスが'+(h*w)+'個）';}
 ['arH','arW','arHs','arWs'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){if(id==='arHs')document.getElementById('arH').value=this.value;if(id==='arWs')document.getElementById('arW').value=this.value;document.getElementById('arHs').value=document.getElementById('arH').value;document.getElementById('arWs').value=document.getElementById('arW').value;d();});});d();})();</script></div>
-<h2>公式表の使い方</h2>
+<h2>形の名前を言ってから、公式を選ぶ</h2>
 <p>面積の公式は、すべて「長方形の面積（たて×横）」から作られています。三角形は平行四辺形の半分だから÷2、台形は同じものを2つ合わせると平行四辺形になるから（上底＋下底）×高さ÷2、という具合です。公式を丸暗記するより、「なぜ÷2が付くのか」を図で一度確かめておくと、忘れても作り直せます。面積とまわりの長さの取り違えについては<a href="/grade-4-tips.html">小学4年生の算数 家庭ガイド</a>でも扱っています。</p>
 <p>よくある間違いは、高さの取り違えです。三角形や平行四辺形の高さは「底辺に対して垂直な長さ」で、斜めの辺の長さではありません。表の図で点線になっている部分が高さです。図形の考え方を復習したい場合は、<a href="/geometry-guide.html">図形の教え方ガイド</a>や<a href="/menseki-enza.html">円の面積のガイド</a>もご覧ください。</p>
-<div class="memo-box"><div class="memo-title">🏠 家庭実践メモ</div><p>部屋の床や机の天板の面積を一緒に測って計算すると、公式が「使うもの」になります。メジャーでたてと横を測り、m²で表す練習は単位換算の復習にもなります。</p></div>
+<div class="memo-box"><div class="memo-title">🏠 机の天板を測って、公式を使う</div><p>部屋の床や机の天板の面積を一緒に測って計算すると、公式が「使うもの」になります。メジャーでたてと横を測り、m²で表す練習は単位換算の復習にもなります。</p></div>
 
-<h2>例題で確かめる：公式の選び方</h2>
+<h2>例題：三角形の÷2と、円の半径</h2>
 <p><strong>例題1.</strong> 底辺8cm、高さ5cmの三角形の面積を求めましょう。三角形の公式は「底辺×高さ÷2」なので、8×5÷2＝20cm²です。平行四辺形（8×5＝40cm²）の半分になることと合わせて覚えると、÷2を忘れにくくなります。</p>
 <p><strong>例題2.</strong> 半径3cmの円の面積を求めましょう。円の公式は「半径×半径×3.14」なので、3×3×3.14＝28.26cm²です。直径6cmをそのまま使うと4倍の答えになってしまうので、問題文の数字が半径か直径かを先に確認します。</p>
 <p><strong>よくある誤答.</strong> 台形で「（上底＋下底）×高さ」まで計算して÷2を忘れる、面積の単位をcm（長さの単位）で書く、といった誤りが多く見られます。家庭では「答えの単位はcm²だね。マス目何個分かな？」と聞くと、面積の意味に戻って確かめられます。</p>
-<div class="memo-box"><div class="memo-title">👨‍👩‍👧 保護者の方へ：声かけの例</div><p>机の天板や本の表紙を測って面積を出すとき、公式を言う前に「これは何の形？」と聞いてみてください。形の名前と公式が結びつくと、表を見なくても選べるようになります。</p></div>
-<h2>よくある質問</h2>
+<div class="memo-box"><div class="memo-title">👨‍👩‍👧 声かけ：「これは何の形？」を先に聞く</div><p>机の天板や本の表紙を測って面積を出すとき、公式を言う前に「これは何の形？」と聞いてみてください。形の名前と公式が結びつくと、表を見なくても選べるようになります。</p></div>
+<h2>÷2と高さで迷ったときの質問</h2>
 <h3>Q1. 台形の面積で÷2が付くのはなぜですか？</h3>
 <p>同じ台形を2つ合わせると平行四辺形になるからです。（上底＋下底）×高さ÷2で求めます。</p>
 <h3>Q2. 三角形の高さが図形の外に出るときは、どの長さを使いますか？</h3>
