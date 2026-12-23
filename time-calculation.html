@@ -11,8 +11,8 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>90分・100分・150分は何時間？分→時間の換算表と計算のしかた【小学3年生】｜にじゅうまる。算数ドリル</title>
-<meta name="description" content="90分＝1時間30分、100分＝1時間40分、150分＝2時間30分。分を60でわって「商が時間・あまりが分」の換算のしかた、30〜180分の換算表、秒⇔分の早見表、時刻と時間の違いまで例題つきで解説｜にじゅうまる。算数ドリル">
+<title>分→時間 計算ツール・早見表｜90分・100分・150分は何時間？【小学3年生】｜にじゅうまる。算数ドリル</title>
+<meta name="description" content="90分＝1時間30分、100分＝1時間40分、150分＝2時間30分。分を入力すると何時間何分・小数時間・計算式がすぐ分かる計算ツールと、5〜300分を5分刻みで載せた早見表。小学3年生の時刻と時間の計算も例題つきで解説｜にじゅうまる。算数ドリル">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.nijumaru-drill.com/time-calculation.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,18 +61,34 @@ footer a{color:#94A3B8;text-decoration:underline;}
 .ref-box ul{font-size:12px;color:#64748B;margin-bottom:0;padding-left:18px;}
 .ref-box li{margin-bottom:5px;}
 .ref-box a{color:#2563EB;}
+
+.time-tool{background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border:2px solid #93C5FD;border-radius:14px;padding:20px;margin:0 0 28px;}
+.time-tool h2{margin-top:0;border-left-color:#2563EB;}
+.time-tool .tt-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0;}
+.time-tool label{font-size:14px;font-weight:700;color:#1E3A8A;}
+.time-tool input[type=number]{font-size:22px;font-weight:700;width:130px;padding:8px 10px;border:2px solid #2563EB;border-radius:10px;text-align:center;color:#122A64;background:#fff;}
+.time-tool input[type=range]{flex:1 1 180px;min-width:0;accent-color:#2563EB;height:32px;}
+.time-tool .tt-btn{font-size:13px;font-weight:700;padding:7px 14px;border:1.5px solid #2563EB;border-radius:999px;background:#fff;color:#2563EB;cursor:pointer;}
+.time-tool .tt-result{background:#fff;border-radius:10px;padding:14px 16px;font-size:15px;color:#1E293B;line-height:1.9;}
+.time-tool .tt-result strong{color:#122A64;}
+.time-tool .tt-big{font-size:22px;font-weight:700;color:#122A64;}
+.time-tool details{margin-top:12px;font-size:14px;color:#374151;}
+.time-tool summary{cursor:pointer;font-weight:700;color:#1E40AF;}
+.hayamihyo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:0 18px;}
+.hayamihyo-grid table{width:100%;}
+tr.hl td{background:#FEF9C3;font-weight:700;}
 </style>
 <script>if(location.hostname==="nijumaru-drill.com"){location.replace("https://www.nijumaru-drill.com"+location.pathname+location.search+location.hash);}</script>
 <meta property="og:type" content="article">
-<meta property="og:title" content="90分・100分・150分は何時間？分→時間の換算表と計算のしかた【小学3年生】">
-<meta property="og:description" content="90分＝1時間30分、100分＝1時間40分、150分＝2時間30分。分→時間の換算表と、分を60でわる計算のしかたを解説。">
+<meta property="og:title" content="分→時間 計算ツール・早見表｜90分・100分・150分は何時間？【小学3年生】">
+<meta property="og:description" content="90分＝1時間30分、100分＝1時間40分、150分＝2時間30分。分を入力して確かめられる計算ツールと、5〜300分の早見表つき。">
 <meta property="og:url" content="https://www.nijumaru-drill.com/time-calculation.html">
 <meta property="og:site_name" content="にじゅうまる。算数ドリル">
 <meta property="og:image" content="https://www.nijumaru-drill.com/ogp-default.png">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="150分は何時間？答えは2時間30分｜換算表つき">
-<meta name="twitter:description" content="150分＝2時間30分。100分・120分・180分の換算表と時間の計算のコツ。">
+<meta name="twitter:title" content="分→時間 計算ツール・早見表｜90分・100分・150分は何時間？">
+<meta name="twitter:description" content="90分＝1時間30分、100分＝1時間40分、150分＝2時間30分。分を入力して確かめられる計算ツールと5〜300分の早見表。">
 <meta name="twitter:image" content="https://www.nijumaru-drill.com/ogp-default.png">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -106,44 +122,160 @@ footer a{color:#94A3B8;text-decoration:underline;}
 }</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3034271297570921" crossorigin="anonymous"></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "90分・100分・150分は何時間？分→時間の換算表と計算のしかた【小学3年生】", "datePublished": "2026-05-21", "dateModified": "2026-12-23", "author": {"@type": "Person", "name": "丹羽拓馬", "url": "https://www.nijumaru-drill.com/about.html"}, "publisher": {"@type": "Organization", "name": "にじゅうまる。算数ドリル", "url": "https://www.nijumaru-drill.com/"}, "mainEntityOfPage": "https://www.nijumaru-drill.com/time-calculation.html"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "分→時間 計算ツール・早見表｜90分・100分・150分は何時間？【小学3年生】", "datePublished": "2026-05-21", "dateModified": "2026-12-24", "author": {"@type": "Person", "name": "丹羽拓馬", "url": "https://www.nijumaru-drill.com/about.html"}, "publisher": {"@type": "Organization", "name": "にじゅうまる。算数ドリル", "url": "https://www.nijumaru-drill.com/"}, "mainEntityOfPage": "https://www.nijumaru-drill.com/time-calculation.html"}
 </script>
 </head>
 <body>
 <div class="header">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 12px;"><a href="/" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;"><img src="/logo.png" alt="にじゅうまるドリル" width="28" height="28" style="display:block;"><span style="color:#122A64;font-size:13px;font-weight:800;">にじゅうまるドリル</span></a><nav aria-label="サイトメニュー" style="display:flex;gap:14px;"><a href="/about.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">サイトについて</a><a href="/contact.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">お問い合わせ</a></nav></div>
-  <h1>90分・100分・150分は何時間？時刻と時間の計算</h1>
+  <h1>分→時間 計算ツール・早見表｜90分・100分・150分は何時間？</h1>
 </div>
 <div class="content">
-<p class="byline">公開日: 2026年5月21日｜最終更新: 2026年12月23日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
-<nav class="toc-box" aria-label="目次" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:16px 18px;margin:18px 0;"><div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:8px;">📑 目次</div><ol style="font-size:13px;line-height:1.9;margin:0;padding-left:20px;"><li><a href="#sec-1" style="color:#2563EB;text-decoration:underline;">90分・100分・120分・150分・180分は何時間？換算表</a></li><li><a href="#sec-2" style="color:#2563EB;text-decoration:underline;">150分は何時間？答えと逆の換算</a></li><li><a href="#sec-3" style="color:#2563EB;text-decoration:underline;">まず整理：「時刻」と「時間」は別もの</a></li><li><a href="#sec-4" style="color:#2563EB;text-decoration:underline;">単位の関係と換算表</a></li><li><a href="#sec-5" style="color:#2563EB;text-decoration:underline;">例題と解き方</a></li><li><a href="#sec-6" style="color:#2563EB;text-decoration:underline;">繰り上がり・繰り下がりは「60」で起こる</a></li><li><a href="#sec-7" style="color:#2563EB;text-decoration:underline;">何年生で習う？（学習指導要領での位置づけ）</a></li><li><a href="#sec-8" style="color:#2563EB;text-decoration:underline;">午前・午後と24時間表記</a></li><li><a href="#sec-9" style="color:#2563EB;text-decoration:underline;">家庭でできる練習アイデア</a></li><li><a href="#sec-10" style="color:#2563EB;text-decoration:underline;">よくある誤答例と、家庭での直し方</a></li><li><a href="#sec-11" style="color:#2563EB;text-decoration:underline;">よくある質問</a></li><li><a href="#sec-12" style="color:#2563EB;text-decoration:underline;">まとめ</a></li></ol></nav>
+<p class="byline">公開日: 2026年5月21日｜最終更新: 2026年12月24日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
+<nav class="toc-box" aria-label="目次" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:16px 18px;margin:18px 0;"><div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:8px;">📑 目次</div><ol style="font-size:13px;line-height:1.9;margin:0;padding-left:20px;"><li><a href="#play" style="color:#2563EB;text-decoration:underline;">分→時間 計算ツール（分を入れて確かめる）</a></li><li><a href="#sec-1" style="color:#2563EB;text-decoration:underline;">5〜300分の早見表（5分刻み）</a></li><li><a href="#sec-2" style="color:#2563EB;text-decoration:underline;">150分は何時間？答えと逆の換算</a></li><li><a href="#sec-3" style="color:#2563EB;text-decoration:underline;">まず整理：「時刻」と「時間」は別もの</a></li><li><a href="#sec-4" style="color:#2563EB;text-decoration:underline;">単位の関係と換算表</a></li><li><a href="#sec-5" style="color:#2563EB;text-decoration:underline;">例題と解き方</a></li><li><a href="#sec-6" style="color:#2563EB;text-decoration:underline;">繰り上がり・繰り下がりは「60」で起こる</a></li><li><a href="#sec-7" style="color:#2563EB;text-decoration:underline;">何年生で習う？（学習指導要領での位置づけ）</a></li><li><a href="#sec-8" style="color:#2563EB;text-decoration:underline;">午前・午後と24時間表記</a></li><li><a href="#sec-9" style="color:#2563EB;text-decoration:underline;">家庭でできる練習アイデア</a></li><li><a href="#sec-10" style="color:#2563EB;text-decoration:underline;">よくある誤答例と、家庭での直し方</a></li><li><a href="#sec-11" style="color:#2563EB;text-decoration:underline;">よくある質問</a></li><li><a href="#sec-12" style="color:#2563EB;text-decoration:underline;">まとめ</a></li></ol></nav>
 
 <div class="eyecatch">
   <p><strong>90分 ＝ 1時間30分、100分 ＝ 1時間40分、150分 ＝ 2時間30分</strong>。分を60でわって、商が「時間」、あまりが「分」です（例：100÷60＝1あまり40）。</p>
   <p style="margin-top:8px;">🕐 時間の計算は、ふだんの計算とルールが違う（60進法）ため、小学2・3年生が最初につまずきやすい単元です。よく調べられる換算の答えを先にまとめ、仕組みと計算のコツは順番に解説します。長さ・重さ・かさも含めた一覧は<a href="/tani-kanzan-hyo.html">単位換算表</a>にまとめています。</p>
 </div>
 
-<h2 id="sec-1">90分・100分・120分・150分・180分は何時間？換算表</h2>
-<table class="cv-table">
-  <tr><th>分</th><th>何時間何分</th><th>時間（小数・分数）</th><th>計算</th></tr>
-  <tr><td>30分</td><td><strong>30分</strong></td><td>0.5時間</td><td>30÷60＝0あまり30</td></tr>
-  <tr><td>45分</td><td><strong>45分</strong></td><td>0.75時間</td><td>45÷60＝0あまり45</td></tr>
-  <tr><td>60分</td><td><strong>1時間</strong></td><td>1時間</td><td>60÷60＝1</td></tr>
-  <tr><td>75分</td><td><strong>1時間15分</strong></td><td>1.25時間</td><td>75÷60＝1あまり15</td></tr>
-  <tr><td>90分</td><td><strong>1時間30分</strong></td><td>1.5時間</td><td>90÷60＝1あまり30</td></tr>
-  <tr><td>100分</td><td><strong>1時間40分</strong></td><td>1と2/3時間（約1.67時間）</td><td>100÷60＝1あまり40</td></tr>
-  <tr><td>120分</td><td><strong>2時間</strong></td><td>2時間</td><td>120÷60＝2</td></tr>
-  <tr><td>150分</td><td><strong>2時間30分</strong></td><td>2.5時間</td><td>150÷60＝2あまり30</td></tr>
-  <tr><td>155分</td><td><strong>2時間35分</strong></td><td>約2.58時間</td><td>155÷60＝2あまり35</td></tr>
-  <tr><td>180分</td><td><strong>3時間</strong></td><td>3時間</td><td>180÷60＝3</td></tr>
+
+<div class="time-tool" id="play">
+  <h2>分→時間 計算ツール</h2>
+  <p>調べたい「分」を自由に入れてみましょう。何時間何分か、小数で何時間か、計算式までその場で出ます。スライダーを動かしても確かめられます。</p>
+  <div class="tt-row">
+    <label for="tt-min">分を入れる：</label>
+    <input type="number" id="tt-min" value="100" min="0" max="10000" step="1" inputmode="numeric" aria-label="分">
+    <span style="font-size:15px;font-weight:700;color:#1E3A8A;">分</span>
+    <button type="button" class="tt-btn" data-min="90">90分</button>
+    <button type="button" class="tt-btn" data-min="100">100分</button>
+    <button type="button" class="tt-btn" data-min="150">150分</button>
+  </div>
+  <div class="tt-row">
+    <input type="range" id="tt-slider" min="0" max="300" step="5" value="100" aria-label="分を選ぶスライダー（0〜300分）">
+  </div>
+  <div class="tt-result" id="tt-result" aria-live="polite"></div>
+  <details>
+    <summary>🤔 考えてみよう：85分は何時間何分？</summary>
+    <p style="margin-top:8px;">85÷60＝1あまり25。だから<strong>1時間25分</strong>です。上のツールに85と入れて確かめてみましょう。</p>
+  </details>
+</div>
+<script>
+(function(){
+  var input=document.getElementById('tt-min');
+  var slider=document.getElementById('tt-slider');
+  var out=document.getElementById('tt-result');
+  function fmtDecimal(m){
+    var v=m/60;
+    if(m%3===0){ // 60でわり切れる側（小数でちょうど表せる）
+      var t=(Math.round(v*100)/100).toString();
+      return t+'時間';
+    }
+    return '約'+v.toFixed(2)+'時間';
+  }
+  function render(){
+    var raw=String(input.value).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}).trim();
+    if(raw===''||!/^\d+$/.test(raw)){
+      out.innerHTML='0以上の整数の「分」を入れてね。';
+      return;
+    }
+    var m=parseInt(raw,10);
+    if(m>10000){ out.innerHTML='10000分までで入れてね。'; return; }
+    var h=Math.floor(m/60), r=m%60;
+    var hm = h===0 ? r+'分' : (r===0 ? h+'時間' : h+'時間'+r+'分');
+    var formula = r===0 ? m+'÷60＝'+h : m+'÷60＝'+h+'あまり'+r;
+    out.innerHTML='<span class="tt-big">'+m+'分 ＝ '+hm+'</span><br>'
+      +'小数で表すと <strong>'+fmtDecimal(m)+'</strong><br>'
+      +'計算式：<strong>'+formula+'</strong>（商が「時間」、あまりが「分」）';
+    if(m<=300){ slider.value=m; }
+  }
+  input.addEventListener('input',render);
+  slider.addEventListener('input',function(){ input.value=slider.value; render(); });
+  var btns=document.querySelectorAll('.time-tool .tt-btn');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){ input.value=this.getAttribute('data-min'); render(); });
+  }
+  render();
+})();
+</script>
+
+<h2 id="sec-1">5〜300分の早見表（5分刻み）</h2>
+<p>よく調べられる分を、5分刻みでまとめました。90分・100分・150分は色つきです。表にない分は、上の計算ツールで確かめられます。</p>
+<div class="hayamihyo-grid">
+<table class="cv-table"><tr><th>分</th><th>何時間何分</th><th>小数</th></tr>
+<tr><td>5分</td><td><strong>5分</strong></td><td>約0.08時間</td></tr>
+<tr><td>10分</td><td><strong>10分</strong></td><td>約0.17時間</td></tr>
+<tr><td>15分</td><td><strong>15分</strong></td><td>0.25時間</td></tr>
+<tr><td>20分</td><td><strong>20分</strong></td><td>約0.33時間</td></tr>
+<tr><td>25分</td><td><strong>25分</strong></td><td>約0.42時間</td></tr>
+<tr><td>30分</td><td><strong>30分</strong></td><td>0.5時間</td></tr>
+<tr><td>35分</td><td><strong>35分</strong></td><td>約0.58時間</td></tr>
+<tr><td>40分</td><td><strong>40分</strong></td><td>約0.67時間</td></tr>
+<tr><td>45分</td><td><strong>45分</strong></td><td>0.75時間</td></tr>
+<tr><td>50分</td><td><strong>50分</strong></td><td>約0.83時間</td></tr>
+<tr><td>55分</td><td><strong>55分</strong></td><td>約0.92時間</td></tr>
+<tr><td>60分</td><td><strong>1時間</strong></td><td>1時間</td></tr>
+<tr><td>65分</td><td><strong>1時間5分</strong></td><td>約1.08時間</td></tr>
+<tr><td>70分</td><td><strong>1時間10分</strong></td><td>約1.17時間</td></tr>
+<tr><td>75分</td><td><strong>1時間15分</strong></td><td>1.25時間</td></tr>
+<tr><td>80分</td><td><strong>1時間20分</strong></td><td>約1.33時間</td></tr>
+<tr><td>85分</td><td><strong>1時間25分</strong></td><td>約1.42時間</td></tr>
+<tr class="hl"><td>90分</td><td><strong>1時間30分</strong></td><td>1.5時間</td></tr>
+<tr><td>95分</td><td><strong>1時間35分</strong></td><td>約1.58時間</td></tr>
+<tr class="hl"><td>100分</td><td><strong>1時間40分</strong></td><td>約1.67時間</td></tr>
 </table>
+<table class="cv-table"><tr><th>分</th><th>何時間何分</th><th>小数</th></tr>
+<tr><td>105分</td><td><strong>1時間45分</strong></td><td>1.75時間</td></tr>
+<tr><td>110分</td><td><strong>1時間50分</strong></td><td>約1.83時間</td></tr>
+<tr><td>115分</td><td><strong>1時間55分</strong></td><td>約1.92時間</td></tr>
+<tr><td>120分</td><td><strong>2時間</strong></td><td>2時間</td></tr>
+<tr><td>125分</td><td><strong>2時間5分</strong></td><td>約2.08時間</td></tr>
+<tr><td>130分</td><td><strong>2時間10分</strong></td><td>約2.17時間</td></tr>
+<tr><td>135分</td><td><strong>2時間15分</strong></td><td>2.25時間</td></tr>
+<tr><td>140分</td><td><strong>2時間20分</strong></td><td>約2.33時間</td></tr>
+<tr><td>145分</td><td><strong>2時間25分</strong></td><td>約2.42時間</td></tr>
+<tr class="hl"><td>150分</td><td><strong>2時間30分</strong></td><td>2.5時間</td></tr>
+<tr><td>155分</td><td><strong>2時間35分</strong></td><td>約2.58時間</td></tr>
+<tr><td>160分</td><td><strong>2時間40分</strong></td><td>約2.67時間</td></tr>
+<tr><td>165分</td><td><strong>2時間45分</strong></td><td>2.75時間</td></tr>
+<tr><td>170分</td><td><strong>2時間50分</strong></td><td>約2.83時間</td></tr>
+<tr><td>175分</td><td><strong>2時間55分</strong></td><td>約2.92時間</td></tr>
+<tr><td>180分</td><td><strong>3時間</strong></td><td>3時間</td></tr>
+<tr><td>185分</td><td><strong>3時間5分</strong></td><td>約3.08時間</td></tr>
+<tr><td>190分</td><td><strong>3時間10分</strong></td><td>約3.17時間</td></tr>
+<tr><td>195分</td><td><strong>3時間15分</strong></td><td>3.25時間</td></tr>
+<tr><td>200分</td><td><strong>3時間20分</strong></td><td>約3.33時間</td></tr>
+</table>
+<table class="cv-table"><tr><th>分</th><th>何時間何分</th><th>小数</th></tr>
+<tr><td>205分</td><td><strong>3時間25分</strong></td><td>約3.42時間</td></tr>
+<tr><td>210分</td><td><strong>3時間30分</strong></td><td>3.5時間</td></tr>
+<tr><td>215分</td><td><strong>3時間35分</strong></td><td>約3.58時間</td></tr>
+<tr><td>220分</td><td><strong>3時間40分</strong></td><td>約3.67時間</td></tr>
+<tr><td>225分</td><td><strong>3時間45分</strong></td><td>3.75時間</td></tr>
+<tr><td>230分</td><td><strong>3時間50分</strong></td><td>約3.83時間</td></tr>
+<tr><td>235分</td><td><strong>3時間55分</strong></td><td>約3.92時間</td></tr>
+<tr><td>240分</td><td><strong>4時間</strong></td><td>4時間</td></tr>
+<tr><td>245分</td><td><strong>4時間5分</strong></td><td>約4.08時間</td></tr>
+<tr><td>250分</td><td><strong>4時間10分</strong></td><td>約4.17時間</td></tr>
+<tr><td>255分</td><td><strong>4時間15分</strong></td><td>4.25時間</td></tr>
+<tr><td>260分</td><td><strong>4時間20分</strong></td><td>約4.33時間</td></tr>
+<tr><td>265分</td><td><strong>4時間25分</strong></td><td>約4.42時間</td></tr>
+<tr><td>270分</td><td><strong>4時間30分</strong></td><td>4.5時間</td></tr>
+<tr><td>275分</td><td><strong>4時間35分</strong></td><td>約4.58時間</td></tr>
+<tr><td>280分</td><td><strong>4時間40分</strong></td><td>約4.67時間</td></tr>
+<tr><td>285分</td><td><strong>4時間45分</strong></td><td>4.75時間</td></tr>
+<tr><td>290分</td><td><strong>4時間50分</strong></td><td>約4.83時間</td></tr>
+<tr><td>295分</td><td><strong>4時間55分</strong></td><td>約4.92時間</td></tr>
+<tr><td>300分</td><td><strong>5時間</strong></td><td>5時間</td></tr>
+</table>
+</div>
 <p>「2.5時間」の0.5は、1時間（60分）の半分＝30分のことです。2.5時間を「2時間50分」と読まないよう注意しましょう。100分のように60でわり切れない場合は、小数では割り切れないので、「1時間40分」と書くか分数で表します。</p>
 
 
 <h2 id="sec-2">150分は何時間？答えと逆の換算</h2>
 <div class="answer-box">
   <p><strong>150分 ＝ 2時間30分</strong></p>
-  <p>1時間＝60分なので、150÷60＝2 あまり30。60分のまとまりが2つで2時間、あまりが30分。だから<strong>2時間30分</strong>です。ほかの分も考え方は同じで、<strong>分を60でわって「商が時間・あまりが分」</strong>です（上の換算表を参照）。</p>
+  <p>1時間＝60分なので、150÷60＝2 あまり30。60分のまとまりが2つで2時間、あまりが30分。だから<strong>2時間30分</strong>です。ほかの分も考え方は同じで、<strong>分を60でわって「商が時間・あまりが分」</strong>です（上の早見表を参照）。</p>
 </div>
 <p>逆に「時間→分」「分→秒」は<strong>60をかけます</strong>（2時間30分＝2×60＋30＝150分、3分＝60×3＝180秒）。ポイントは「10や100ではなく、60のかたまりで考える」ことです。</p>
 
@@ -174,7 +306,7 @@ footer a{color:#94A3B8;text-decoration:underline;}
   <tr><td>200秒</td><td>3分20秒</td></tr>
   <tr><td>300秒</td><td>5分</td></tr>
 </table>
-<p>分→時間の換算は、このページ冒頭の換算表にまとめています。</p>
+<p>分→時間の換算は、このページ冒頭の計算ツールと早見表にまとめています。</p>
 <div class="tip-box">
   <p>💡 ポイントは「60のかたまりを探す」こと。100分なら「60分（1時間）を1つ取り出して、残り40分」。10や100で区切るふだんの計算とここが違います。</p>
 </div>
