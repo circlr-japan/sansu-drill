@@ -345,7 +345,7 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text
     <!-- 今日のドリルとは -->
     <section style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:16px 18px;margin-bottom:14px;">
       <h2 style="font-size:16px;font-weight:700;color:#122A64;margin-bottom:8px;">今日のドリルとは</h2>
-      <p style="font-size:13.5px;color:#334155;line-height:1.9;margin-bottom:10px;">「今日のドリル」は、その日の分の計算問題40問を1セットにした、毎日続けるための無料ドリルです。学年と難易度を選んで始めると、その学年の学習内容に沿った問題が出題され、解き終わるとその場で採点されます。問題は日ごとに作られるので、同じ問題の繰り返しにはなりません。</p>
+      <p style="font-size:13.5px;color:#334155;line-height:1.9;margin-bottom:10px;">「今日のドリル」は、その日の分の計算問題40問を1セットにした、毎日続けるための無料ドリルです。学年と難易度を選んで始めると、その学年の学習内容に沿った問題が出題され、解き終わるとその場で採点されます。毎日40問の計算に挑戦できます。学年や難易度によっては、同じ式が何度か出ます。2回目は、前よりすらすら解けるか試してみましょう。</p>
       <p style="font-size:13.5px;color:#334155;line-height:1.9;margin:0;">取り組んだ日はカレンダーにスタンプがつきます。印刷もアプリのインストールも不要で、スマホ・タブレット・パソコンのブラウザだけで使えます。</p>
     </section>
 
@@ -441,7 +441,9 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text
   </div>
   <div class="questions-wrap" id="qWrap"></div>
   <div class="submit-bar">
-    <button class="btn-submit" id="btnSubmit" onclick="submitDrill()">採点する</button>
+    <div id="submitHint" style="font-size:13px;color:#475569;text-align:center;margin-bottom:8px;">1問以上答えると採点できるよ</div>
+    <div id="submitConfirm" style="display:none;font-size:14px;color:#1E293B;line-height:1.7;text-align:center;margin-bottom:10px;"></div>
+    <button class="btn-submit" id="btnSubmit" onclick="submitDrill()" disabled>採点する</button>
   </div>
 </div>
 
@@ -574,7 +576,7 @@ const KEY_DONE = d => 'daily_done_'+d;
 let grade = parseInt(localStorage.getItem(KEY_G)||'1',10);
 let diff  = localStorage.getItem(KEY_D)||'normal';
 let freq  = parseInt(localStorage.getItem(KEY_F)||'1',10);
-let questions=[], startTime=0, timerInt=null;
+let questions=[], startTime=0, timerInt=null, drillSubmitted=false;
 let calYear = new Date().getFullYear();
 let calMonth = new Date().getMonth();
 
@@ -665,6 +667,7 @@ function genQuestions(){
 
 function startDrill(){
   if(!canDo())return;
+  drillSubmitted=false;
   questions=genQuestions();
   startTime=Date.now();
   renderDrill();
@@ -743,14 +746,34 @@ function renderDrill(){
   updateProg();
 }
 
-function updateProg(){
+function countAnswered(){
   let filled=0;
   questions.forEach((_,i)=>{
     const v=getUserAns(i);
     if(v&&v.trim()!=='')filled++;
   });
+  return filled;
+}
+function updateProg(){
+  const filled=countAnswered();
   document.getElementById('drillProgress').textContent=`${filled}/${TOTAL}`;
   document.getElementById('drillBar').style.width=`${(filled/TOTAL)*100}%`;
+  const btn=document.getElementById('btnSubmit');
+  if(btn&&!drillSubmitted)btn.disabled=filled===0;
+  const hint=document.getElementById('submitHint');
+  if(hint)hint.style.display=filled===0?'block':'none';
+}
+function continueDrill(){
+  const c=document.getElementById('submitConfirm');
+  if(c){c.style.display='none';c.innerHTML='';}
+  for(let i=0;i<questions.length;i++){
+    const v=getUserAns(i);
+    if(!v||v.trim()===''){
+      const el=document.getElementById('ans_'+i)||document.getElementById('ans_'+i+'_n')||document.getElementById('ans_'+i+'_l');
+      if(el){el.focus();el.scrollIntoView({behavior:'smooth',block:'center'});}
+      break;
+    }
+  }
 }
 
 // Enterキーで次へ
@@ -759,7 +782,7 @@ function handleEnterFrac(e,i,p){if(e.key==='Enter'){e.preventDefault();if(p==='n
 function handleEnterRatio(e,i,p){if(e.key==='Enter'){e.preventDefault();if(p==='l'){document.getElementById('ans_'+i+'_r')?.focus();}else focusNext(i);}}
 function focusNext(i){
   if(i+1>=TOTAL)return;
-  const next=document.getElementById('ans_'+(i+1))||document.getElementById('ans_'+(i+1)+'_n');
+  const next=document.getElementById('ans_'+(i+1))||document.getElementById('ans_'+(i+1)+'_n')||document.getElementById('ans_'+(i+1)+'_l');
   if(next){next.focus();next.scrollIntoView({behavior:'smooth',block:'center'});}
 }
 
@@ -813,7 +836,20 @@ function gradeAns(user,correct){
 // ============================================================
 // 採点
 // ============================================================
-function submitDrill(){
+function submitDrill(force){
+  if(drillSubmitted)return;
+  const answered=countAnswered();
+  if(answered===0){updateProg();return;}
+  if(answered<TOTAL&&!force){
+    const c=document.getElementById('submitConfirm');
+    if(c){
+      c.innerHTML=`あと${TOTAL-answered}問、まだ答えていないよ。今採点すると、今日のドリルはここで終わるよ。<br><button type="button" onclick="continueDrill()" style="margin:8px 6px 0;padding:10px 18px;border:none;border-radius:10px;background:#122A64;color:#fff;font-weight:700;cursor:pointer;">続きを解く</button><button type="button" onclick="submitDrill(true)" style="margin:8px 6px 0;padding:10px 18px;border:2px solid #122A64;border-radius:10px;background:#fff;color:#122A64;font-weight:700;cursor:pointer;">このまま採点する</button>`;
+      c.style.display='block';
+      c.querySelector('button')?.focus();
+    }
+    return;
+  }
+  drillSubmitted=true;
   clearInterval(timerInt);
   const btn=document.getElementById('btnSubmit');
   btn.disabled=true;btn.textContent='採点中...';

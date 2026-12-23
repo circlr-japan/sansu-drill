@@ -42,7 +42,7 @@ function makeEl() {
     querySelector: () => makeEl(),
     querySelectorAll: () => [],
     appendChild(c) { this.children.push(c); return c; },
-    scrollIntoView() {},
+    scrollIntoView() {}, focus() {},
   };
 }
 
@@ -64,11 +64,13 @@ for (const file of files) {
     ? extractFn(html, 'isFracAnswer') + extractFn(html, 'isRatioAnswer') +
       extractFn(html, 'submitQuiz') + extractFn(html, 'showResult')
     : extractFn(html, 'isFracAnswer') + extractFn(html, 'isRatioAnswer') +
-      extractFn(html, 'getUserAns') + extractFn(html, 'submitDrill');
+      extractFn(html, 'getUserAns') + extractFn(html, 'countAnswered') +
+      extractFn(html, 'updateProg') + extractFn(html, 'continueDrill') +
+      extractFn(html, 'submitDrill');
   // 採点・表示が参照する画面側の状態と、表示以外の副作用のスタブ
   const prelude = `
     let questions = [], currentGrade = 1, elapsedSeconds = 60, rankingRegistered = false;
-    let TOTAL = 1, startTime = Date.now(), TODAY = '2026-12-23', timerInt = null;
+    let TOTAL = 1, startTime = Date.now(), TODAY = '2026-12-23', timerInt = null, drillSubmitted = false;
     const document = {
       getElementById(id) {
         if (id in state.fields) return state.fields[id];
@@ -85,7 +87,7 @@ for (const file of files) {
     const _fetchRankTimes = () => Promise.resolve(null);
     const savePersonalRecord = () => ({ last: null, best: null });
     const showReportCard = () => {}, _saveTodayRecord = () => {}, _updateParentReport = () => {};
-    const addDone = () => {}, saveStamp = () => {}, getDone = () => 1;
+    const addDone = () => { state.doneCount=(state.doneCount||0)+1; }, saveStamp = () => { state.stampCount=(state.stampCount||0)+1; }, getDone = () => state.doneCount||0;
     const clearInterval = () => {};
     const setTimeout = (fn) => { fn(); return 0; };
     ${isDrill ? '' : 'const showResult = (score, ok, ng, elapsed, results) => { state.captured = { score, ok, ng, results }; };'}
@@ -95,10 +97,23 @@ for (const file of files) {
   new Function('ctx', 'state', prelude + util + grades + check + gradeFn + flowFns +
     `ctx.GRADES=GRADES; ctx.grade=${gradeFnName}; ctx.check=${checkFnName};
      ctx.runCase=(q, fields)=>{
-       questions=[q]; state.fields=fields; state.elements={}; state.captured=null;
+       questions=[q]; TOTAL=1; drillSubmitted=false; state.fields=fields; state.elements={}; state.captured=null; state.doneCount=0; state.stampCount=0;
        ${isDrill ? 'submitQuiz();' : 'submitDrill();'}
        return { captured: state.captured, elements: state.elements };
-     };`)(ctx, state);
+     };
+     ctx.dailyGuard=(answered,total,mode)=>{
+         TOTAL=total; drillSubmitted=false; state.captured=null; state.doneCount=0; state.stampCount=0;
+         questions=Array.from({length:total},(_,i)=>({q:'q'+i,a:42,type:'テスト'}));
+         state.fields={}; state.elements={};
+         for(let i=0;i<answered;i++)state.fields['ans_'+i]={value:i===0?'0':'42'};
+         // 片側入力は未回答: 最初の未回答を分数片側にしても数えないことは別ケースで確認
+         if(mode==='submit')submitDrill();
+         else if(mode==='continue'){submitDrill(); state.confirmBefore=state.elements.submitConfirm?.innerHTML||''; continueDrill();}
+         else if(mode==='force'){submitDrill(); submitDrill(true); submitDrill(true);}
+         else if(mode==='double'){submitDrill(); submitDrill();}
+         return {captured:state.captured,done:state.doneCount,stamp:state.stampCount,
+           confirm:state.confirmBefore||state.elements.submitConfirm?.innerHTML||'',confirmDisplay:state.elements.submitConfirm?.style?.display||''};
+       };`)(ctx, state);
 
   console.log(`\n=== ${file} ===`);
   for (let g = 1; g <= 6; g++) {
@@ -274,14 +289,31 @@ for (const file of files) {
       const r = captured?.results?.[0] || {};
       shown = elements.qr0?.textContent || '';
       const expShown = ok ? '✓ 正解' : `✗ 正解: ${correct}（${expNote}）`;
-      pass = r.user === expUser && r.ok === ok && r.note === expNote &&
-        shown === expShown && captured.score === (ok ? 100 : 0);
+      // daily は0問回答では採点自体が走らない（記録しない）のが新仕様
+      pass = expUser === ''
+        ? captured === null
+        : r.user === expUser && r.ok === ok && r.note === expNote &&
+          shown === expShown && captured.score === (ok ? 100 : 0);
     }
     const shownText = shown.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
     console.log(`入力→採点 ${name}: ${ok ? '正解' : '不正解'}「${expNote}」表示「${shownText}」 ${pass ? 'OK' : 'NG'}`);
     if (!pass) { flowFail++; totalFail++; }
   }
   console.log(`入力→採点: ${flowCases.length}件 失敗${flowFail}件`);
+  if (!isDrill) {
+    const guardCases = [
+      ['0問 submit', ctx.dailyGuard(0,40,'submit'), r=>r.captured===null&&r.done===0&&r.stamp===0],
+      ['1問 続きを解く', ctx.dailyGuard(1,40,'continue'), r=>r.captured===null&&r.done===0&&r.stamp===0&&r.confirm.includes('あと39問')&&r.confirm.indexOf('続きを解く')<r.confirm.indexOf('このまま採点する')],
+      ['39問 続きを解く', ctx.dailyGuard(39,40,'continue'), r=>r.captured===null&&r.done===0&&r.confirm.includes('あと1問')],
+      ['1問 このまま採点（連打含む）', ctx.dailyGuard(1,40,'force'), r=>r.captured!==null&&r.done===1&&r.stamp===1],
+      ['40問 採点連打', ctx.dailyGuard(40,40,'double'), r=>r.captured!==null&&r.captured.ok===39&&r.done===1&&r.stamp===1],
+    ];
+    for (const [name,r,check] of guardCases) {
+      const pass=check(r);
+      console.log(`daily誤採点防止 ${name}: done=${r.done} stamp=${r.stamp} captured=${r.captured?'あり':'なし'} ${pass?'OK':'NG'}`);
+      if(!pass)totalFail++;
+    }
+  }
 }
 // 毎日ドリルの自動約分回帰: getUserAns が分数を約分して返さないこと
 {
