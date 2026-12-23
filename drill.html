@@ -1328,7 +1328,7 @@ const GRADES={
     hard:[
       ()=>{const a=rnd(11,29)/10,b=rnd(11,29)/10;return{q:`${a.toFixed(1)} × ${b.toFixed(1)} ＝`,a:+(a*b).toFixed(2),type:'小数の乗法'};},
       ()=>{const b=rnd(3,9),q=rnd(5,15);return{q:`${+(b*q*1.5).toFixed(1)} ÷ ${b} ＝`,a:+(q*1.5).toFixed(1),type:'小数の除法'};},
-      ()=>{const d1=rnd(3,6),d2=rnd(3,6),n1=rnd(1,d1-1),n2=rnd(1,d2-1),lcm=d1*d2/gcd(d1,d2);return{q:`${n1}/${d1} ＋ ${n2}/${d2} ＝`,a:fracStr(n1*(lcm/d1)+n2*(lcm/d2),lcm),type:'通分'};},
+      ()=>{const d1=rnd(3,6),cands=[3,4,5,6].filter(d=>d!==d1),d2=cands[rnd(0,cands.length-1)],n1=rnd(1,d1-1),n2=rnd(1,d2-1),lcm=d1*d2/gcd(d1,d2);return{q:`${n1}/${d1} ＋ ${n2}/${d2} ＝`,a:fracStr(n1*(lcm/d1)+n2*(lcm/d2),lcm),type:'通分'};},
       ()=>{const p=rnd(1,10)*5,base=rnd(2,20)*100;return{q:`${base}円の${p}% は何円ですか？`,a:base*p/100,type:'割合'};},
       ()=>{const a=rnd(5,12),b=rnd(5,12),c=rnd(5,12);return{q:`縦${a}cm、横${b}cm、高さ${c}cm の直方体の体積は何cm³ですか？`,a:a*b*c,type:'体積'};},
       ()=>{const v=rnd(3,12)*5,t=rnd(2,6);return{q:`${v*t}km の道のりを時速${v}km で進むと、何時間かかりますか？`,a:t,type:'速さ'};}
@@ -1838,7 +1838,7 @@ function gradeAnswer(user,correct){
     if(!ur)return {ok:false,note:'計算を見直そう'};
     if(+ur[1]*+cr[2]!==+cr[1]*+ur[2])return {ok:false,note:'計算を見直そう'};
     if(+ur[1]===+cr[1]&&+ur[2]===+cr[2])return {ok:true,note:'正解'};
-    return {ok:false,note:'値は合っています。約分しよう'};
+    return {ok:false,note:'同じ比になっています。左右を同じ数でわって、もっと簡単な比にしよう！'};
   }
   const ok=checkAnswer(user,correct);
   return {ok:ok,note:ok?'正解':'計算を見直そう'};

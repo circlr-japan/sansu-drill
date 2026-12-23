@@ -120,6 +120,20 @@ for (const file of files) {
               if (q.a !== a - b) bad('繰り下がり答え不一致', q);
             }
           }
+          // 通分条件: 左右の分母が必ず異なる（同分母0件）＋問題文から検算
+          if (q.type === '通分') {
+            const m = q.q.match(/^(\d+)\/(\d+) ＋ (\d+)\/(\d+) ＝$/);
+            if (!m) bad('通分形式', q);
+            else {
+              const n1=+m[1], d1=+m[2], n2=+m[3], d2=+m[4];
+              if (d1 === d2) bad('通分同分母', q);
+              if (!(d1>=3&&d1<=6&&d2>=3&&d2<=6&&n1>=1&&n1<d1&&n2>=1&&n2<d2)) bad('通分範囲違反', q);
+              const gg=(x,y)=>y===0?x:gg(y,x%y);
+              const lcm=d1*d2/gg(d1,d2), num=n1*(lcm/d1)+n2*(lcm/d2), g2=gg(num,lcm);
+              const exp = (lcm/g2===1) ? String(num/g2) : `${num/g2}/${lcm/g2}`;
+              if (String(q.a) !== exp) bad('通分検算不一致', {q:q.q,a:q.a,exp});
+            }
+          }
           // 正解が正解になる / 誤答が不正解 / 未回答が不正解
           if (!ctx.grade(String(q.a), String(q.a)).ok) bad('正解が不正解扱い', q);
           if (ctx.grade('', String(q.a)).ok) bad('未回答が正解扱い', q);
@@ -150,7 +164,14 @@ for (const file of files) {
     ['', '2/3', false, null],
     ['0.5', '0.5', true, '正解'],
     ['0.6', '0.5', false, null],
-    ['2：4', '1：2', false, '値は合っています。約分しよう'],
+    ['2：4', '1：2', false, '同じ比になっています。左右を同じ数でわって、もっと簡単な比にしよう！'],
+    ['2：3', '2：3', true, '正解'],
+    ['２：３', '2：3', true, '正解'],
+    ['4：6', '2：3', false, '同じ比になっています。左右を同じ数でわって、もっと簡単な比にしよう！'],
+    ['4：5', '2：3', false, '計算を見直そう'],
+    ['0：0', '2：3', false, '比に0は使えないよ。1以上の数で書こう'],
+    ['0：3', '2：3', false, '比に0は使えないよ。1以上の数で書こう'],
+    ['2：0', '2：3', false, '比に0は使えないよ。1以上の数で書こう'],
     ['0：0', '1：2', false, '比に0は使えないよ。1以上の数で書こう'],
     ['0：2', '1：2', false, '比に0は使えないよ。1以上の数で書こう'],
     ['1：0', '1：2', false, '比に0は使えないよ。1以上の数で書こう'],
@@ -175,6 +196,7 @@ for (const file of files) {
   const ratio = (l, r) => ({ ans_0_l: F(l), ans_0_r: F(r) });
   const NOTE_OK = '正解', NOTE_RETRY = '計算を見直そう';
   const NOTE_REDUCE = '値は合っています。約分しよう';
+  const NOTE_RATIO_REDUCE = '同じ比になっています。左右を同じ数でわって、もっと簡単な比にしよう！';
   const NOTE_EMPTY = '未回答です。答えを入れてみよう';
   const NOTE_RATIO0 = '比に0は使えないよ。1以上の数で書こう';
   const flowCases = [
@@ -211,8 +233,12 @@ for (const file of files) {
     // 比（左・右を別欄に入力。正解は生成器と同じ全角コロン表記）
     ['比 1:2正解', '1：2', ratio('1', '2'), true, NOTE_OK,
       { drill: '1：2', daily: '1:2' }],
-    ['比 2:4約分促し', '1：2', ratio('2', '4'), false, NOTE_REDUCE,
+    ['比 2:4簡単化促し', '1：2', ratio('2', '4'), false, NOTE_RATIO_REDUCE,
       { drill: '2：4', daily: '2:4' }],
+    ['比 2:3正解', '2：3', ratio('2', '3'), true, NOTE_OK,
+      { drill: '2：3', daily: '2:3' }],
+    ['比 4:6簡単化促し', '2：3', ratio('4', '6'), false, NOTE_RATIO_REDUCE,
+      { drill: '4：6', daily: '4:6' }],
     ['比 誤答', '1：2', ratio('1', '3'), false, NOTE_RETRY,
       { drill: '1：3', daily: '1:3' }],
     ['比 0:0無効', '1：2', ratio('0', '0'), false, NOTE_RATIO0,
