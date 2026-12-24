@@ -11,8 +11,8 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>四捨五入のやり方・がい数の求め方【小学4年生】切り上げ・切り捨て・以上以下未満も解説 | にじゅうまる。</title>
-<meta name="description" content="四捨五入のやり方とがい数の求め方を小学4年生向けに解説。「千の位までのがい数」「上から2桁のがい数」の例題、切り上げ・切り捨てとの使い分け、繰り上げとの違い、以上・以下・未満の範囲まで紹介｜にじゅうまる。算数ドリル">
+<title>切り上げとは？切り捨て・四捨五入の違いと計算ツール【小学4年生】 | にじゅうまる。</title>
+<meta name="description" content="切り上げとは、残す位より下が0でなければ残す位を1増やして下を0にすること。切り捨て・四捨五入との違いを表と例題で解説し、数と位を選ぶと3つの結果が出る計算ツール付き【小学4年生】｜にじゅうまる。算数ドリル">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.nijumaru-drill.com/gaisuu-shishagoonyuu-guide.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,18 +54,29 @@ footer a{color:#94A3B8;text-decoration:underline;}
 .ref-box ul{font-size:12px;color:#64748B;margin-bottom:0;padding-left:18px;}
 .ref-box li{margin-bottom:5px;}
 .ref-box a{color:#2563EB;}
+
+.calc-tool{background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border:2px solid #93C5FD;border-radius:14px;padding:20px;margin:0 0 28px;box-sizing:border-box;max-width:100%;}
+.calc-tool h2{margin-top:0;border-left-color:#2563EB;}
+.calc-tool .ct-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0;}
+.calc-tool label{font-size:14px;font-weight:700;color:#1E3A8A;}
+.calc-tool input,.calc-tool select{font-size:20px;font-weight:700;width:110px;max-width:100%;padding:8px 10px;border:2px solid #2563EB;border-radius:10px;text-align:center;color:#122A64;background:#fff;box-sizing:border-box;}
+.calc-tool select{width:auto;font-size:16px;}
+.calc-tool .ct-result{background:#fff;border-radius:10px;padding:14px 16px;font-size:15px;color:#1E293B;line-height:1.9;overflow-wrap:anywhere;}
+.calc-tool .ct-big{font-size:21px;font-weight:700;color:#122A64;}
+.calc-tool details{margin-top:12px;font-size:14px;color:#374151;}
+.calc-tool summary{cursor:pointer;font-weight:700;color:#1E40AF;}
 </style>
 <script>if(location.hostname==="nijumaru-drill.com"){location.replace("https://www.nijumaru-drill.com"+location.pathname+location.search+location.hash);}</script>
 <meta property="og:type" content="article">
-<meta property="og:title" content="四捨五入のやり方・がい数の求め方【小学4年生】切り上げ・切り捨て・以上以下未満も解説">
-<meta property="og:description" content="四捨五入のやり方、切り上げ・切り捨てとの使い分け、以上・以下・未満の範囲まで例題つきで解説。">
+<meta property="og:title" content="切り上げとは？切り捨て・四捨五入の違いと計算ツール【小学4年生】">
+<meta property="og:description" content="切り上げとは、残す位より下が0でなければ残す位を1増やして下を0にすること。切り捨て・四捨五入との違いを表と例題で解説し、数と位を選ぶと3つの結果が出る計算ツール付き【小学4年生】｜にじゅうまる。算数ドリル">
 <meta property="og:url" content="https://www.nijumaru-drill.com/gaisuu-shishagoonyuu-guide.html">
 <meta property="og:site_name" content="にじゅうまる。算数ドリル">
 <meta property="og:image" content="https://www.nijumaru-drill.com/ogp-default.png">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="がい数と四捨五入【小学4年生】">
-<meta name="twitter:description" content="四捨五入・切り上げ・切り捨ての使い分けと以上以下未満を例題つきで解説。">
+<meta name="twitter:title" content="切り上げとは？切り捨て・四捨五入の違いと計算ツール【小学4年生】">
+<meta name="twitter:description" content="切り上げとは、残す位より下が0でなければ残す位を1増やして下を0にすること。切り捨て・四捨五入との違いを表と例題で解説し、数と位を選ぶと3つの結果が出る計算ツール付き【小学4年生】｜にじゅうまる。算数ドリル">
 <meta name="twitter:image" content="https://www.nijumaru-drill.com/ogp-default.png">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -97,18 +108,47 @@ footer a{color:#94A3B8;text-decoration:underline;}
     }
   ]
 }</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "四捨五入のやり方・がい数の求め方【小学4年生】切り上げ・切り捨て・以上以下未満も解説", "datePublished": "2026-07-13", "dateModified": "2026-12-23", "author": {"@type": "Person", "name": "丹羽拓馬", "url": "https://www.nijumaru-drill.com/about.html"}, "publisher": {"@type": "Organization", "name": "にじゅうまる。算数ドリル", "url": "https://www.nijumaru-drill.com/"}, "mainEntityOfPage": "https://www.nijumaru-drill.com/gaisuu-shishagoonyuu-guide.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "切り上げとは？切り捨て・四捨五入の違い【小学4年生】", "datePublished": "2026-07-13", "dateModified": "2026-12-24", "author": {"@type": "Person", "name": "丹羽拓馬", "url": "https://www.nijumaru-drill.com/about.html"}, "publisher": {"@type": "Organization", "name": "にじゅうまる。算数ドリル", "url": "https://www.nijumaru-drill.com/"}, "mainEntityOfPage": "https://www.nijumaru-drill.com/gaisuu-shishagoonyuu-guide.html"}</script>
 </head>
 <body>
 <div class="header">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 12px;"><a href="/" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;"><img src="/logo.png" alt="にじゅうまるドリル" width="28" height="28" style="display:block;"><span style="color:#122A64;font-size:13px;font-weight:800;">にじゅうまるドリル</span></a><nav aria-label="サイトメニュー" style="display:flex;gap:14px;"><a href="/about.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">サイトについて</a><a href="/contact.html" style="color:#6B5A2E;font-size:12px;font-weight:700;text-decoration:underline;display:inline-block;padding:8px 2px;">お問い合わせ</a></nav></div>
-  <h1>四捨五入のやり方・がい数の求め方｜切り上げ・切り捨ての使い分け</h1>
+  <h1>切り上げとは？切り捨て・四捨五入の違い【小学4年生】</h1>
 </div>
 <div class="content">
-<p class="byline">公開日: 2026年7月13日｜最終更新: 2026年12月23日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
+<p class="byline">公開日: 2026年7月13日｜最終更新: 2026年12月24日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
 <div class="eyecatch">
   <p>📊 「千の位までのがい数」と言われたとき、見るのは千の位の数字か、その1つ下か。がい数（小学4年生）でつまずきやすいのは四捨五入の計算より、この「どの位を見るか」の読み取りです。まず「繰り上げ」と「切り上げ」の違いから確かめ、言い方のパターンを整理します。商を四捨五入する場面は<a href="/syousuu-warizan.html" style="color:#2563EB;">小数のわり算の筆算</a>に、がい数を資料の読み取りで使う場面は<a href="/data-katsuyou-guide.html" style="color:#2563EB;">データの活用</a>にあります。</p>
 </div>
+
+<div class="calc-tool" id="play">
+<h2>切り上げ・切り捨て・四捨五入 計算ツール</h2>
+<p><strong>切り上げ</strong>は、残す位より下が0でなければ残す位を1増やして下を0にすること。<strong>切り捨て</strong>は下をすべて0にすること。<strong>四捨五入</strong>は1つ下の位が0〜4なら切り捨て、5〜9なら切り上げです。</p>
+<div class="ct-row">
+<label for="gai-val">数：</label><input type="text" id="gai-val" value="1234" inputmode="numeric" aria-label="がい数にする数">
+<label for="gai-place">残す位：</label>
+<select id="gai-place"><option value="10">十の位まで</option><option value="100" selected>百の位まで</option><option value="1000">千の位まで</option><option value="10000">一万の位まで</option></select>
+</div>
+<div class="ct-result" id="gai-result" aria-live="polite"></div>
+<details><summary>🤔 考えてみよう：3872を百の位まで切り上げると？切り捨て・四捨五入では？</summary>
+<p style="margin-top:8px;">百の位より下は72で0ではないので、切り上げは<strong>3900</strong>。切り捨ては<strong>3800</strong>。四捨五入は1つ下の十の位が7なので切り上げて<strong>3900</strong>です。上のツールで確かめてみましょう。</p></details>
+</div>
+<script>
+(function(){
+var V=document.getElementById('gai-val'),P=document.getElementById('gai-place'),out=document.getElementById('gai-result');
+function num(x){return parseFloat(String(x).replace(/[０-９．]/g,function(c){return c==='．'?'.':String.fromCharCode(c.charCodeAt(0)-0xFEE0);}));}
+function calc(){
+var v=num(V.value),p=parseInt(P.value,10);
+if(!(v>=0)||isNaN(v)){out.innerHTML='0以上の数を入れてみましょう。';return;}
+var down=Math.floor(v/p)*p, rest=v-down;
+var up=(rest>0)?down+p:down;
+var round=(rest>=p/2)?down+p:down;
+var below=Math.floor(rest/(p/10))%10;
+out.innerHTML=v+' を'+P.options[P.selectedIndex].text+'のがい数にすると<br><span class="ct-big">切り上げ：'+up+'</span>　<span class="ct-big">切り捨て：'+down+'</span>　<span class="ct-big">四捨五入：'+round+'</span><br>見方：残す位より下は '+rest+'。四捨五入では1つ下の位の数字 '+below+' を見て、'+(below>=5?'5以上なので切り上げます。':'4以下なので切り捨てます。');
+}
+V.addEventListener('input',calc);P.addEventListener('change',calc);calc();
+})();
+</script>
 
 <h2>切り上げ・切り捨て・四捨五入と「以上・以下・未満」一覧表</h2>
 <table class="cv-table">
