@@ -124,7 +124,7 @@ footer a{color:#94A3B8;text-decoration:underline;}
   ]
 }</script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "わり算の教え方【筆算を1工程ずつ分解・九九・意味・誤答例】", "datePublished": "2026-05-14", "dateModified": "2026-12-23", "author": {"@type": "Person", "name": "丹羽拓馬", "url": "https://www.nijumaru-drill.com/about.html"}, "publisher": {"@type": "Organization", "name": "にじゅうまる。算数ドリル", "url": "https://www.nijumaru-drill.com/"}, "mainEntityOfPage": "https://www.nijumaru-drill.com/division-guide.html"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "わり算の教え方【筆算を1工程ずつ分解・九九・意味・誤答例】", "datePublished": "2026-05-14", "dateModified": "2026-12-30", "author": {"@type": "Person", "name": "丹羽拓馬", "url": "https://www.nijumaru-drill.com/about.html"}, "publisher": {"@type": "Organization", "name": "にじゅうまる。算数ドリル", "url": "https://www.nijumaru-drill.com/"}, "mainEntityOfPage": "https://www.nijumaru-drill.com/division-guide.html"}
 </script>
 </head>
 <body>
@@ -133,7 +133,7 @@ footer a{color:#94A3B8;text-decoration:underline;}
   <h1>わり算の教え方：筆算を1工程ずつ分解する</h1>
 </div>
 <div class="content">
-<p class="byline">公開日: 2026年5月14日｜最終更新: 2026年12月23日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
+<p class="byline">公開日: 2026年5月14日｜最終更新: 2026年12月30日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
 <nav class="toc-box" aria-label="目次" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:16px 18px;margin:18px 0;"><div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:8px;">📑 目次</div><ol style="font-size:13px;line-height:1.9;margin:0;padding-left:20px;"><li><a href="#sec-1" style="color:#2563EB;text-decoration:underline;">わり算は3つの要素でできている</a></li><li><a href="#sec-2" style="color:#2563EB;text-decoration:underline;">要素②：わり算の2つの意味</a></li><li><a href="#sec-3" style="color:#2563EB;text-decoration:underline;">要素①：計算は「九九の逆」</a></li><li><a href="#sec-4" style="color:#2563EB;text-decoration:underline;">あまりのあるわり算（3年生）</a></li><li><a href="#sec-5" style="color:#2563EB;text-decoration:underline;">要素③：筆算を1工程ずつ分解する（4年生）</a></li><li><a href="#sec-6" style="color:#2563EB;text-decoration:underline;">商に0がたつ筆算（4年生）</a></li><li><a href="#sec-7" style="color:#2563EB;text-decoration:underline;">わり算のきまりと、高学年への接続</a></li><li><a href="#sec-8" style="color:#2563EB;text-decoration:underline;">例題：12こを分ける2つの場面から、筆算まで</a></li><li><a href="#sec-9" style="color:#2563EB;text-decoration:underline;">商に0を書き忘れる誤答と確かめ方</a></li><li><a href="#sec-10" style="color:#2563EB;text-decoration:underline;">配る・分ける場面で出す、わり算の問い</a></li><li><a href="#sec-11" style="color:#2563EB;text-decoration:underline;">わり算は、止まる場所を見分けてから</a></li><li><a href="#sec-12" style="color:#2563EB;text-decoration:underline;">わり算の意味と筆算の質問</a></li></ol></nav>
 
 <div class="eyecatch">
@@ -325,6 +325,328 @@ footer a{color:#94A3B8;text-decoration:underline;}
 </figure>
 <p>「104」と書くべきところを「14」としてしまうのは、商の途中に0がたつ筆算でよく見られる誤答です。「われないときは0を書く。飛ばさない」をルールにし、答えのけた数を先に見当しておくと、自分で気づけるようになります。</p>
 
+<!-- 動く教材: わり算の筆算ステップ（2026-12-30追加） -->
+<section id="play" aria-label="動く教材：わり算の筆算" style="background:#F0FDF4;border:2px solid #22C55E;border-radius:14px;padding:18px;margin:20px 0;">
+<h3 style="margin-top:0;">➗ 動かしてみよう：筆算を1手ずつ</h3>
+<p>合言葉は<strong>「たてる・かける・ひく・おろす」</strong>。数字を変えて、「次へ」で1手ずつ進めてね。商に<strong>0を立てる</strong>場面も必ず出てくるよ（624÷6）。</p>
+<p>
+<label>わられる数 <input id="divDividend" type="number" min="10" max="9999" value="624" style="width:90px;"></label>
+<label>わる数 <input id="divDivisor" type="number" min="2" max="9" value="6" style="width:64px;"></label>
+<button type="button" id="divApply">この数で始める</button>
+</p>
+<p>
+<button type="button" class="div-preset" data-a="624" data-b="6">624÷6（0がたつ）</button>
+<button type="button" class="div-preset" data-a="816" data-b="4">816÷4（0がたつ）</button>
+<button type="button" class="div-preset" data-a="525" data-b="5">525÷5（0がたつ）</button>
+<button type="button" class="div-preset" data-a="72" data-b="3">72÷3</button>
+</p>
+<div id="divBoard" aria-live="polite" style="background:#fff;border:1px solid #BBF7D0;border-radius:12px;padding:16px;font-size:20px;line-height:1.7;white-space:pre-line;min-height:150px;"></div>
+<p>
+<button type="button" id="divPrev">← 前へ</button>
+<button type="button" id="divNext">次へ →</button>
+<button type="button" id="divReset">最初から</button>
+<span id="divProgress"></span>
+</p>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:14px;margin-top:14px;">
+<p style="margin-top:0;"><strong>❓ 考えてみよう：</strong>525÷5の答えはどれ？（十の位に注意）</p>
+<p>
+<button type="button" class="div-quiz" data-answer="wrong">15</button>
+<button type="button" class="div-quiz" data-answer="correct">105</button>
+<button type="button" class="div-quiz" data-answer="wrong">1005</button>
+</p>
+<p id="divQuizResult" aria-live="polite">状態：未着手</p>
+</div>
+<details style="margin-top:14px;">
+<summary><strong>👨‍👩‍👧 保護者の方へ：つまずきと声かけ</strong></summary>
+<ul>
+<li><strong>つまずき：</strong>われない位で商の0を飛ばし、624÷6を14としてしまう。</li>
+<li><strong>声かけ：</strong>「われないときは0を書く。飛ばさない」「答えは100くらいのはずだね」と見当を先に聞く。</li>
+<li><strong>確かめ方：</strong>「次へ」を押す前に次の1手を予想させ、合言葉を声に出してから進める。</li>
+</ul>
+</details>
+</section>
+<script>
+(function(){
+  function buildSteps(a,b){
+    var digits=String(a).split('').map(Number);
+    var steps=[], quotient='', rem=0, started=false;
+    steps.push({q:'',text:'はじめよう：'+a+'÷'+b+'\n見当は、答えが何けたくらいか先に考えてね。'});
+    for(var i=0;i<digits.length;i++){
+      var cur=rem*10+digits[i];
+      var q=Math.floor(cur/b);
+      if(!started && q===0 && i<digits.length-1){
+        rem=cur;
+        steps.push({q:quotient,text:'おろす：'+digits[i]+'だけでは'+b+'でわれないので、次の位もあわせて考えるよ。'});
+        continue;
+      }
+      started=true;
+      var place=['一','十','百','千'][digits.length-1-i]||'';
+      if(q===0){
+        quotient+='0'; rem=cur;
+        steps.push({q:quotient,text:'たてる：'+place+'の位は'+cur+'÷'+b+'がわれないので、商に0を立てる。飛ばさないのが大事だよ。'});
+      }else{
+        quotient+=String(q);
+        steps.push({q:quotient,text:'たてる：'+cur+'÷'+b+'で、商の'+place+'の位に'+q+'を立てる。'});
+        steps.push({q:quotient,text:'かける：'+q+'×'+b+'＝'+(q*b)+'を下に書く。'});
+        rem=cur-q*b;
+        steps.push({q:quotient,text:'ひく：'+cur+'−'+(q*b)+'＝'+rem+'。ひいた答え'+rem+'は、わる数'+b+'より小さいか確かめてね。'});
+      }
+      if(i<digits.length-1){
+        steps.push({q:quotient,text:'おろす：次の位の'+digits[i+1]+'をおろして、'+(rem*10+digits[i+1])+'にする。①たてるに戻るよ。'});
+      }
+    }
+    var ans=Math.floor(a/b), r=a%b;
+    steps.push({q:String(ans),text:'答えは'+ans+(r?('あまり'+r):'')+'だね。検算：'+b+'×'+ans+(r?('＋'+r):'')+'＝'+a+' ✓'});
+    return steps;
+  }
+  var dividend=document.getElementById('divDividend'), divisor=document.getElementById('divDivisor');
+  var board=document.getElementById('divBoard'), progress=document.getElementById('divProgress');
+  if(!dividend||!divisor||!board) return;
+  var steps=[], idx=0, a=624, b=6;
+  function clamp(v,min,max){ v=parseInt(v,10); if(isNaN(v)) v=min; return Math.max(min,Math.min(max,v)); }
+  function show(){
+    var s=steps[idx];
+    board.textContent=b+'）'+a+'   商：'+(s.q||'　')+'\n'+s.text;
+    progress.textContent='（'+(idx+1)+' / '+steps.length+'手）';
+  }
+  function start(){
+    a=clamp(dividend.value,10,9999); b=clamp(divisor.value,2,9);
+    dividend.value=a; divisor.value=b;
+    steps=buildSteps(a,b); idx=0; show();
+  }
+  document.getElementById('divApply').addEventListener('click',start);
+  document.querySelectorAll('.div-preset').forEach(function(btn){
+    btn.addEventListener('click',function(){ dividend.value=btn.dataset.a; divisor.value=btn.dataset.b; start(); });
+  });
+  document.getElementById('divNext').addEventListener('click',function(){ idx=Math.min(idx+1,steps.length-1); show(); });
+  document.getElementById('divPrev').addEventListener('click',function(){ idx=Math.max(idx-1,0); show(); });
+  document.getElementById('divReset').addEventListener('click',function(){ idx=0; show(); });
+  var result=document.getElementById('divQuizResult');
+  document.querySelectorAll('.div-quiz').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      result.textContent = btn.dataset.answer==='correct'
+        ? '⭕ 正解！ 525÷5＝105。十の位は2÷5がわれないので、商に0を立てるよ。上の525÷5ボタンで確かめてみよう。'
+        : 'もう一度考えてみよう。十の位は2÷5がわれないとき、商に何を立てるかな？';
+    });
+  });
+  start();
+})();
+</script>
+
+
+<!-- 動く教材: 小数のわり算・小数点の位置（2026-12-30追加） -->
+<section id="decimal-point" aria-label="動く教材：小数のわり算の小数点" style="background:#FFF7ED;border:2px solid #F59E0B;border-radius:14px;padding:18px;margin:20px 0;">
+<h3 style="margin-top:0;">🔢 小数が入ったら：点は最初に、真上に</h3>
+<p>小数のわり算で迷うのは、計算より<strong>小数点の場所</strong>だね。合言葉は<strong>「商の小数点は、割られる数の小数点の真上。最初に打ってから計算する」</strong>だよ。</p>
+<p>
+<label>割られる数 <input id="decDividend" type="number" min="0.01" max="99.99" step="0.01" value="7.2" style="width:90px;"></label>
+<label>わる数 <input id="decDivisor" type="number" min="2" max="9" step="1" value="3" style="width:64px;"></label>
+<button type="button" id="decApply">この数で始める</button>
+</p>
+<p>
+<button type="button" class="dec-preset" data-a="7.2" data-b="3">7.2÷3</button>
+<button type="button" class="dec-preset" data-a="9.6" data-b="4">9.6÷4</button>
+<button type="button" class="dec-preset" data-a="5.6" data-b="8">5.6÷8（0.○になる）</button>
+<button type="button" class="dec-preset" data-a="12.6" data-b="3">12.6÷3</button>
+</p>
+<div id="decBoard" aria-live="polite" style="background:#fff;border:1px solid #FDE68A;border-radius:12px;padding:16px;font-size:20px;line-height:1.7;white-space:pre-line;min-height:170px;font-family:monospace;"></div>
+<p>
+<button type="button" id="decPrev">← 前へ</button>
+<button type="button" id="decNext">次へ →</button>
+<button type="button" id="decReset">最初から</button>
+<span id="decProgress"></span>
+</p>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:14px;margin-top:14px;">
+<p style="margin-top:0;"><strong>❓ 考えてみよう：</strong>9.6÷4の答えはどれ？（まず、だいたいの大きさを考えてね）</p>
+<p>
+<button type="button" class="dec-quiz" data-answer="wrong">24</button>
+<button type="button" class="dec-quiz" data-answer="correct">2.4</button>
+<button type="button" class="dec-quiz" data-answer="wrong">0.24</button>
+</p>
+<p id="decQuizResult" aria-live="polite">状態：未着手</p>
+</div>
+<details style="margin-top:14px;">
+<summary><strong>👨‍👩‍👧 保護者の方へ：つまずきと声かけ</strong></summary>
+<ul>
+<li><strong>つまずき：</strong>計算は合っているのに、最後に点を打つ場所で止まる。7.2÷3で24や0.24になる。</li>
+<li><strong>家での統一：</strong>学校のやり方に合わせ、<strong>最初に割られる数の小数点の真上へ点を打ってから計算する</strong>形で統一してください。家で別の打ち方を教えると、迷いが増えます。</li>
+<li><strong>声かけ：</strong>計算の前に「7÷3で、だいたい2くらい。だから答えは2.○のはずだね」と大きさの見当を聞く。24や0.24になったら「見当と10倍ずれてるよ。点の場所を見直そう」と声をかける。</li>
+<li>わる数も小数の場合は、<a href="/syousuu-warizan.html">小数のわり算のページ</a>で「両方を同じ倍数にする」やり方を確かめてください。</li>
+</ul>
+</details>
+</section>
+<script>
+(function(){
+  function fmt(x){ return String(Math.round(x*10000)/10000); }
+  function buildDecimalSteps(a,b){
+    var aStr=fmt(a), parts=aStr.split('.'), intPart=parts[0], fracPart=parts[1]||'';
+    var steps=[];
+    var approx=Math.floor(a), est=approx/b;
+    steps.push({q:'',text:'はじめよう：'+aStr+'÷'+b+'\nまず大きさの見当。'+approx+'÷'+b+'で、答えは'+fmt(Math.round(est*10)/10)+'くらいのはずだよ。'});
+    var skeleton=' '.repeat(intPart.length)+'.';
+    steps.push({q:skeleton,text:'① 最初に点を打つ\n商の小数点は、割られる数 '+aStr+' の小数点の真上。計算の前に、ここへ点を打っておくよ。'});
+    var digits=(intPart+fracPart).split('').map(Number);
+    var pointAt=intPart.length; // digits[pointAt] から小数部分
+    var rem=0, qInt='', qFrac='', started=false, i=0, extra=0;
+    while(true){
+      var isFrac = i>=pointAt;
+      var dgt = i<digits.length ? digits[i] : 0;
+      if(i>=digits.length) extra++;
+      var cur=rem*10+dgt;
+      var q=Math.floor(cur/b);
+      if(!isFrac && !started && q===0 && intPart.length>1 && i<pointAt-1){
+        rem=cur; i++; continue;
+      }
+      started=true;
+      if(isFrac) qFrac+=String(q); else qInt+=String(q);
+      var qShow=(qInt||'0')+'.'+qFrac;
+      var place = isFrac ? ('小数第'+(i-pointAt+1)+'位') : (['一','十'][pointAt-1-i]||'')+'の位';
+      steps.push({q:qShow,text:'たてる・かける・ひく：'+cur+'÷'+b+'で、商の'+place+'に'+q+'を立てる。'+q+'×'+b+'＝'+(q*b)+'、'+cur+'−'+(q*b)+'＝'+(cur-q*b)+'。'});
+      rem=cur-q*b;
+      i++;
+      if(i>=digits.length && rem===0) break;
+      if(qFrac.length>=4) break;
+      if(i<digits.length || rem!==0){
+        var nextD = i<digits.length ? digits[i] : 0;
+        steps.push({q:qShow,text:'おろす：次の位の'+nextD+'をおろして、'+(rem*10+nextD)+'にする。点はもう打ってあるから、場所で迷わないよ。'});
+      }
+    }
+    var ans=fmt(a/b);
+    var exact = Math.abs(parseFloat(ans)*b-a)<0.0001;
+    steps.push({q:ans,text:'答えは'+ans+(exact?'':'（わり切れないので、ここでは小数第4位まで）')+'だね。\n見当と比べてみよう。'+fmt(Math.round(est*10)/10)+'くらいのはずだったから、'+ans+'なら大きさが合っているね。10倍ずれたら点ずれの合図だよ。'});
+    return steps;
+  }
+  var dividend=document.getElementById('decDividend'), divisor=document.getElementById('decDivisor');
+  var board=document.getElementById('decBoard'), progress=document.getElementById('decProgress');
+  if(!dividend||!divisor||!board) return;
+  var steps=[], idx=0, a=7.2, b=3;
+  function clampA(v){ v=parseFloat(v); if(isNaN(v)) v=7.2; return Math.max(0.01,Math.min(99.99,Math.round(v*100)/100)); }
+  function clampB(v){ v=parseInt(v,10); if(isNaN(v)) v=3; return Math.max(2,Math.min(9,v)); }
+  function show(){
+    var s=steps[idx];
+    board.textContent='商：  '+(s.q||'')+'\n'+b+'）'+fmt(a)+'\n'+s.text;
+    progress.textContent='（'+(idx+1)+' / '+steps.length+'手）';
+  }
+  function start(){
+    a=clampA(dividend.value); b=clampB(divisor.value);
+    dividend.value=a; divisor.value=b;
+    steps=buildDecimalSteps(a,b); idx=0; show();
+  }
+  document.getElementById('decApply').addEventListener('click',start);
+  document.querySelectorAll('.dec-preset').forEach(function(btn){
+    btn.addEventListener('click',function(){ dividend.value=btn.dataset.a; divisor.value=btn.dataset.b; start(); });
+  });
+  document.getElementById('decNext').addEventListener('click',function(){ idx=Math.min(idx+1,steps.length-1); show(); });
+  document.getElementById('decPrev').addEventListener('click',function(){ idx=Math.max(idx-1,0); show(); });
+  document.getElementById('decReset').addEventListener('click',function(){ idx=0; show(); });
+  var result=document.getElementById('decQuizResult');
+  document.querySelectorAll('.dec-quiz').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      result.textContent = btn.dataset.answer==='correct'
+        ? '⭕ 正解！ 9.6÷4＝2.4。9÷4で2くらいだから、24でも0.24でもなく2.○だね。点は最初に真上へ打とう。'
+        : 'もう一度考えてみよう。9÷4でだいたい2くらい。答えは2.○のはずだよ。10倍ずれていないかな？';
+    });
+  });
+  start();
+})();
+</script>
+
+<section id="integer-decimal" aria-label="動く教材：整数を小数でわる" style="background:#EFF6FF;border:2px solid #3B82F6;border-radius:14px;padding:18px;margin:20px 0;">
+<h3 style="margin-top:0;">🧩 整数÷小数：「何個入るか」で考える</h3>
+<p>小数を整数でわるのは分かっても、<strong>整数を小数でわる</strong>と止まりやすいね。例えば<strong>6÷0.3</strong>は、「6を0.3ずつ分けると、何個分になるか」という意味だよ。0.3が20個で6になるから、答えは20だね。</p>
+<p>
+<label>割られる数（整数） <input id="idDividend" type="number" min="1" max="999" step="1" value="6" style="width:80px;"></label>
+<label>わる数（小数） <input id="idDivisor" type="number" min="0.01" max="9.99" step="0.01" value="0.3" style="width:80px;"></label>
+<button type="button" id="idApply">この数で始める</button>
+</p>
+<p>
+<button type="button" class="id-preset" data-a="6" data-b="0.3">6÷0.3</button>
+<button type="button" class="id-preset" data-a="12" data-b="0.4">12÷0.4</button>
+<button type="button" class="id-preset" data-a="5" data-b="0.25">5÷0.25</button>
+<button type="button" class="id-preset" data-a="7" data-b="0.5">7÷0.5</button>
+</p>
+<div id="idBoard" aria-live="polite" style="background:#fff;border:1px solid #BFDBFE;border-radius:12px;padding:16px;font-size:19px;line-height:1.7;white-space:pre-line;min-height:190px;"></div>
+<p>
+<button type="button" id="idPrev">← 前へ</button>
+<button type="button" id="idNext">次へ →</button>
+<button type="button" id="idReset">最初から</button>
+<span id="idProgress"></span>
+</p>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:14px;margin-top:14px;">
+<p style="margin-top:0;"><strong>❓ 考えてみよう：</strong>8÷0.4の答えはどれ？（0.4が何個で8になるか考えてね）</p>
+<p>
+<button type="button" class="id-quiz" data-answer="wrong">2</button>
+<button type="button" class="id-quiz" data-answer="correct">20</button>
+<button type="button" class="id-quiz" data-answer="wrong">0.2</button>
+</p>
+<p id="idQuizResult" aria-live="polite">状態：未着手</p>
+</div>
+<details style="margin-top:14px;">
+<summary><strong>👨‍👩‍👧 保護者の方へ：つまずきと声かけ</strong></summary>
+<ul>
+<li><strong>つまずき：</strong>「わる数が小さいのに、答えが大きくなる」のが納得できない。6÷0.3で0.2や2にしてしまう。</li>
+<li><strong>声かけ①（意味）：</strong>計算の前に「0.3が何個入るか、だね」と聞く。0.3を10個集めて3、20個で6になることを確かめると、答えが20になる理由が見えます。</li>
+<li><strong>声かけ②（やり方）：</strong>「わる数を整数にするために、両方を同じだけ大きくするよ」。0.3なら両方10倍、0.25なら両方100倍。点の移動は、割られる数もわる数も同じだけ、が合言葉です。</li>
+<li><strong>声かけ③（確かめ）：</strong>1より小さい数でわると、答えは元の数より大きくなります。「6より小さい答えになったら、点の移動を片方だけしていないか見直そう」と声をかけてください。</li>
+</ul>
+</details>
+</section>
+<script>
+(function(){
+  function fmt(x){ return String(Math.round(x*10000)/10000); }
+  function multiplier(b){
+    var cents=Math.round(b*100);
+    if(cents%100===0) return 1;
+    if(cents%10===0) return 10;
+    return 100;
+  }
+  function buildSteps(a,b){
+    var m=multiplier(b), a2=a*m, b2=Math.round(b*m*100)/100;
+    var ans=a/b, ansText=fmt(ans);
+    var exact=Math.abs(parseFloat(ansText)*b-a)<0.0001;
+    var blocks='';
+    if(exact && ans>=1 && ans<=30 && Math.abs(ans-Math.round(ans))<0.0001){
+      blocks='\n'+'▮'.repeat(Math.round(ans))+'（'+fmt(b)+'が'+Math.round(ans)+'個）';
+    }
+    var steps=[];
+    steps.push('はじめよう：'+a+'÷'+fmt(b)+'\n意味は「'+fmt(b)+'が、'+a+'の中に何個入るか」だよ。分ける数（わる数）が小さいほど、個数は多くなるね。'+blocks);
+    steps.push('① わる数を整数にする\n'+fmt(b)+'を'+m+'倍すると'+fmt(b2)+'。だから割られる数'+a+'も同じ'+m+'倍して'+fmt(a2)+'にするよ。\n'+a+'÷'+fmt(b)+'　→　'+fmt(a2)+'÷'+fmt(b2));
+    steps.push('② 両方同じ倍率なら、答えは変わらない\n全体の長さも、1個分の長さも、どちらも'+m+'倍。入る個数は前と同じだね。点の移動は、両方とも同じだけだよ。');
+    steps.push('③ 整数のわり算として計算する\n'+fmt(a2)+'÷'+fmt(b2)+'＝'+ansText+(exact?'':'（わり切れないので、ここでは小数第4位まで）'));
+    steps.push('答えは'+ansText+'だね。\n確かめ：'+fmt(b)+'×'+ansText+'＝'+fmt(b*parseFloat(ansText))+(exact?'。元の'+a+'に戻ったね。':'（第4位までの近似だよ）')+(b<1?'\n1より小さい数でわったから、答えは元の'+a+'より大きくなっているね。':''));
+    return steps;
+  }
+  var dividend=document.getElementById('idDividend'), divisor=document.getElementById('idDivisor');
+  var board=document.getElementById('idBoard'), progress=document.getElementById('idProgress');
+  if(!dividend||!divisor||!board) return;
+  var steps=[], idx=0;
+  function clampA(v){ v=parseInt(v,10); if(isNaN(v)) v=6; return Math.max(1,Math.min(999,v)); }
+  function clampB(v){ v=parseFloat(v); if(isNaN(v)||v===0) v=0.3; return Math.max(0.01,Math.min(9.99,Math.round(v*100)/100)); }
+  function show(){ board.textContent=steps[idx]; progress.textContent='（'+(idx+1)+' / '+steps.length+'手）'; }
+  function start(){
+    var a=clampA(dividend.value), b=clampB(divisor.value);
+    dividend.value=a; divisor.value=b;
+    steps=buildSteps(a,b); idx=0; show();
+  }
+  document.getElementById('idApply').addEventListener('click',start);
+  document.querySelectorAll('.id-preset').forEach(function(btn){
+    btn.addEventListener('click',function(){ dividend.value=btn.dataset.a; divisor.value=btn.dataset.b; start(); });
+  });
+  document.getElementById('idNext').addEventListener('click',function(){ idx=Math.min(idx+1,steps.length-1); show(); });
+  document.getElementById('idPrev').addEventListener('click',function(){ idx=Math.max(idx-1,0); show(); });
+  document.getElementById('idReset').addEventListener('click',function(){ idx=0; show(); });
+  var result=document.getElementById('idQuizResult');
+  document.querySelectorAll('.id-quiz').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      result.textContent = btn.dataset.answer==='correct'
+        ? '⭕ 正解！ 8÷0.4は、両方10倍して80÷4＝20。0.4が20個で8になるね。'
+        : 'もう一度考えてみよう。0.4を10個集めると4。8にするには何個必要かな？ 両方10倍すると80÷4だよ。';
+    });
+  });
+  start();
+})();
+</script>
+
 <h2 id="sec-7">わり算のきまりと、高学年への接続</h2>
 <ul>
   <li><strong>0÷どんな数＝0</strong>。ただし<strong>0でわることはできない</strong></li>
@@ -453,8 +775,7 @@ footer a{color:#94A3B8;text-decoration:underline;}
 </div>
 <div class="cta">
   <p>学年を選んで、その場で採点しながら練習できます</p>
-  <p>紙に筆算を書いて、答えを入力しよう。</p>
-  <a href="/drill.html?grade=4&unit=%E9%99%A4%E6%B3%95">4年生のわり算を練習する（25問） →</a>
+  <a href="/drill.html?grade=4&unit=%E9%99%A4%E6%B3%95">4年生のわり算の筆算をやってみる →</a>
 </div>
 </div>
 

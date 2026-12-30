@@ -127,7 +127,7 @@ footer a{color:#94A3B8;text-decoration:underline;}
 }
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "分数の教え方【数直線・面積図で約分・通分・かけ算まで】", "datePublished": "2026-04-13", "dateModified": "2026-12-23", "author": {"@type": "Person", "name": "丹羽拓馬", "url": "https://www.nijumaru-drill.com/about.html"}, "publisher": {"@type": "Organization", "name": "にじゅうまる。算数ドリル", "url": "https://www.nijumaru-drill.com/"}, "mainEntityOfPage": "https://www.nijumaru-drill.com/fractions-guide.html"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "分数の教え方【数直線・面積図で約分・通分・かけ算まで】", "datePublished": "2026-04-13", "dateModified": "2026-12-30", "author": {"@type": "Person", "name": "丹羽拓馬", "url": "https://www.nijumaru-drill.com/about.html"}, "publisher": {"@type": "Organization", "name": "にじゅうまる。算数ドリル", "url": "https://www.nijumaru-drill.com/"}, "mainEntityOfPage": "https://www.nijumaru-drill.com/fractions-guide.html"}
 </script>
 </head>
 <body>
@@ -136,7 +136,7 @@ footer a{color:#94A3B8;text-decoration:underline;}
   <h1>分数の教え方：数直線と面積図で理解する</h1>
 </div>
 <div class="content">
-<p class="byline">公開日: 2026年4月13日｜最終更新: 2026年12月23日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
+<p class="byline">公開日: 2026年4月13日｜最終更新: 2026年12月30日｜執筆・運営: <a href="/about.html" style="color:inherit;">丹羽拓馬</a></p>
 <nav class="toc-box" aria-label="目次" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:16px 18px;margin:18px 0;"><div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:8px;">📑 目次</div><ol style="font-size:13px;line-height:1.9;margin:0;padding-left:20px;"><li><a href="#sec-1" style="color:#2563EB;text-decoration:underline;">分数はいつ・何を習う？</a></li><li><a href="#sec-2" style="color:#2563EB;text-decoration:underline;">分数の意味：数直線で「1/5がいくつ分」</a></li><li><a href="#sec-3" style="color:#2563EB;text-decoration:underline;">帯分数と仮分数（4年生）</a></li><li><a href="#sec-4" style="color:#2563EB;text-decoration:underline;">約分：面積図で「線を消してまとめ直す」（5年生）</a></li><li><a href="#sec-5" style="color:#2563EB;text-decoration:underline;">通分：テープ図で「切り方をそろえる」（5年生）</a></li><li><a href="#sec-6" style="color:#2563EB;text-decoration:underline;">分数のかけ算：面積図で数える（6年生）</a></li><li><a href="#sec-7" style="color:#2563EB;text-decoration:underline;">分数の計算 早見表</a></li><li><a href="#sec-8" style="color:#2563EB;text-decoration:underline;">分数と小数の関係（5年生）</a></li><li><a href="#sec-9" style="color:#2563EB;text-decoration:underline;">例題：「3/5は1/5の何こ分？」から計算まで</a></li><li><a href="#sec-10" style="color:#2563EB;text-decoration:underline;">分母同士を足してしまう誤答の直し方</a></li><li><a href="#sec-11" style="color:#2563EB;text-decoration:underline;">分数の理解度チェック表</a></li><li><a href="#sec-12" style="color:#2563EB;text-decoration:underline;">分数は「大きさ」が見えると計算が進む</a></li><li><a href="#sec-13" style="color:#2563EB;text-decoration:underline;">分数の意味で迷ったときの質問</a></li></ol></nav>
 
 <div class="eyecatch">
@@ -179,6 +179,76 @@ footer a{color:#94A3B8;text-decoration:underline;}
 <div class="tip-box">
   <p>💡 声かけ例：「3/5ってどういう意味？」→「5つに分けた3つ分！」「1/5が3こ！」と言えれば、意味の理解はできています。</p>
 </div>
+
+<!-- 動く教材: 分数ピザ（2026-12-30追加） -->
+<section id="play" aria-label="動く教材：分数ピザ" style="background:#FFFDF5;border:2px solid #F59E0B;border-radius:14px;padding:18px;margin:20px 0;">
+<h3 style="margin-top:0;">🍕 動かしてみよう：ピザで分数</h3>
+<p>分母と分子を自由に選んでね。<strong>分母＝何等分したか</strong>、<strong>分子＝そのうち何個分か</strong>だよ。比べる練習は<a href="/bunsu-shosu-hyo.html#play">分数ピザで比べる教材</a>もあるよ。</p>
+<div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;">
+<canvas id="fracPizza" width="240" height="240" style="width:100%;max-width:240px;height:auto;" role="img" aria-label="分数を表すピザの図"></canvas>
+<div style="flex:1;min-width:220px;">
+<p style="font-size:34px;font-weight:800;margin:4px 0;" id="fracLabel">3/4</p>
+<p id="fracMsg" aria-live="polite">4等分したうち、3個分だね。1個分は1/4だよ。</p>
+<label>分母（何等分） <input id="fracDenNum" type="number" min="2" max="12" value="4" style="width:64px;"></label>
+<input id="fracDen" type="range" min="2" max="12" value="4" style="width:100%;" aria-label="分母">
+<label>分子（何個分） <input id="fracNumNum" type="number" min="0" max="12" value="3" style="width:64px;"></label>
+<input id="fracNum" type="range" min="0" max="12" value="3" style="width:100%;" aria-label="分子">
+</div>
+</div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:14px;margin-top:14px;">
+<p style="margin-top:0;"><strong>❓ 考えてみよう：</strong>8等分したピザの3個分は、分数でいくつ？</p>
+<p>
+<button type="button" class="frac-quiz" data-answer="wrong">8/3</button>
+<button type="button" class="frac-quiz" data-answer="correct">3/8</button>
+<button type="button" class="frac-quiz" data-answer="wrong">3/5</button>
+</p>
+<p id="fracQuizResult" aria-live="polite">状態：未着手</p>
+</div>
+<details style="margin-top:14px;">
+<summary><strong>👨‍👩‍👧 保護者の方へ：つまずきと声かけ</strong></summary>
+<ul>
+<li><strong>つまずき：</strong>分母が大きいほど大きいと考える（1/3より1/4が大きいと思う）。</li>
+<li><strong>声かけ：</strong>「同じピザを3人と4人、どっちが1切れ大きい？」と人数に置き換えて聞く。</li>
+<li><strong>確かめ方：</strong>スライダーを動かす前に「何等分の何個分？」と予想させ、動かしてから自分で言えるか見る。</li>
+</ul>
+</details>
+</section>
+<script>
+(function(){
+  var den=document.getElementById('fracDen'), num=document.getElementById('fracNum');
+  var denNum=document.getElementById('fracDenNum'), numNum=document.getElementById('fracNumNum');
+  var label=document.getElementById('fracLabel'), msg=document.getElementById('fracMsg');
+  var canvas=document.getElementById('fracPizza');
+  if(!den||!num||!canvas) return;
+  function clamp(v,min,max){ v=parseInt(v,10); if(isNaN(v)) v=min; return Math.max(min,Math.min(max,v)); }
+  function draw(){
+    var d=clamp(den.value,2,12), n=clamp(num.value,0,d);
+    den.value=d; denNum.value=d; num.max=d; num.value=n; numNum.max=d; numNum.value=n;
+    label.textContent=n+'/'+d;
+    msg.textContent=d+'等分したうち、'+n+'個分だね。1個分は1/'+d+'だよ。';
+    canvas.setAttribute('aria-label', d+'等分したピザの'+n+'個分、'+n+'/'+d+'を表す図');
+    var x=canvas.getContext('2d'); x.clearRect(0,0,240,240);
+    for(var i=0;i<d;i++){
+      x.beginPath(); x.moveTo(120,120);
+      x.arc(120,120,108,-Math.PI/2+i*2*Math.PI/d,-Math.PI/2+(i+1)*2*Math.PI/d);
+      x.closePath(); x.fillStyle=i<n?'#F59E0B':'#FDE68A'; x.fill();
+      x.strokeStyle='#92400E'; x.lineWidth=2; x.stroke();
+    }
+  }
+  den.addEventListener('input',draw); num.addEventListener('input',draw);
+  denNum.addEventListener('change',function(){ den.value=clamp(denNum.value,2,12); draw(); });
+  numNum.addEventListener('change',function(){ num.value=clamp(numNum.value,0,12); draw(); });
+  var result=document.getElementById('fracQuizResult');
+  document.querySelectorAll('.frac-quiz').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      result.textContent = btn.dataset.answer==='correct'
+        ? '⭕ 正解！ 8等分（分母8）の3個分（分子3）で3/8だね。上のピザを分母8・分子3にして確かめてみよう。'
+        : 'もう一度考えてみよう。分母は「何等分」、分子は「何個分」だよ。';
+    });
+  });
+  draw();
+})();
+</script>
 
 <h2 id="sec-3">帯分数と仮分数（4年生）</h2>
 <table class="cv-table">
@@ -259,11 +329,6 @@ footer a{color:#94A3B8;text-decoration:underline;}
 <figcaption>図：1/2＋1/3の通分。1マスの大きさがそろって初めて足せる、というのが通分の理由です。</figcaption>
 </figure>
 <p>分母は「切り方（1マスの大きさ）」なので、切り方をそろえないと足せません。1/2は6等分なら3マス、1/3は6等分なら2マス。そろえると、3/6＋2/6＝5/6と数えられます。</p>
-<div class="try-box">
-  <div class="try-title">✏️ 分母をそろえる練習</div>
-  <p>通分の手順を確認したら、分母のちがう分数のたし算だけを25問練習できます。</p>
-  <a href="/drill.html?grade=5&unit=%E9%80%9A%E5%88%86">分母をそろえる練習へ（25問） →</a>
-</div>
 
 <h2 id="sec-6">分数のかけ算：面積図で数える（6年生）</h2>
 <figure class="fig">
@@ -426,7 +491,7 @@ footer a{color:#94A3B8;text-decoration:underline;}
 </div>
 <div class="cta">
   <p>学年を選んで、その場で採点しながら練習できます</p>
-  <a href="/drill.html?grade=5&unit=%E5%88%86%E6%95%B0%E3%81%AE%E5%8A%A0%E6%B3%95">同じ分母のたし算を練習する（25問） →</a>
+  <a href="/drill.html?grade=5&unit=%E5%88%86%E6%95%B0%E3%81%AE%E5%8A%A0%E6%B3%95">5年生の分数ドリルをやってみる →</a>
 </div>
 </div>
 
